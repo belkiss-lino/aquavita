@@ -2,6 +2,7 @@
 AquaVita · mapa de calor + base de doenças em texto (26/11/2026), usado pelo agente de Diagnóstico.
 
 Duas etapas, com dois índices separados (não se misturam):
+  (26/11, pedido do Matheus) o TOP 3 do mapa de calor é o DIAGNÓSTICO PROVÁVEL do agente 2, um norte para o agrônomo.
   1. MAPA DE CALOR: Grad-CAM da v4.3 nos quadrados com doença -> medidas da área quente (% da folha, borda/centro,
      manchas, cor) -> 15 fotos mais parecidas na base base_mapa_calor/ (2.135 folhas doentes com rótulo).
      O voto dos vizinhos é corrigido pelo tamanho de cada doença na base.
@@ -71,7 +72,7 @@ class MapaDoencas:
         votos = sorted(((MAPA_PARA_ID[k], round(v / soma, 3)) for k, v in bruto.items()), key=lambda kv: -kv[1])
         descricao = mc.descricao({**res, **d})
         return {"descricao": descricao[descricao.find("No mapa"):] if "No mapa" in descricao else descricao,
-                "votos": dict(votos), "doenca": votos[0][0], "certeza": votos[0][1],
+                "votos": dict(votos), "top3": [[k, v] for k, v in votos[:3]], "doenca": votos[0][0], "certeza": votos[0][1],
                 "confiavel": votos[0][1] >= LIMIAR_MAPA, "vizinhos": K_VIZINHOS,
                 "fontes_vizinhos": sorted(set(self.fonte[viz])), "medidas": {c: d.get(c) for c in MEDIDAS}}
 

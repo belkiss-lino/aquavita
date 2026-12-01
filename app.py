@@ -217,12 +217,25 @@ def iniciar_diagnostico(dados_da_foto, nome_arquivo, resultado, local):
     m = estado.get("mapa_calor")
     if m:
         resumo["mapa"] = {"descricao": m["descricao"], "confiavel": m["confiavel"], "vizinhos": m["vizinhos"],
-                          "votos": [[_nome_doenca(k), v] for k, v in m["votos"].items()]}
+                          "votos": [[_nome_doenca(k), v] for k, v in m["votos"].items()], "top3": _top3_para_tela(estado)}
     resumo["base_doencas"] = _fichas_para_tela(estado.get("base_doencas"))
     if p:
         resumo["gemini"] = {"sinais": p.get("sinais_na_foto", ""),
                             "hipoteses": [[_nome_doenca(h.get("id")), h.get("chance"), h.get("por_que", "")] for h in p.get("hipoteses", [])[:3]]}
     return resumo
+
+
+def _top3_para_tela(estado):
+    """Top 3 do mapa de calor (diagnóstico provável) com sinais e o que conferir da base de doenças."""
+    import mapa_doencas as md
+    m = estado.get("mapa_calor") or {}
+    fichas = {f["id"]: f for f in (estado.get("base_doencas") or [])}
+    saida = []
+    for k, v in m.get("top3", []):
+        f = fichas.get(md.ID_PARA_TEXTO.get(k, ""), {})
+        saida.append({"doenca": _nome_doenca(k), "voto": v, "sinais": f.get("sinais") or [], "conferir": f.get("conferir"),
+                      "limite": f.get("limite"), "fonte": f"{f.get('instituicao') or ''} · {f.get('pagina_oficial') or ''}" if f else ""})
+    return saida
 
 
 def _fichas_para_tela(fichas):
@@ -243,6 +256,11 @@ def texto_com_diagnostico(r):
              "Suas respostas abaixo vão ajudar a decidir.")
     else:
         t = "Não consegui rodar a rede de doenças agora; suas respostas abaixo vão ajudar a decidir."
+    top = (d.get("mapa") or {}).get("top3") or []
+    if top:      # 26/11: o top 3 do mapa de calor é o diagnóstico provável (norte para o agrônomo)
+        t = ("Pelo mapa de calor, as doenças mais prováveis são: "
+             + ", ".join(f"{i}. {x['doenca'].lower()} ({x['voto']*100:.0f}%)" for i, x in enumerate(top, 1)) + ". "
+             + (f"A rede de doenças aponta {rede['doenca'].lower()} ({rede['certeza']*100:.0f}%)." if rede else ""))
     r["texto"] = ("Encontrei sinal de doença nesta folha. " + t +
                   " Responda às perguntas abaixo e eu gero um relatório em PDF para você mandar ao agrônomo.")
     return r
@@ -371,6 +389,7 @@ def diagnostico_concluir():
         quem_concluiu=c.get("_modelo"), gemini_chamado_por=estado.get("gemini_chamado_por"),
         fontes=list(dict.fromkeys(f"{t.get('titulo')} ({t.get('instituicao')}" + (f", {t.get('ano')})" if t.get('ano') else ")") for t in estado.get("base", {}).get("trechos", [])))[:4],
         base_doencas=_fichas_para_tela(estado.get("base_doencas")),
+        mapa_top3=_top3_para_tela(estado),
         relatorio=f"/diagnostico/relatorio/{dados['id']}", aviso=da.AVISO)
 
 

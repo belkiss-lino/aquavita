@@ -408,13 +408,10 @@ def _modelo_v43():
 
 
 def _candidatas_mapa(rede, mapa):
-    """Doenças que vão para a base de texto: rede confiável > mapa confiável > as 2 mais votadas."""
-    if rede and rede["confiavel"]:
-        return [rede["doenca"]]
-    if mapa and mapa["confiavel"]:
-        return [mapa["doenca"]]
-    lista = ([rede["doenca"]] if rede else []) + (list(mapa["votos"])[:2] if mapa else [])
-    return list(dict.fromkeys(lista))[:2]
+    """26/11: o diagnóstico provável é o TOP 3 do mapa de calor (norte para o agrônomo). Sem mapa: a doença da rede."""
+    if mapa and mapa.get("top3"):
+        return [k for k, _ in mapa["top3"]]
+    return [rede["doenca"]] if rede else []
 
 
 # ---------------------------------------------------------------- o agente
@@ -476,7 +473,7 @@ def iniciar(caminho_foto, local, gemini=None, clima_pronto=None, triagem=None):
     try:
         md = mapa_doencas()
         estado["mapa_calor"] = md.mapa_da_foto(_modelo_v43(), caminho_foto)
-        estado["base_doencas"] = md.fichas(_candidatas_mapa(rede, estado["mapa_calor"]))
+        estado["base_doencas"] = md.fichas(_candidatas_mapa(rede, estado["mapa_calor"]), n_parecidas=2)
     except Exception as e:
         estado["avisos"].append(f"Mapa de calor / base de doenças indisponível ({type(e).__name__}: {str(e)[:80]}).")
     # palpite do Gemini pela foto: só se a rede ficou em dúvida (as outras 5 doenças são checadas depois dos sintomas)
@@ -512,7 +509,7 @@ def concluir(estado, respostas, gemini=None):
         for k, v in rede["probabilidades"].items():
             total[k] += v * 5                                              # 100% na rede = +5
     for k, v in ((estado.get("mapa_calor") or {}).get("votos") or {}).items():
-        total[k] += v * 2                                                  # mapa de calor pesa menos que a rede: 100% = +2
+        total[k] += v * 5                                                  # 26/11: mapa de calor = diagnóstico provável, pesa igual à rede (100% = +5)
     for h in (estado.get("palpite") or {}).get("hipoteses", []):
         if h.get("id") in total:
             total[h["id"]] += float(h.get("chance", 0)) / 20               # 100% na foto = +5
@@ -523,9 +520,12 @@ def concluir(estado, respostas, gemini=None):
     if len(ranking) > 1 and total[ranking[1]] >= total[candidata] - 1:     # empate: busca a 2ª também
         mais, _ = buscar_na_base(ranking[1], gemini, top_k=2)
         trechos += [t for t in mais if t["id"] not in {x["id"] for x in trechos}]
-    try:          # base de doenças em texto: ficha da candidata (e da 2ª, se empatou) + parecidas
-        alvo = [candidata] + ([ranking[1]] if len(ranking) > 1 and total[ranking[1]] >= total[candidata] - 1 else [])
-        fichas = mapa_doencas().fichas([k for k in alvo if k in __import__("mapa_doencas").ID_PARA_TEXTO])
+    try:          # base de doenças em texto: fichas do top 3 do mapa (+ a doença da conclusão, se ficou fora) + parecidas
+        import mapa_doencas as _md
+        alvo = _candidatas_mapa(rede, estado.get("mapa_calor"))
+        if candidata not in alvo and candidata in _md.ID_PARA_TEXTO:
+            alvo = alvo + [candidata]
+        fichas = mapa_doencas().fichas([k for k in alvo if k in _md.ID_PARA_TEXTO], n_parecidas=2)
         if fichas:
             estado["base_doencas"] = fichas
     except Exception:
@@ -643,7 +643,10 @@ def gerar_relatorio_pdf(estado, destino, nome_produtor=""):
                                               + ("(confiável, acima de 60%)" if estado['rede_doencas']['confiavel'] else
                                                  "(abaixo de 60%: Gemini chamado)" if estado.get("palpite") else "(abaixo de 60%: Gemini desligado)"))
                                               if estado.get("rede_doencas") else "indisponível"],
-              ["Doença mais provável", f"<b>{esc(nome(c['doenca_provavel']))}</b> (<i>{esc(TODAS.get(c['doenca_provavel'], {}).get('agente', ''))}</i>) · confiança {conf}"],
+              ["Diagnóstico provável pelo mapa de calor (top 3)",
+               (" · ".join(f"{i}. <b>{esc(nome(k))}</b> {v*100:.0f}%" for i, (k, v) in enumerate(estado["mapa_calor"]["top3"], 1))
+                + "<br/><i>norte para o agrônomo confirmar</i>") if (estado.get("mapa_calor") or {}).get("top3") else "indisponível"],
+              ["Conclusão (mapa + rede + sintomas + clima)", f"<b>{esc(nome(c['doenca_provavel']))}</b> (<i>{esc(TODAS.get(c['doenca_provavel'], {}).get('agente', ''))}</i>) · confiança {conf}"],
               ["Outras possibilidades", esc(", ".join(nome(k) for k in c.get("outras_possibilidades", []) if k in TODAS) or "—")],
               ["Quem concluiu", esc(c.get("_modelo", "")) + " + regras de sintomas e clima do AquaVita"]]
     el += [tabela(resumo, [5 * cm, 12 * cm], cab=False), Spacer(1, 6)]
@@ -657,6 +660,20 @@ def gerar_relatorio_pdf(estado, destino, nome_produtor=""):
         t = Table([[f[0] for f in fotos], [f[1] for f in fotos]], colWidths=[8.6 * cm] * len(fotos))
         el += [t, Spacer(1, 4)]
 
+    mapa = estado.get("mapa_calor")
+    if mapa and mapa.get("top3"):
+        conferir = {f["id"]: f for f in (estado.get("base_doencas") or [])}
+        import mapa_doencas as _md
+        linhas_top = [["#", "Doença provável", "Voto", "O que conferir (base de doenças)"]]
+        for i, (k, v) in enumerate(mapa["top3"], 1):
+            f = conferir.get(_md.ID_PARA_TEXTO.get(k, ""), {})
+            linhas_top.append([str(i), f"<b>{esc(nome(k))}</b>", f"{v*100:.0f}%", esc(f.get("conferir") or "—")])
+        el += [Paragraph("Diagnóstico provável: top 3 pelo mapa de calor", H),
+               tabela(linhas_top, [0.7 * cm, 4.6 * cm, 1.5 * cm, 10.2 * cm]), Spacer(1, 3),
+               Paragraph(esc(mapa["descricao"]), P),
+               Paragraph(f"Como sai: as {mapa['vizinhos']} folhas mais parecidas pelo mapa de calor, numa base de 2.135 folhas doentes com a doença "
+                         "conhecida (Strawberry Disease, PlantVillage, SmartBerry, iNaturalist). O mapa mostra onde a rede olhou, não o que ela viu: "
+                         "é um norte para o agrônomo, não um laudo.", P), Spacer(1, 4)]
     el += [Paragraph("Por que essa conclusão", H), Paragraph(cita(c.get("justificativa", "")), N)]
     rede = estado.get("rede_doencas")
     if rede:
@@ -671,13 +688,6 @@ def gerar_relatorio_pdf(estado, destino, nome_produtor=""):
         el += [Spacer(1, 3), tabela([["Hipótese pela foto", "Chance", "Por quê"]] +
                [[esc(nome(h.get("id"))), f"{h.get('chance', '')}%", esc(h.get("por_que", ""))] for h in pal["hipoteses"]], [5 * cm, 1.8 * cm, 10.2 * cm])]
 
-    mapa = estado.get("mapa_calor")
-    if mapa:
-        el += [Paragraph("Mapa de calor: fotos parecidas na base (onde a rede olhou)", H), Paragraph(esc(mapa["descricao"]), N), Spacer(1, 3),
-               tabela([[f"Doença das {mapa['vizinhos']} fotos mais parecidas", "Voto"]] +
-                      [[esc(nome(k)), f"{v*100:.0f}%"] for k, v in mapa["votos"].items()], [12 * cm, 5 * cm]),
-               Paragraph("O mapa mostra onde a rede olhou, não o que ela viu. Base: 2.135 fotos de folhas doentes com rótulo "
-                         "(Strawberry Disease, PlantVillage, SmartBerry, iNaturalist).", P)]
     fichas = estado.get("base_doencas") or []
     if fichas:
         el += [Paragraph("Base de doenças: o que conferir", H)]

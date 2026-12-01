@@ -419,13 +419,11 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
     const rede = d.rede, g = d.gemini;
     const sn = d.perguntas.filter(p => p.tipo === 'sim_nao'), txt = d.perguntas.filter(p => p.tipo !== 'sim_nao');
     return `<div class="diag"><h5>🩺 Qual doença pode ser</h5>
-      ${rede ? `<p>Rede de doenças (4 doenças que ela conhece)<span class="selo ${rede.confiavel ? 'ok">confiável' : 'duv">em dúvida'}</span></p>
+      ${top3Html(d.mapa)}
+      ${rede ? `<p>Outra pista: rede de doenças (4 doenças que ela conhece)<span class="selo ${rede.confiavel ? 'ok">confiável' : 'duv">em dúvida'}</span></p>
         <div class="prob">${rede.probabilidades.map(([n, v]) => `<span>${esc(n)}</span><div class="bar"><i style="width:${pct(v)}"></i></div><b>${pct(v)}</b>`).join('')}</div>` : ''}
       ${g ? `<h6>🤖 Gemini olhou a foto${d.gemini_chamado_por ? ' (' + esc(d.gemini_chamado_por) + ')' : ''}</h6>
         ${g.sinais ? `<p>${esc(g.sinais)}</p>` : ''}<ul class="alertas">${g.hipoteses.map(([n, c, q]) => `<li><b>${esc(n)}${c != null ? ' · ' + esc(c) + '%' : ''}</b>${esc(q)}</li>`).join('')}</ul>` : ''}
-      ${d.mapa ? `<h6>🔥 Mapa de calor: ${d.mapa.vizinhos} folhas mais parecidas na base</h6><p style="font-size:13px">${esc(d.mapa.descricao)}</p>
-        <div class="prob">${d.mapa.votos.map(([n, v]) => `<span>${esc(n)}</span><div class="bar"><i style="width:${pct(v)}"></i></div><b>${pct(v)}</b>`).join('')}</div>
-        <p style="color:var(--mut);font-size:12px">O mapa mostra onde a rede olhou, não o que ela viu.</p>` : ''}
       ${fichasHtml(d.base_doencas)}
       <h6>🌦️ Clima dos últimos 7 dias${d.local ? ' em ' + esc(d.local.split(',')[0]) : ''}</h6>
       <p>${esc(d.clima_texto || 'sem dados de clima')}</p>
@@ -437,15 +435,20 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
       <div class="acoes"><button class="again concluir" type="button">🩺 Ver a doença provável e gerar o relatório</button></div>
       <div class="saida"></div></div>`;
   }
+  // 26/11: o top 3 do mapa de calor é o diagnóstico provável (norte para o agrônomo)
+  function top3Html(m) {
+    if (!m || !m.top3 || !m.top3.length) return '';
+    return `<h6>🔥 Diagnóstico provável pelo mapa de calor (top 3)</h6>
+      <ol class="top3" style="margin:4px 0 6px;padding-left:20px">${m.top3.map(x => `<li style="margin:6px 0">
+        <div class="prob" style="margin:0"><span><b>${esc(x.doenca)}</b></span><div class="bar"><i style="width:${pct(x.voto)}"></i></div><b>${pct(x.voto)}</b></div>
+        ${x.sinais.length ? `<div style="font-size:13px">Sinais: ${esc(x.sinais.join(', '))}</div>` : ''}
+        ${x.conferir ? `<div style="font-size:13px">🔎 ${esc(x.conferir)}</div>` : ''}
+        ${x.fonte ? `<div style="font-size:11.5px;color:var(--mut)">Fonte: ${esc(x.fonte)}</div>` : ''}</li>`).join('')}</ol>
+      <p style="color:var(--mut);font-size:12px">Voto das ${m.vizinhos} folhas mais parecidas numa base de 2.135 folhas doentes. ${esc(m.descricao)} O mapa mostra onde a rede olhou, não o que ela viu: é um norte para o agrônomo confirmar.</p>`;
+  }
   function fichasHtml(fs) {
-    if (!fs || !fs.length) return '';
-    const prov = fs.filter(f => f.papel === 'provável'), par = fs.filter(f => f.papel !== 'provável');
-    return `<h6>📚 Base de doenças: o que conferir</h6>${prov.map(f => `<div class="ficha"><b>${esc(f.titulo)}</b>
-      ${f.sinais.length ? `<p style="margin:2px 0">Sinais: ${esc(f.sinais.join(', '))}</p>` : ''}
-      ${f.conferir ? `<p style="margin:2px 0">🔎 ${esc(f.conferir)}</p>` : ''}
-      ${f.limite ? `<p style="margin:2px 0;color:var(--mut);font-size:12.5px">Limite: ${esc(f.limite)}</p>` : ''}
-      <p style="margin:2px 0;color:var(--mut);font-size:12px">Fonte: ${esc(f.fonte)}</p></div>`).join('')}
-      ${par.length ? `<p style="font-size:13px">Parecidas, para o agrônomo descartar: ${esc(par.map(f => f.titulo).join(', '))}</p>` : ''}`;
+    const par = (fs || []).filter(f => f.papel !== 'provável');
+    return par.length ? `<p style="font-size:13px">📚 Parecidas, para o agrônomo descartar: ${esc(par.map(f => f.titulo).join(', '))}</p>` : '';
   }
   function ligarDiag(el, d) {
     const box = el.querySelector('.diag'); if (!box) return;
@@ -470,10 +473,10 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
         btn.disabled = false; btn.textContent = '🩺 Tentar de novo'; return;
       }
       const lista = (t, xs) => xs && xs.length ? `<h6>${t}</h6><ul class="perg" style="list-style:disc;padding-left:20px">${xs.map(x => `<li style="display:list-item;border:0;padding:2px 0">${esc(x)}</li>`).join('')}</ul>` : '';
-      saida.innerHTML = `<div class="conc"><div>Doença mais provável</div><div class="doenca">${esc(c.doenca)}</div>
+      saida.innerHTML = `<div class="conc"><div>Conclusão (mapa + rede + sintomas + clima)</div><div class="doenca">${esc(c.doenca)}</div>
         <p>Confiança: <b>${esc(c.confianca || '?')}</b>${c.outras.length ? ' · outras possibilidades: ' + esc(c.outras.join(', ')) : ''}</p>
         <p>${esc(c.justificativa || '')}</p>
-${fichasHtml(c.base_doencas)}
+${c.mapa_top3 && c.mapa_top3.length ? `<p>🔥 Mapa de calor (top 3): ${esc(c.mapa_top3.map((x, i) => (i + 1) + '. ' + x.doenca + ' ' + pct(x.voto)).join(' · '))}</p>` : ''}${fichasHtml(c.base_doencas)}
         ${lista('Por que pode ter acontecido', c.causas)}${lista('Cuidados iniciais', c.cuidados)}${lista('Para o agrônomo conferir', c.para_o_especialista)}
         ${c.fontes.length ? `<p style="font-size:12.5px;color:var(--mut)">Fontes da base: ${esc(c.fontes.join('; '))}</p>` : ''}
         <a class="pdf" href="${API + c.relatorio}" download>📄 Baixar relatório PDF para o agrônomo</a>
