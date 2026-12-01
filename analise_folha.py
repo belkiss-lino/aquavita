@@ -211,6 +211,36 @@ def quadrados_de_folha(im, tamanhos=TAMANHOS_QUADRADO, min_folha=MIN_FOLHA_NO_QU
 
 
 
+# ---------- pontinhos brancos de oídio (novo na v4.3) ----------
+# Oídio fraco aparece como MUITOS pontinhos brancos redondos espalhados na folha. Eles são pequenos demais para a rede
+# (que vê cada quadrado em 128×128), então aqui eles são contados direto na foto, em resolução maior.
+LADO_PONTOS = 768
+MIN_PONTOS_OIDIO = 95        # pontinhos por 10.000 pixels de folha (nas folhas sadias testadas, o máximo foi 87)
+
+def pontos_brancos(im, lado=LADO_PONTOS):
+    im = im.convert("RGB").copy()
+    im.thumbnail((lado, lado))
+    folha, _, _, _ = mascaras_da_foto(im)
+    f = np.asarray(Image.fromarray(folha.astype(np.uint8) * 255).resize(im.size, Image.NEAREST)) > 0
+    f = ndi.binary_erosion(f, iterations=4)               # longe da borda da folha
+    if f.sum() < 500:
+        return 0.0
+    hsv = np.asarray(im.convert("HSV")).astype(np.float32) / 255
+    s, v = hsv[..., 1], hsv[..., 2]
+    claro = v - ndi.grey_opening(v, size=(9, 9))          # bem mais claro que a folha em volta
+    ponto = (claro > 0.10) & (s < 0.40) & f
+    rot, n = ndi.label(ponto)
+    if n == 0:
+        return 0.0
+    areas = ndi.sum(ponto, rot, np.arange(1, n + 1))
+    redondos = 0
+    for k, (ys, xs) in enumerate(ndi.find_objects(rot)):
+        a, b = ys.stop - ys.start, xs.stop - xs.start
+        if 3 <= areas[k] <= 80 and max(a, b) <= 3 * min(a, b) + 1:   # pontinho redondo, não risco de reflexo na nervura
+            redondos += 1
+    return float(redondos / f.sum() * 1e4)
+
+
 # ======================================================================
 # Modelo
 # ======================================================================
@@ -295,8 +325,8 @@ def preparar(im):
     return tf.image.resize(np.asarray(im, dtype=np.float32), TAMANHO, antialias=True).numpy()
 
 
-# regra v4.2 (recorte e regra v4.2; mesma rede v4.1)
-REGRA = "v4.2"
+# regra v4.3 (recorte e regra v4.3; mesma rede v4.1)
+REGRA = "v4.3"
 LIMIAR_RUIM_QUADRADO = 0.85  # certeza mínima da rede no quadrado
 MIN_QUADRADOS_RUINS = 2      # quadrados doentes para responder folha_ruim (1 se a foto só tem 1 ou 2 quadrados)
 MAX_BOA = 0.50               # folha_boa: nenhum quadrado acima de 50%...
@@ -328,9 +358,13 @@ def _decidir(q_inteira, q):
 FOTO_BORRADA = 0.5           # v4.2: metade ou mais dos quadrados de folha borrados = pedir outra foto (se não for doença clara)
 AVISO_BORRADA = 0.3          # a partir daqui, o pedido de outra foto lembra de deixar a folha em foco
 
-def decidir(q_inteira, q, fracao_borrada=0.0):
+def decidir(q_inteira, q, fracao_borrada=0.0, pontos=0.0):
     n = len(q)
     classe, conf, i, obs = _decidir(q_inteira, q)
+    # v4.3: muitos pontinhos brancos na folha + a rede já desconfiada (algum quadrado >= 50%) = oídio
+    if classe != "folha_ruim" and n and pontos >= MIN_PONTOS_OIDIO and q.max() >= 0.5:
+        i = int(np.argmax(q))
+        return "folha_ruim", float(q[i]), i, f"muitos pontinhos brancos na folha ({pontos:.0f} por 10 mil pixels): possível oídio"
     if i is not None and i >= n:                        # quem decidiu foi a foto inteira (v4.2)
         i, obs = None, obs + " (a foto inteira também votou: a folha está pequena na foto)"
     if fracao_borrada >= FOTO_BORRADA and classe == "folha_boa":
@@ -338,7 +372,6 @@ def decidir(q_inteira, q, fracao_borrada=0.0):
     if classe == "incerto" and fracao_borrada >= AVISO_BORRADA:
         obs += "; parte da foto está borrada: tire outra com a folha em foco"
     return classe, conf, i, obs
-
 
 def grad_cam(m, arr, classe_idx):
     with tf.GradientTape() as tape:
@@ -387,22 +420,31 @@ def _foto_com_quadrados(im, caixas, q, mascaras, i_decidiu):
     return base
 
 
-def analisar(m, arquivo):
-    """Recebe o caminho ou um arquivo aberto (bytes) da foto e devolve um dicionário pronto para virar JSON."""
+def analisar(m, arquivo, com_imagens=True):
+    """com_imagens=False pula o mapa de calor e as imagens (o app do cliente não mostra; fica mais rápido).
+    Recebe o caminho ou um arquivo aberto (bytes) da foto e devolve um dicionário pronto para virar JSON."""
     im = abrir_foto(arquivo)
     caixas, mascaras = quadrados_de_folha(im)
     lote = np.stack([preparar(im)] + [preparar(im.crop(c)) for c in caixas])
     q_todos = m["modelo"].predict(lote, verbose=0)[:, RUIM]
     q_inteira, q = float(q_todos[0]), q_todos[1:]
     borrada = NITIDEZ.get("fracao_borrada", 0.0)
-    classe, conf, i, obs = decidir(q_inteira, q, borrada)
+    pontos = pontos_brancos(im)
+    classe, conf, i, obs = decidir(q_inteira, q, borrada, pontos)
 
+    resultado_imagens = None
     arr = lote[1 + i] if i is not None else lote[0]
-    k = RUIM if classe != "folha_boa" else BOA            # incerto: mostra onde a rede viu doença
-    mapa = grad_cam(m, arr, k)
-    quadrado = Image.fromarray(arr.astype(np.uint8)).resize((256, 256), Image.LANCZOS)
-    calor = Image.fromarray(_cores_calor(mapa)).resize((256, 256), Image.BILINEAR)
-    calor = Image.blend(quadrado, calor, 0.45)
+    if com_imagens:
+        k = RUIM if classe != "folha_boa" else BOA            # incerto: mostra onde a rede viu doença
+        mapa = grad_cam(m, arr, k)
+        quadrado = Image.fromarray(arr.astype(np.uint8)).resize((256, 256), Image.LANCZOS)
+        calor = Image.fromarray(_cores_calor(mapa)).resize((256, 256), Image.BILINEAR)
+        calor = Image.blend(quadrado, calor, 0.45)
+        resultado_imagens = {
+              "foto_com_quadrados": _png_base64(_foto_com_quadrados(im, caixas, q, mascaras, i), 900),
+              "quadrado_que_decidiu": _png_base64(quadrado),
+              "mapa_de_calor": _png_base64(calor),
+        }
 
     return {
         "classe": classe,                                  # folha_boa | folha_ruim | incerto
@@ -417,13 +459,10 @@ def analisar(m, arquivo):
             "maior_chance_doenca": round(float(q.max()), 3) if len(q) else None,
             "chance_doenca_foto_inteira": round(q_inteira, 3),
             "fracao_borrada": round(float(borrada), 2),
+            "pontos_brancos": round(float(pontos), 1),
             "quadrado_que_decidiu": list(map(int, caixas[i])) if i is not None else None,
         },
-        "imagens": {
-            "foto_com_quadrados": _png_base64(_foto_com_quadrados(im, caixas, q, mascaras, i), 900),
-            "quadrado_que_decidiu": _png_base64(quadrado),
-            "mapa_de_calor": _png_base64(calor),
-        },
+        "imagens": resultado_imagens,
         "modelo_versao": m["versao"],
         "regra": REGRA,
         "aviso": "Triagem automática por imagem. Não substitui a avaliação de um agrônomo.",

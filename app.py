@@ -8,13 +8,20 @@ Rotas:
   GET  /             a tela (pasta web/)
   GET  /saude        diz se o modelo está carregado e qual versão
   POST /analisar     recebe a foto (campo "foto": jpg, png ou webp) e devolve a análise em JSON
-  POST /perguntar    reservado para o agente de Cultivo (Gemini + RAG). Ainda não ligado.
+  POST /perguntar    pergunta de texto -> agente de Cultivo (Gemini + RAG, com fontes)
+  POST /clima        {"lat","lon"} | {"cep"} | {"cidade"} -> clima da região + alertas (Open-Meteo, CC BY 4.0)
+                     A posição é arredondada (~10 km) e não é salva. Vai em POST para não aparecer no log.
+
+Chave do Gemini (só para as perguntas de texto): variável GEMINI_API_KEY ou arquivo chave_gemini.txt
+nesta pasta. Sem chave, as fotos funcionam normalmente e o chat avisa que falta a chave.
 """
-import os, sys, argparse, threading, webbrowser
+import os, re, sys, json, argparse, threading, webbrowser
 
 from flask import Flask, jsonify, request, send_from_directory
 
 import analise_folha
+import cultivo_agente
+import clima
 
 PASTA_WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 TIPOS_ACEITOS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".bmp"}
@@ -22,6 +29,8 @@ TIPOS_ACEITOS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".bmp"}
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024          # fotos até 25 MB
 MODELO = None                                                 # carregado uma vez no início
+AGENTE, MOTIVO_SEM_AGENTE = None, "nao_iniciado"              # agente de Cultivo
+TRAVA_FOTO, TRAVA_TEXTO = threading.Lock(), threading.Lock()  # um pedido de cada tipo por vez
 
 
 # ----------------------------------------------------------------------
@@ -73,18 +82,58 @@ def montar_mensagem(r):
     return r
 
 
-def responder_pergunta(texto):
-    """LUGAR DO AGENTE DE CULTIVO (Gemini + RAG), ainda não ligado.
-    Para ligar depois, algo como:
-        agente = AquaVitaReAct(PASTA_BASE, cliente, types)       # do caderno AquaVita_Cultivo_1.0
-        saida = agente.responder(texto, detalhes='')
-        return {"pronto": True, "resposta": saida["resposta"], "fontes": ...}
-    """
-    return {
-        "pronto": False,
-        "resposta": "As perguntas por texto chegam em breve, com o agente de Cultivo. "
-                    "Por enquanto, mande a foto de uma folha de morango que eu digo se ela está saudável. 📷",
-    }
+AVISOS_SEM_AGENTE = {
+    "sem_chave": "O agente de Cultivo está desligado porque falta a chave do Gemini (GEMINI_API_KEY). "
+                 "Veja o LEIA-ME para colocar a chave. As fotos continuam funcionando. 📷",
+    "sem_base": "O agente de Cultivo está desligado porque a base de documentos (pasta base_rag) não foi encontrada.",
+    "sem_biblioteca": "O agente de Cultivo está desligado porque falta a biblioteca google-genai. "
+                      "Rode o arquivo de iniciar de novo para instalar.",
+}
+
+
+def clima_seguro(local):
+    """Clima da região ou None. Nunca derruba a foto nem a pergunta se a Open-Meteo falhar."""
+    if not local:
+        return None, None
+    try:
+        return clima.clima_do_pedido(local)
+    except Exception as erro:
+        app.logger.warning("clima indisponível: %s", type(erro).__name__)
+        return None, None
+
+
+def limpar_nome(nome):
+    """Só letras, espaço, hífen e apóstrofo; até 40 caracteres. O nome não é salvo, só vai para esta resposta."""
+    return re.sub(r"[^\w\s'-]|\d|_", "", str(nome or ""))[:40].strip()
+
+
+def responder_pergunta(texto, local=None, nome=""):
+    if not texto:
+        return {"pronto": False, "resposta": "Escreva sua dúvida sobre o cultivo de morangos."}
+    if AGENTE is None:
+        return {"pronto": False, "aviso": True,
+                "resposta": AVISOS_SEM_AGENTE.get(MOTIVO_SEM_AGENTE, "O agente de Cultivo não abriu. Veja a janela do servidor.")}
+    try:
+        with TRAVA_TEXTO:
+            dados_clima, nome_local = clima_seguro(local)
+            detalhes = clima.resumo_para_agente(dados_clima, nome_local) if dados_clima else ""
+            nome = limpar_nome(nome)
+            if nome:
+                detalhes = (f"Nome do cliente: {nome} (use o nome ao responder). " + detalhes).strip()
+            saida = cultivo_agente.responder_para_app(AGENTE, texto[:1500], detalhes)
+            if dados_clima:
+                saida["usou_clima"] = True
+            return saida
+    except Exception as erro:
+        app.logger.exception("falha no agente de Cultivo")
+        msg = str(erro)
+        if "429" in msg:
+            texto_erro = "O Gemini está no limite de uso agora (erro 429). Espere um minuto e tente de novo."
+        elif any(c in msg for c in ("401", "403", "API key", "API_KEY")):
+            texto_erro = "O Gemini recusou a chave. Confira se a GEMINI_API_KEY está certa."
+        else:
+            texto_erro = "Não consegui falar com o Gemini agora. Confira a internet e tente de novo."
+        return {"pronto": False, "aviso": True, "resposta": texto_erro}
 
 
 # ----------------------------------------------------------------------
@@ -103,7 +152,8 @@ def arquivos(arquivo):
 @app.get("/saude")
 def saude():
     return jsonify(ok=MODELO is not None, modelo_versao=MODELO and MODELO["versao"],
-                   modelo_arquivo=MODELO and MODELO["arquivo"], regra=analise_folha.REGRA, cultivo_ligado=False)
+                   modelo_arquivo=MODELO and MODELO["arquivo"], regra=analise_folha.REGRA, cultivo_ligado=AGENTE is not None,
+                   cultivo_motivo=MOTIVO_SEM_AGENTE)
 
 
 @app.post("/analisar")
@@ -115,18 +165,40 @@ def analisar():
     if ext and ext not in TIPOS_ACEITOS:
         return jsonify(erro=f"Tipo de arquivo {ext} não aceito. Use jpg, png ou webp."), 400
     try:
-        resultado = analise_folha.analisar(MODELO, foto.stream)
+        with TRAVA_FOTO:
+            resultado = analise_folha.analisar(MODELO, foto.stream, com_imagens=False)
     except Exception as erro:
         app.logger.exception("falha na análise")
         return jsonify(erro="Não consegui abrir essa imagem. Tente outra foto (jpg, png ou webp).",
                        detalhe=str(erro)), 422
-    return jsonify(montar_mensagem(resultado))
+    resultado = montar_mensagem(resultado)
+    try:
+        local = json.loads(request.form.get("local") or "null")
+    except ValueError:
+        local = None
+    dados_clima, _ = clima_seguro(local)
+    if dados_clima:
+        resultado["alertas_clima"] = dados_clima["alertas"]
+    return jsonify(resultado)
 
 
 @app.post("/perguntar")
 def perguntar():
     dados = request.get_json(silent=True) or {}
-    return jsonify(responder_pergunta((dados.get("texto") or "").strip()))
+    return jsonify(responder_pergunta((dados.get("texto") or "").strip(), dados.get("local"), dados.get("nome")))
+
+
+@app.post("/clima")
+def rota_clima():
+    dados = request.get_json(silent=True) or {}
+    try:
+        info, nome = clima.clima_do_pedido(dados)
+    except Exception as erro:
+        app.logger.warning("clima indisponível: %s", type(erro).__name__)
+        return jsonify(ok=False, erro="Não consegui buscar o clima agora. Confira a internet."), 502
+    if not info:
+        return jsonify(ok=False, erro="Não achei esse lugar. Confira o CEP ou o nome da cidade."), 404
+    return jsonify(ok=True, local=nome, fonte=clima.FONTE, **info)
 
 
 @app.errorhandler(413)
@@ -135,16 +207,23 @@ def grande_demais(_):
 
 
 def iniciar(modelo=None, porta=8000, abrir_navegador=True, host="0.0.0.0"):
-    global MODELO
+    global MODELO, AGENTE, MOTIVO_SEM_AGENTE
     MODELO = analise_folha.carregar_modelo(modelo)
+    try:
+        AGENTE, MOTIVO_SEM_AGENTE = cultivo_agente.criar_agente()
+    except Exception as erro:
+        AGENTE, MOTIVO_SEM_AGENTE = None, "erro"
+        print(f"⚠️  O agente de Cultivo não abriu: {type(erro).__name__}: {erro}")
+    if AGENTE is None and MOTIVO_SEM_AGENTE in AVISOS_SEM_AGENTE:
+        print("⚠️  " + AVISOS_SEM_AGENTE[MOTIVO_SEM_AGENTE].replace(" 📷", ""))
     if abrir_navegador:
         threading.Timer(1.5, lambda: webbrowser.open(f"http://localhost:{porta}")).start()
     print(f"\n🍓 AquaVita rodando em  http://localhost:{porta}   (para parar: Ctrl+C)\n")
-    app.run(host=host, port=porta, debug=False, use_reloader=False, threaded=False)
+    app.run(host=host, port=porta, debug=False, use_reloader=False, threaded=True)
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description="AquaVita · app de fotos")
+    p = argparse.ArgumentParser(description="AquaVita · app (fotos + agente de Cultivo)")
     p.add_argument("--modelo", help="caminho do .keras (padrão: o mais novo da pasta modelo/)")
     p.add_argument("--porta", type=int, default=int(os.environ.get("PORT", 8000)))
     p.add_argument("--sem-navegador", action="store_true", help="não abrir o navegador sozinho")
