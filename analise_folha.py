@@ -420,6 +420,22 @@ def _foto_com_quadrados(im, caixas, q, mascaras, i_decidiu):
     return base
 
 
+def _mapa_na_foto(im, caixa, mapa):
+    """Foto inteira com o mapa de calor pintado só no pedaço que decidiu (ou na foto toda) e uma moldura."""
+    base = im.convert("RGB").copy()
+    x0, y0, x1, y1 = caixa if caixa is not None else (0, 0, im.width, im.height)
+    pedaco = base.crop((x0, y0, x1, y1))
+    calor = Image.fromarray(_cores_calor(mapa)).resize(pedaco.size, Image.BILINEAR)
+    forca = np.clip((mapa - 0.2) / 0.6, 0, 1)              # só pinta onde a rede olhou (o resto fica com a cor da foto)
+    alfa = Image.fromarray((forca * 230).astype(np.uint8)).resize(pedaco.size, Image.BILINEAR)
+    pedaco.paste(calor, (0, 0), alfa)                      # mais forte onde a rede olhou mais
+    base.paste(pedaco, (x0, y0))
+    if caixa is not None:
+        esp = max(3, round(max(im.size) / 200))
+        ImageDraw.Draw(base).rectangle((x0, y0, x1, y1), outline=(255, 255, 255), width=esp)
+    return base
+
+
 def analisar(m, arquivo, com_imagens=True):
     """com_imagens=False pula o mapa de calor e as imagens (o app do cliente não mostra; fica mais rápido).
     Recebe o caminho ou um arquivo aberto (bytes) da foto e devolve um dicionário pronto para virar JSON."""
@@ -444,6 +460,7 @@ def analisar(m, arquivo, com_imagens=True):
               "foto_com_quadrados": _png_base64(_foto_com_quadrados(im, caixas, q, mascaras, i), 900),
               "quadrado_que_decidiu": _png_base64(quadrado),
               "mapa_de_calor": _png_base64(calor),
+              "foto_com_mapa": _png_base64(_mapa_na_foto(im, caixas[i] if i is not None else None, mapa), 900),
         }
 
     return {

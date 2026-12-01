@@ -76,6 +76,13 @@ body.offline .banner{display:block}
 .cite:hover{background:var(--berry);color:#fff}
 .res{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .leafwrap{flex:none}
+.mapa{margin:12px 0 4px;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:8px 12px;background:rgba(255,255,255,.55)}
+.mapa summary{cursor:pointer;font-weight:700}
+.mapas{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.mapas figure{margin:0;flex:1 1 220px;min-width:0}
+.mapas figure.zoom{flex:0 1 200px}
+.mapas img{width:100%;height:auto;border-radius:14px;display:block}
+.mapas figcaption,.mapa .nota{font-size:12px;color:var(--mut);margin-top:4px;display:block}
 .leafwrap img{width:190px;height:190px;border-radius:22px 26px 20px 28px;display:block;object-fit:cover}
 .leafwrap small{display:block;text-align:center;color:var(--mut);font-size:12px;font-style:italic;margin-top:4px}
 .verdict{flex:1;min-width:220px}
@@ -334,16 +341,31 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
     const dados = new FormData(); dados.append('foto', f, f.name || 'foto.jpg'); if (LOCAL) dados.append('local', JSON.stringify(LOCAL));
     let r;
     try {
-      const [resp] = await Promise.all([fetch(API + '/analisar', { method: 'POST', body: dados }), sleep(300)]);
+      const ctrl = new AbortController(), limite = setTimeout(() => ctrl.abort(), 75000);   // nunca fica parado para sempre
+      const [resp] = await Promise.all([fetch(API + '/analisar', { method: 'POST', body: dados, signal: ctrl.signal }), sleep(300)])
+        .finally(() => clearTimeout(limite));
       r = await resp.json();
       if (!resp.ok) throw new Error(r.erro || 'Erro no servidor');
     } catch (e) {
       parar();
-      const msg = e instanceof TypeError ? 'Não consegui falar com o servidor. Ele está ligado?' : e.message;
+      const msg = e.name === 'AbortError' ? 'A análise demorou demais. Tente de novo daqui a pouco.'
+        : e instanceof TypeError ? 'Não consegui falar com o servidor. Ele está ligado?' : e.message;
       bot(`<div class="bubble"><div class="warn erro">⚠️ ${esc(msg)}</div><div class="acoes"><button class="again" type="button">📷 Tentar outra foto</button></div></div>`).querySelector('.again').onclick = pick;
       return;
     }
     parar(); mostrarResultado(r, url);
+  }
+
+  // Mapa de calor: onde a rede neural olhou para decidir (vermelho/amarelo = mais atenção)
+  function mapaHtml(r) {
+    const im = r.imagens; if (!im || !im.foto_com_mapa) return '';
+    const ruim = r.classe === 'folha_ruim';
+    const titulo = ruim ? '🔍 Onde a rede viu o problema' : r.classe === 'incerto' ? '🔍 Onde a rede ficou em dúvida' : '🔍 Onde a rede olhou';
+    const gem = (r.decidiu || '').startsWith('Gemini (rede') ? ' Nesta foto quem decidiu foi o Gemini; o mapa é da rede, que tinha ficado em dúvida.' : '';
+    return `<details class="mapa"${ruim ? ' open' : ''}><summary>${titulo}</summary>
+      <div class="mapas"><figure><img src="${im.foto_com_mapa}" alt="mapa de calor na foto"><figcaption>Mapa de calor: vermelho e amarelo = onde a rede prestou mais atenção (moldura branca = pedaço que decidiu).</figcaption></figure>
+      <figure class="zoom"><img src="${im.mapa_de_calor}" alt="pedaço ampliado com o mapa de calor"><figcaption>O pedaço da moldura, ampliado.</figcaption></figure></div>
+      <small class="nota">O mapa mostra onde a rede olhou, não o contorno exato da doença.${gem}</small></details>`;
   }
 
   // Para o cliente: só a resposta e o que fazer (sem mapa de calor, quadrados nem porcentagens)
@@ -352,9 +374,10 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
     const badge = incerto ? `<div class="badge duvida">🤔 ${esc(r.titulo)}</div>`
       : ruim ? `<div class="badge ruim">🍂 ${esc(r.titulo)}</div>` : `<div class="badge boa">🌿 ${esc(r.titulo)}</div>`;
     const el = bot(`<div class="bubble">
-      <div class="agentes"><span>📷 análise da folha</span></div>
+      <div class="agentes"><span>📷 análise da folha</span>${(r.decidiu || '').startsWith('Gemini (rede') ? '<span>🤖 segunda opinião: Gemini</span>' : r.nao_e_folha ? '<span>🤖 conferido pelo Gemini</span>' : ''}</div>
       <div class="res"><div class="leafwrap"><img src="${url}" alt="sua foto"><small>sua foto</small></div>
         <div class="verdict">${badge}<p class="what">${esc(comNome(r.texto))}</p></div></div>
+      ${mapaHtml(r)}
       <div class="todo"><h5>${esc(r.dicas_titulo)}</h5><ul>${r.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
       ${(r.alertas_clima || []).length ? `<div class="todo"><h5>🌦️ Clima na sua região</h5></div>${listaAlertas(r.alertas_clima)}${CREDITO}` : ''}
       ${incerto ? '' : `<div class="warn">⚠️ ${esc(r.aviso)}</div>`}

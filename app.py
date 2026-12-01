@@ -12,25 +12,31 @@ Rotas:
   POST /clima        {"lat","lon"} | {"cep"} | {"cidade"} -> clima da região + alertas (Open-Meteo, CC BY 4.0)
                      A posição é arredondada (~10 km) e não é salva. Vai em POST para não aparecer no log.
 
-Chave do Gemini (só para as perguntas de texto): variável GEMINI_API_KEY ou arquivo chave_gemini.txt
-nesta pasta. Sem chave, as fotos funcionam normalmente e o chat avisa que falta a chave.
+Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável GEMINI_API_KEY ou arquivo
+chave_gemini.txt nesta pasta. Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
+
+Regra das fotos (v4.3 + Gemini, 23/11/2026): a rede v4.3 decide primeiro. Só quando ela fica em dúvida
+("incerto") a foto vai para o Gemini (segunda_opiniao.py). Para desligar: python app.py --sem-segunda-opiniao
 """
-import os, re, sys, json, argparse, threading, webbrowser
+import io, os, re, sys, json, argparse, threading, webbrowser
 
 from flask import Flask, jsonify, request, send_from_directory
 
 import analise_folha
 import cultivo_agente
 import clima
+import segunda_opiniao
 
 PASTA_WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
-TIPOS_ACEITOS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".bmp"}
+TIPOS_ACEITOS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic", ".heif", ".bmp"}
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024          # fotos até 25 MB
 MODELO = None                                                 # carregado uma vez no início
 AGENTE, MOTIVO_SEM_AGENTE = None, "nao_iniciado"              # agente de Cultivo
 TRAVA_FOTO, TRAVA_TEXTO = threading.Lock(), threading.Lock()  # um pedido de cada tipo por vez
+CHECAR_FOLHA = True                                           # Gemini olha toda foto: não é folha de morango -> pede outra (--sem-checar-folha)
+MOSTRAR_MAPA = True                                           # mapa de calor no cartão da foto (--sem-mapa desliga)
 
 
 # ----------------------------------------------------------------------
@@ -45,6 +51,16 @@ DICAS_FOTO = [
 
 
 def montar_mensagem(r):
+    so = r.get("segunda_opiniao")
+    if r.get("nao_e_folha"):
+        r["titulo"] = "Isso não parece folha de morango"
+        r["texto"] = ("Pedi para o Gemini conferir a foto, e ela não parece mostrar folha de morango"
+                      + (f" ({so['motivo'].rstrip('.')})" if so and so.get("motivo") else "")
+                      + ". Pode me mandar uma foto de uma folha de morango, de perto?")
+        r["dicas_titulo"] = "Como tirar uma foto melhor"
+        r["dicas"] = DICAS_FOTO
+        r["fonte_dicas"] = "dicas gerais"
+        return r
     if r["classe"] == "folha_ruim":
         r["titulo"] = "Folha com sinal de doença"
         r["texto"] = ("Encontrei um sinal de problema nesta folha (mancha de doença ou queima das bordas). "
@@ -78,6 +94,12 @@ def montar_mensagem(r):
             r["texto"] = "Não consegui decidir se a folha está saudável ou doente. Pode me mandar outra foto?"
         r["dicas_titulo"] = "Como tirar uma foto melhor"
         r["dicas"] = DICAS_FOTO
+    if so and r["classe"] == "incerto" and r.get("decidiu") != "rede v4.3":
+        r["texto"] += (" Pedi também uma segunda análise (Gemini), e ela também ficou em dúvida"
+                       + (f": {so['motivo'].rstrip('.')}." if so.get("motivo") else "."))
+    if so and r["decidiu"].startswith("Gemini"):
+        r["texto"] = ("A rede de imagens ficou em dúvida, então pedi uma segunda análise (Gemini). " + r["texto"]
+                      + (f" Motivo: {so['motivo'].rstrip('.')}." if so.get("motivo") else ""))
     r["fonte_dicas"] = "dicas gerais"         # depois: "agente de Cultivo" com as fontes das apostilas
     return r
 
@@ -153,7 +175,8 @@ def arquivos(arquivo):
 def saude():
     return jsonify(ok=MODELO is not None, modelo_versao=MODELO and MODELO["versao"],
                    modelo_arquivo=MODELO and MODELO["arquivo"], regra=analise_folha.REGRA, cultivo_ligado=AGENTE is not None,
-                   cultivo_motivo=MOTIVO_SEM_AGENTE)
+                   cultivo_motivo=MOTIVO_SEM_AGENTE, segunda_opiniao_ligada=segunda_opiniao.ligado(),
+                   segunda_opiniao_motivo=segunda_opiniao.MOTIVO_DESLIGADO)
 
 
 @app.post("/analisar")
@@ -166,11 +189,29 @@ def analisar():
         return jsonify(erro=f"Tipo de arquivo {ext} não aceito. Use jpg, png ou webp."), 400
     try:
         with TRAVA_FOTO:
-            resultado = analise_folha.analisar(MODELO, foto.stream, com_imagens=False)
+            dados_da_foto = foto.read()
+            resultado = analise_folha.analisar(MODELO, io.BytesIO(dados_da_foto), com_imagens=MOSTRAR_MAPA)
     except Exception as erro:
         app.logger.exception("falha na análise")
         return jsonify(erro="Não consegui abrir essa imagem. Tente outra foto (jpg, png ou webp).",
                        detalhe=str(erro)), 422
+    resultado["decidiu"] = "rede v4.3"
+    rede_incerta = resultado["classe"] == "incerto"
+    # Uma chamada só ao Gemini: com CHECAR_FOLHA em toda foto (é folha de morango?), sem ela só quando a rede fica em dúvida.
+    if resultado.get("achou_folha") and segunda_opiniao.ligado() and (CHECAR_FOLHA or rede_incerta):
+        resultado["classe_rede"] = resultado["classe"]
+        so = segunda_opiniao.opinar(dados_da_foto, foto.mimetype)        # None se der erro: segue só com a rede
+        if so:
+            resultado["segunda_opiniao"] = so
+            if CHECAR_FOLHA and so.get("e_morango") == "nao":
+                resultado.update(classe="incerto", pedir_nova_foto=True, nao_e_folha=True, imagens=None,
+                                 decidiu="Gemini (não é folha de morango)")
+            elif rede_incerta and so["classe"] != "incerto":
+                resultado["classe"] = so["classe"]
+                resultado["pedir_nova_foto"] = False
+                resultado["decidiu"] = "Gemini (rede em dúvida)"
+            elif rede_incerta:
+                resultado["decidiu"] = "rede e Gemini em dúvida"
     resultado = montar_mensagem(resultado)
     try:
         local = json.loads(request.form.get("local") or "null")
@@ -206,9 +247,16 @@ def grande_demais(_):
     return jsonify(erro="A foto é grande demais (máximo 25 MB)."), 413
 
 
-def iniciar(modelo=None, porta=8000, abrir_navegador=True, host="0.0.0.0"):
+def iniciar(modelo=None, porta=8000, abrir_navegador=True, host="0.0.0.0", com_segunda_opiniao=True):
     global MODELO, AGENTE, MOTIVO_SEM_AGENTE
     MODELO = analise_folha.carregar_modelo(modelo)
+    if not com_segunda_opiniao:
+        segunda_opiniao.MOTIVO_DESLIGADO = "desligada"
+        print("ℹ️  Segunda opinião do Gemini desligada: fotos só com a rede v4.3.")
+    elif segunda_opiniao.ligar(cultivo_agente.ler_chave()):
+        print("✅ Segunda opinião ligada: quando a rede v4.3 ficar em dúvida, o Gemini decide.")
+    else:
+        print("ℹ️  Segunda opinião desligada (sem chave do Gemini): fotos só com a rede v4.3.")
     try:
         AGENTE, MOTIVO_SEM_AGENTE = cultivo_agente.criar_agente()
     except Exception as erro:
@@ -227,5 +275,10 @@ if __name__ == "__main__":
     p.add_argument("--modelo", help="caminho do .keras (padrão: o mais novo da pasta modelo/)")
     p.add_argument("--porta", type=int, default=int(os.environ.get("PORT", 8000)))
     p.add_argument("--sem-navegador", action="store_true", help="não abrir o navegador sozinho")
+    p.add_argument("--sem-checar-folha", action="store_true", help="Gemini só nas fotos em dúvida (não confere se é folha)")
+    p.add_argument("--sem-mapa", action="store_true", help="não mostrar o mapa de calor (resposta mais leve)")
+    p.add_argument("--sem-segunda-opiniao", action="store_true", help="fotos só com a rede v4.3 (sem Gemini)")
     a = p.parse_args()
-    iniciar(a.modelo, a.porta, not a.sem_navegador)
+    MOSTRAR_MAPA = not a.sem_mapa
+    CHECAR_FOLHA = not a.sem_checar_folha
+    iniciar(a.modelo, a.porta, not a.sem_navegador, com_segunda_opiniao=not a.sem_segunda_opiniao)
