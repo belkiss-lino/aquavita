@@ -1,0 +1,7 @@
+# Só o que o teste automático precisa (sem Flask, Gemini, LangChain...). Mesmas versões do app.
+tensorflow-cpu==2.21.0
+keras==3.15.1
+numpy
+pillow>=11.3
+scipy>=1.11
+h5py>=3.10

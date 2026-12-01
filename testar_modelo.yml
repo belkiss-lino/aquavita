@@ -1,0 +1,70 @@
+# AquaVita · MLOps parte 3: teste automático do modelo de folhas.
+# Roda sozinho a cada envio (commit) que mexe no modelo, na análise da foto ou nos testes.
+# Falha (fica vermelho) se alguma folha doente das fotos de teste sair como "folha_boa".
+# As fotos ficam criptografadas no repositório; a senha fica no Segredo FOTOS_TESTE_SENHA.
+
+name: Testar modelo nas fotos
+
+on:
+  push:
+    paths:
+      - "modelo/**"
+      - "analise_folha.py"
+      - "mlops/**"
+      - ".github/workflows/testar_modelo.yml"
+  pull_request:
+    paths:
+      - "modelo/**"
+      - "analise_folha.py"
+      - "mlops/**"
+  workflow_dispatch:        # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: mlops/requirements-teste.txt
+
+      - name: Instalar só o necessário para a rede
+        run: pip install -r mlops/requirements-teste.txt
+
+      - name: Abrir as fotos de teste (criptografadas)
+        env:
+          FOTOS_TESTE_SENHA: ${{ secrets.FOTOS_TESTE_SENHA }}
+        run: |
+          if [ -z "$FOTOS_TESTE_SENHA" ]; then
+            echo "::error::Falta o Segredo FOTOS_TESTE_SENHA (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+            -in mlops/fotos_teste.zip.enc -out "$RUNNER_TEMP/fotos.zip" -pass env:FOTOS_TESTE_SENHA
+          mkdir -p "$RUNNER_TEMP/fotos"
+          unzip -q "$RUNNER_TEMP/fotos.zip" -d "$RUNNER_TEMP/fotos"
+          rm "$RUNNER_TEMP/fotos.zip"
+
+      - name: Testar o modelo (falha se doença passar como boa)
+        run: python mlops/avaliar_fotos.py --fotos "$RUNNER_TEMP/fotos" --saida resultado_teste
+
+      - name: Guardar o resultado (sem as fotos)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-teste-modelo
+          path: resultado_teste/
+          retention-days: 30
+
+      - name: Apagar as fotos abertas
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/fotos"

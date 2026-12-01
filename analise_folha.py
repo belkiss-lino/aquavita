@@ -436,7 +436,7 @@ def _mapa_na_foto(im, caixa, mapa):
     return base
 
 
-def analisar(m, arquivo, com_imagens=True):
+def analisar(m, arquivo, com_imagens=True, com_evidencia=False):
     """com_imagens=False pula o mapa de calor e as imagens (o app do cliente não mostra; fica mais rápido).
     Recebe o caminho ou um arquivo aberto (bytes) da foto e devolve um dicionário pronto para virar JSON."""
     im = abrir_foto(arquivo)
@@ -450,6 +450,7 @@ def analisar(m, arquivo, com_imagens=True):
 
     resultado_imagens = None
     arr = lote[1 + i] if i is not None else lote[0]
+    mapa = None
     if com_imagens:
         k = RUIM if classe != "folha_boa" else BOA            # incerto: mostra onde a rede viu doença
         mapa = grad_cam(m, arr, k)
@@ -463,7 +464,21 @@ def analisar(m, arquivo, com_imagens=True):
               "foto_com_mapa": _png_base64(_mapa_na_foto(im, caixas[i] if i is not None else None, mapa), 900),
         }
 
+    # 26/11: evidência para o rag_heatmap (só folha_ruim): recorte que decidiu em resolução cheia + Grad-CAM da
+    # classe "ruim" nesse recorte + máscara de folha recortada. Não muda a decisão; o app tira isto antes do JSON.
+    evidencia = None
+    if com_evidencia and classe == "folha_ruim":
+        caixa = caixas[i] if i is not None else (0, 0, im.width, im.height)
+        cam = mapa if mapa is not None else grad_cam(m, arr, RUIM)
+        folha = mascaras[0]
+        esc = folha.shape[1] / im.width
+        x0, y0, x1, y1 = [round(v * esc) for v in caixa]
+        mascara = folha[y0:max(y0 + 1, y1), x0:max(x0 + 1, x1)]
+        evidencia = {"recorte": np.asarray(im.convert("RGB").crop(caixa)), "cam": np.asarray(cam, np.float32),
+                     "mascara": mascara if mascara.any() else None}
+
     return {
+        "_evidencia": evidencia,
         "classe": classe,                                  # folha_boa | folha_ruim | incerto
         "confianca": round(conf, 3),
         "observacao": obs,
@@ -480,6 +495,9 @@ def analisar(m, arquivo, com_imagens=True):
             "quadrado_que_decidiu": list(map(int, caixas[i])) if i is not None else None,
         },
         "imagens": resultado_imagens,
+        # 25/11: quadrados onde a rede viu doença (caixa + chance). O agente de Diagnóstico usa isto
+        # para olhar só esses pedaços com a rede de doenças, sem rodar a v4.3 de novo. Não muda a decisão.
+        "quadrados_doentes": [[list(map(int, caixas[j])), round(float(q[j]), 3)] for j in range(len(q)) if q[j] >= 0.5],
         "modelo_versao": m["versao"],
         "regra": REGRA,
         "aviso": "Triagem automática por imagem. Não substitui a avaliação de um agrônomo.",

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+*.zip
+datasets/
+chave_gemini.txt
+# MLOps (01/12)
+logs/
+src/logs/
+resultado_teste/
+relatorio_monitor/
+mlruns/
+mlflow*.db
+SENHA*
