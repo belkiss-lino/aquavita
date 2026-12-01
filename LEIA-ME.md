@@ -2,7 +2,7 @@
 
 Tela do estilo B (orgânico) ligada à rede neural de verdade. Você manda a foto de uma folha de morango e o app responde **folha saudável**, **folha com sinal de doença** ou **não tenho certeza** (nesse caso ele pede outra foto e dá dicas de como tirar).
 
-Rede: `folha_boa_ruim_v4.1.keras` · recorte automático da v4.1 (o pó branco do oídio não é mais confundido com flor) + regra **v4**: 2 quadrados com doença ≥ 85% = folha ruim (1 se a foto só tem 1 ou 2 quadrados); só 1 quadrado doente = incerto (pede foto de perto); nenhum quadrado acima de 50% = folha boa; senão, incerto. Não precisa de GPU.
+Rede: `folha_boa_ruim_v4.1.keras` · recorte e regra **v4.2** (18/11): 2 quadrados com doença ≥ 85% = folha ruim (1 se a foto só tem 1 ou 2 quadrados); só 1 quadrado doente = incerto (pede foto de perto); nenhum quadrado acima de 50% = folha boa; senão, incerto. Novo na v4.2: quadrado **borrado ou escuro demais não vota**; se metade da folha estiver borrada, o app pede outra foto em foco; com até 3 quadrados (folha pequena na foto), a **foto inteira também vota**, para a borda queimada não ficar de fora. A versão anterior está em `versoes_antigas/v4_1/`. Não precisa de GPU.
 
 ## Rodar no PC (2 passos)
 
@@ -27,7 +27,7 @@ Se a nova rede tiver outros limites ou outra regra, mude as constantes no começ
 | Arquivo | O que é |
 |---|---|
 | `app.py` | servidor (Flask): `/analisar` (foto), `/saude`, `/perguntar` (reservado para o agente de Cultivo) |
-| `analise_folha.py` | recorte da folha, rede, regra v4 e mapa de calor (igual ao caderno `AquaVita_Folha_Pronto_v4_1`) |
+| `analise_folha.py` | recorte da folha, rede, regra v4.2 e mapa de calor (igual ao caderno `AquaVita_Testar_Fotos_Colab_v4_2`) |
 | `web/index.html` | a tela |
 | `modelo/` | o arquivo `.keras` |
 

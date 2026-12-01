@@ -62,6 +62,9 @@ def montar_mensagem(r):
         elif r.get("observacao", "").startswith("possível mancha"):
             r["texto"] = ("Vi uma possível mancha em um lugar só da foto e não quero dar alarme à toa. "
                           "Pode tirar uma foto de perto dessa folha?")
+        elif r["recorte"].get("fracao_borrada", 0) >= 0.3:          # v4.2: foto borrada
+            r["texto"] = ("Parte da foto está borrada (fora de foco), e assim eu não consigo ver bem a folha. "
+                          "Pode tirar outra, com a folha em foco?")
         else:
             r["texto"] = "Não consegui decidir se a folha está saudável ou doente. Pode me mandar outra foto?"
         r["dicas_titulo"] = "Como tirar uma foto melhor"

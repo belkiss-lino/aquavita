@@ -56,6 +56,9 @@ MIN_FOLHA_NO_QUADRADO = 0.75             # v3.1: pelo menos 75% do quadrado tem 
 MIN_FOLHA_RESERVA = 0.60                 # se nenhum quadrado tiver 75%, tenta com 60%
 MAX_QUADRADOS = 12
 TAMANHOS_PEQUENOS = (0.30, 0.22)   # v4: para muda pequena no meio da terra
+MIN_BRILHO_QUADRADO = 0.18               # v4.2: quadrado muito escuro (sombra funda) fica de fora
+NITIDEZ = {}                             # v4.2: quanto da folha está borrada na última foto (a resposta usa)
+MIN_NITIDEZ_RELATIVA = 0.25              # v4.2: quadrado com menos de 25% da nitidez do mais nítido (borrado) fica de fora
 
 
 def _manchas_grandes(mascara, area_min, area_max=None, valores=None, media_min=None):
@@ -163,6 +166,15 @@ def quadrados_de_folha(im, tamanhos=TAMANHOS_QUADRADO, min_folha=MIN_FOLHA_NO_QU
     def fracao(ii, x, y, L):
         return (ii[y + L, x + L] - ii[y, x + L] - ii[y + L, x] + ii[y, x]) / (L * L)
 
+    # v4.2: nitidez e brilho de cada quadrado. Quadrado BORRADO (fora de foco) ou ESCURO demais (sombra) não vota:
+    # a rede não aprendeu a julgar folha assim e confundia borrão/sombra com mancha.
+    NITIDEZ.clear(); NITIDEZ.update(fracao_borrada=0.0, melhor=0.0)
+    peq = im.convert("L").resize((Wm, Hm), Image.BILINEAR)
+    cinza = np.asarray(peq, np.float32) / 255
+    nitidez = ndi.laplace(ndi.gaussian_filter(cinza, 0.7)) ** 2
+    soma_n = np.pad(nitidez.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    soma_v = np.pad(cinza.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+
     def varrer(tamanhos):
         lista = []
         for t in tamanhos:
@@ -170,9 +182,15 @@ def quadrados_de_folha(im, tamanhos=TAMANHOS_QUADRADO, min_folha=MIN_FOLHA_NO_QU
             passo = max(4, L // 4)
             for y in range(0, Hm - L + 1, passo):
                 for x in range(0, Wm - L + 1, passo):
-                    if fracao(soma_o, x, y, L) <= 0.01:
-                        lista.append((fracao(soma_f, x, y, L), x, y, L))
-        return lista
+                    if fracao(soma_o, x, y, L) <= 0.01 and fracao(soma_v, x, y, L) >= MIN_BRILHO_QUADRADO:
+                        lista.append((fracao(soma_f, x, y, L), x, y, L, fracao(soma_n, x, y, L)))
+        if lista:                                   # nitidez comparada com o quadrado mais nítido da própria foto
+            melhor = max(c[4] for c in lista)
+            com_folha = [c for c in lista if c[0] >= min_folha] or lista
+            NITIDEZ["fracao_borrada"] = float(np.mean([c[4] < MIN_NITIDEZ_RELATIVA * melhor for c in com_folha]))
+            NITIDEZ["melhor"] = float(melhor)
+            lista = [c for c in lista if c[4] >= MIN_NITIDEZ_RELATIVA * melhor]
+        return [c[:4] for c in lista]
 
     todos = varrer(tamanhos)
     candidatos = [c for c in todos if c[0] >= min_folha]
@@ -277,23 +295,27 @@ def preparar(im):
     return tf.image.resize(np.asarray(im, dtype=np.float32), TAMANHO, antialias=True).numpy()
 
 
-# regra v4 (igual ao caderno AquaVita_Folha_Pronto_v4_1)
-REGRA = "v4"
-LIMIAR_RUIM_QUADRADO = 0.85  # um quadrado conta como doente com chance de doença >= 85%
+# regra v4.2 (recorte e regra v4.2; mesma rede v4.1)
+REGRA = "v4.2"
+LIMIAR_RUIM_QUADRADO = 0.85  # certeza mínima da rede no quadrado
 MIN_QUADRADOS_RUINS = 2      # quadrados doentes para responder folha_ruim (1 se a foto só tem 1 ou 2 quadrados)
 MAX_BOA = 0.50               # folha_boa: nenhum quadrado acima de 50%...
 FRACAO_BOA = 0.60            # ...pelo menos 60% dos quadrados com chance de doença <= 35%...
 INTEIRA_BOA = 0.60           # ...e a foto inteira abaixo de 60%
+POUCOS_QUADRADOS = 3         # v4.2: com até 3 quadrados, a foto inteira entra como mais um voto
 
-
-def decidir(q_inteira, q):
+def _decidir(q_inteira, q):
     """q = chance de folha_ruim de cada quadrado. Devolve (classe, confiança, índice do quadrado que decidiu, observação)."""
     if len(q) == 0:                                      # não achou folha: usa a foto inteira
         k = RUIM if q_inteira >= 0.5 else BOA
         conf = q_inteira if k == RUIM else 1 - q_inteira
         return (CLASSES[k] if conf >= LIMIAR_CONFIANCA else "incerto"), float(conf), None, "não achei folha; usei a foto inteira"
+    # v4.2: com poucos quadrados (folha pequena ou sozinha na foto), os quadrados podem não pegar a BORDA da folha,
+    # onde fica a queima. Aí a foto inteira também vota, como se fosse mais um quadrado.
+    precisa = 1 if len(q) <= 2 else MIN_QUADRADOS_RUINS     # conta só os quadrados de verdade
+    if len(q) <= POUCOS_QUADRADOS:
+        q = np.append(q, q_inteira)
     fortes = [i for i in range(len(q)) if q[i] >= LIMIAR_RUIM_QUADRADO]
-    precisa = 1 if len(q) <= 2 else MIN_QUADRADOS_RUINS
     if len(fortes) >= precisa:
         i = max(fortes, key=lambda j: q[j])
         return "folha_ruim", float(q[i]), i, f"{len(fortes)} quadrado(s) com sinal de doença"
@@ -302,6 +324,20 @@ def decidir(q_inteira, q):
     if q.max() < MAX_BOA and (q <= 0.35).mean() >= FRACAO_BOA and q_inteira < INTEIRA_BOA:
         return "folha_boa", float(1 - q.mean()), int(q.argmin()), "nenhum quadrado com sinal de doença"
     return "incerto", float(max(q.max(), 1 - q.mean())), int(q.argmax()), "a rede ficou em dúvida"
+
+FOTO_BORRADA = 0.5           # v4.2: metade ou mais dos quadrados de folha borrados = pedir outra foto (se não for doença clara)
+AVISO_BORRADA = 0.3          # a partir daqui, o pedido de outra foto lembra de deixar a folha em foco
+
+def decidir(q_inteira, q, fracao_borrada=0.0):
+    n = len(q)
+    classe, conf, i, obs = _decidir(q_inteira, q)
+    if i is not None and i >= n:                        # quem decidiu foi a foto inteira (v4.2)
+        i, obs = None, obs + " (a foto inteira também votou: a folha está pequena na foto)"
+    if fracao_borrada >= FOTO_BORRADA and classe == "folha_boa":
+        classe, obs = "incerto", "boa parte da foto está borrada"
+    if classe == "incerto" and fracao_borrada >= AVISO_BORRADA:
+        obs += "; parte da foto está borrada: tire outra com a folha em foco"
+    return classe, conf, i, obs
 
 
 def grad_cam(m, arr, classe_idx):
@@ -358,7 +394,8 @@ def analisar(m, arquivo):
     lote = np.stack([preparar(im)] + [preparar(im.crop(c)) for c in caixas])
     q_todos = m["modelo"].predict(lote, verbose=0)[:, RUIM]
     q_inteira, q = float(q_todos[0]), q_todos[1:]
-    classe, conf, i, obs = decidir(q_inteira, q)
+    borrada = NITIDEZ.get("fracao_borrada", 0.0)
+    classe, conf, i, obs = decidir(q_inteira, q, borrada)
 
     arr = lote[1 + i] if i is not None else lote[0]
     k = RUIM if classe != "folha_boa" else BOA            # incerto: mostra onde a rede viu doença
@@ -375,10 +412,11 @@ def analisar(m, arquivo):
         "achou_folha": bool(caixas),
         "recorte": {
             "quadrados": int(len(q)),
-            "doentes": int((q >= LIMIAR_CONFIANCA).sum()),
+            "doentes": int((q >= LIMIAR_RUIM_QUADRADO).sum()),
             "saudaveis": int((q <= 1 - LIMIAR_CONFIANCA).sum()),
             "maior_chance_doenca": round(float(q.max()), 3) if len(q) else None,
             "chance_doenca_foto_inteira": round(q_inteira, 3),
+            "fracao_borrada": round(float(borrada), 2),
             "quadrado_que_decidiu": list(map(int, caixas[i])) if i is not None else None,
         },
         "imagens": {
