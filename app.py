@@ -11,6 +11,16 @@ Rotas:
   POST /perguntar    pergunta de texto -> agente de Cultivo (Gemini + RAG, com fontes)
   POST /clima        {"lat","lon"} | {"cep"} | {"cidade"} -> clima da região + alertas (Open-Meteo, CC BY 4.0)
                      A posição é arredondada (~10 km) e não é salva. Vai em POST para não aparecer no log.
+  POST /diagnostico/concluir   {"id","respostas","nome"} -> doença mais provável (agente de Diagnóstico)
+  GET  /diagnostico/relatorio/<id>   relatório PDF para mandar ao agrônomo
+
+Mapa de calor + base de doenças (26/11/2026, mapa_doencas.py): o diagnóstico também compara o mapa de calor
+com 2.135 folhas doentes com rótulo (base_mapa_calor/) e mostra a ficha da doença provável da base em texto (base_doencas/).
+Agente de Diagnóstico (25/11/2026, diagnostico_agente.py): quando a v4.3 marca "folha_ruim", o app reaproveita
+essa mesma resposta (sem rodar a v4.3 de novo) e chama a rede de doenças v1 (oídio, mancha de Mycosphaerella,
+mancha angular, leaf scorch) + o clima dos 7 dias anteriores; o Gemini só entra se a rede ficar abaixo de 60%
+ou se os sintomas apontarem outra doença. Tudo aparece no mesmo cartão da foto. Desligar: --sem-diagnostico
+Rede de doenças: só uso NÃO comercial (fotos iNaturalist CC BY-NC). Open-Meteo grátis: só NÃO comercial.
 
 Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável GEMINI_API_KEY ou arquivo
 chave_gemini.txt nesta pasta. Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
@@ -18,14 +28,19 @@ chave_gemini.txt nesta pasta. Sem chave, as fotos funcionam como na v4.3 e o cha
 Regra das fotos (v4.3 + Gemini, 23/11/2026): a rede v4.3 decide primeiro. Só quando ela fica em dúvida
 ("incerto") a foto vai para o Gemini (segunda_opiniao.py). Para desligar: python app.py --sem-segunda-opiniao
 """
-import io, os, re, sys, json, argparse, threading, webbrowser
+import io, os, re, sys, json, shutil, secrets, argparse, tempfile, threading, webbrowser
+from collections import OrderedDict
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 
 import analise_folha
 import cultivo_agente
 import clima
 import segunda_opiniao
+try:
+    import diagnostico_agente as da          # agente de Diagnóstico (rede de doenças + clima 7 dias + relatório)
+except Exception as _erro:                   # sem o arquivo: o app segue como antes
+    da, _ERRO_DIAG = None, f"{type(_erro).__name__}: {_erro}"
 
 PASTA_WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 TIPOS_ACEITOS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic", ".heif", ".bmp"}
@@ -37,6 +52,12 @@ AGENTE, MOTIVO_SEM_AGENTE = None, "nao_iniciado"              # agente de Cultiv
 TRAVA_FOTO, TRAVA_TEXTO = threading.Lock(), threading.Lock()  # um pedido de cada tipo por vez
 CHECAR_FOLHA = True                                           # Gemini olha toda foto: não é folha de morango -> pede outra (--sem-checar-folha)
 MOSTRAR_MAPA = True                                           # mapa de calor no cartão da foto (--sem-mapa desliga)
+# agente de Diagnóstico: cada folha doente vira um "caso" guardado só na memória (e a foto numa pasta temporária)
+# até o produtor baixar o relatório. Guarda os últimos 30; os mais velhos são apagados.
+DIAG_MOTIVO, GEMINI_DIAG = "nao_iniciado", None
+CASOS, MAX_CASOS = OrderedDict(), 30
+PASTA_CASOS = None
+TRAVA_DIAG = threading.Lock()
 
 
 # ----------------------------------------------------------------------
@@ -159,6 +180,75 @@ def responder_pergunta(texto, local=None, nome=""):
 
 
 # ----------------------------------------------------------------------
+# Agente de Diagnóstico (só para folha_ruim)
+# ----------------------------------------------------------------------
+def _nome_doenca(k):
+    return da.TODAS.get(k, {}).get("nome", k)
+
+
+def _sem_marcas(t):
+    return re.sub(r"\s*\[FONTE:[^\]]*\]", "", str(t or "")).strip()
+
+
+def iniciar_diagnostico(dados_da_foto, nome_arquivo, resultado, local):
+    """Reaproveita a resposta da v4.3 (resultado) e roda rede de doenças + clima 7 dias (+ Gemini se precisar)."""
+    ident = secrets.token_urlsafe(9)
+    pasta = os.path.join(PASTA_CASOS, ident); os.makedirs(pasta)
+    ext = os.path.splitext(nome_arquivo or "")[1].lower() or ".jpg"
+    caminho = os.path.join(pasta, "foto" + (ext if ext in TIPOS_ACEITOS else ".jpg"))
+    with open(caminho, "wb") as f:
+        f.write(dados_da_foto)
+    estado = da.iniciar(caminho, local, GEMINI_DIAG, triagem=dict(resultado))
+    with TRAVA_DIAG:
+        CASOS[ident] = {"estado": estado, "pasta": pasta}
+        while len(CASOS) > MAX_CASOS:
+            _, velho = CASOS.popitem(last=False)
+            shutil.rmtree(velho["pasta"], ignore_errors=True)
+    rede, p = estado.get("rede_doencas"), estado.get("palpite")
+    resumo = {"id": ident, "avisos": estado["avisos"], "clima_texto": estado.get("clima_texto"),
+              "local": (estado.get("clima") or {}).get("local") or "", "perguntas": estado["perguntas"],
+              "gemini_chamado_por": estado.get("gemini_chamado_por"), "limiar": da.LIMIAR_REDE,
+              "causas_clima": [[_nome_doenca(k), c["nivel"], c["motivo"]] for k, c in
+                               sorted(estado.get("causas_clima", {}).items(), key=lambda x: {"alto": 0, "medio": 1}.get(x[1]["nivel"], 2))
+                               if c["nivel"] != "baixo"]}
+    if rede:
+        resumo["rede"] = {"doenca": _nome_doenca(rede["doenca"]), "certeza": rede["certeza"], "confiavel": rede["confiavel"],
+                          "probabilidades": [[_nome_doenca(k), v] for k, v in sorted(rede["probabilidades"].items(), key=lambda x: -x[1])]}
+    m = estado.get("mapa_calor")
+    if m:
+        resumo["mapa"] = {"descricao": m["descricao"], "confiavel": m["confiavel"], "vizinhos": m["vizinhos"],
+                          "votos": [[_nome_doenca(k), v] for k, v in m["votos"].items()]}
+    resumo["base_doencas"] = _fichas_para_tela(estado.get("base_doencas"))
+    if p:
+        resumo["gemini"] = {"sinais": p.get("sinais_na_foto", ""),
+                            "hipoteses": [[_nome_doenca(h.get("id")), h.get("chance"), h.get("por_que", "")] for h in p.get("hipoteses", [])[:3]]}
+    return resumo
+
+
+def _fichas_para_tela(fichas):
+    return [{"papel": f["papel"], "titulo": f["titulo"], "sinais": f.get("sinais") or [], "conferir": f.get("conferir"),
+             "limite": f.get("limite"), "fonte": f"{f.get('instituicao') or ''} · {f.get('pagina_oficial') or ''}"}
+            for f in (fichas or [])]
+
+
+def texto_com_diagnostico(r):
+    d = r["diagnostico"]; rede = d.get("rede"); g = d.get("gemini")
+    if rede and rede["confiavel"]:
+        t = f"Pela rede de doenças, o mais provável é {rede['doenca'].lower()} ({rede['certeza']*100:.0f}% de certeza)."
+    elif g and g["hipoteses"]:
+        t = (f"A rede de doenças ficou em dúvida, então pedi ao Gemini: ele acha que pode ser {g['hipoteses'][0][0].lower()}"
+             + (f" ({g['hipoteses'][0][1]}%)" if g['hipoteses'][0][1] is not None else "") + ".")
+    elif rede:
+        t = (f"A rede de doenças ficou em dúvida (o mais perto foi {rede['doenca'].lower()}, {rede['certeza']*100:.0f}%). "
+             "Suas respostas abaixo vão ajudar a decidir.")
+    else:
+        t = "Não consegui rodar a rede de doenças agora; suas respostas abaixo vão ajudar a decidir."
+    r["texto"] = ("Encontrei sinal de doença nesta folha. " + t +
+                  " Responda às perguntas abaixo e eu gero um relatório em PDF para você mandar ao agrônomo.")
+    return r
+
+
+# ----------------------------------------------------------------------
 # Rotas
 # ----------------------------------------------------------------------
 @app.get("/")
@@ -176,7 +266,9 @@ def saude():
     return jsonify(ok=MODELO is not None, modelo_versao=MODELO and MODELO["versao"],
                    modelo_arquivo=MODELO and MODELO["arquivo"], regra=analise_folha.REGRA, cultivo_ligado=AGENTE is not None,
                    cultivo_motivo=MOTIVO_SEM_AGENTE, segunda_opiniao_ligada=segunda_opiniao.ligado(),
-                   segunda_opiniao_motivo=segunda_opiniao.MOTIVO_DESLIGADO)
+                   segunda_opiniao_motivo=segunda_opiniao.MOTIVO_DESLIGADO,
+                   diagnostico_ligado=DIAG_MOTIVO is None, diagnostico_motivo=DIAG_MOTIVO,
+                   diagnostico_gemini=bool(GEMINI_DIAG and GEMINI_DIAG.ligado))
 
 
 @app.post("/analisar")
@@ -217,6 +309,17 @@ def analisar():
         local = json.loads(request.form.get("local") or "null")
     except ValueError:
         local = None
+    if not isinstance(local, dict):
+        local = None
+    if DIAG_MOTIVO is None and resultado["classe"] == "folha_ruim" and not resultado.get("nao_e_folha"):
+        try:
+            with TRAVA_FOTO:                           # a rede de doenças usa o mesmo TensorFlow
+                resultado["diagnostico"] = iniciar_diagnostico(dados_da_foto, foto.filename, resultado, local)
+            resultado = texto_com_diagnostico(resultado)
+        except Exception as erro:
+            app.logger.exception("falha no diagnóstico")
+            resultado["diagnostico_erro"] = f"O agente de Diagnóstico falhou nesta foto ({type(erro).__name__})."
+    resultado.pop("quadrados_doentes", None)
     dados_clima, _ = clima_seguro(local)
     if dados_clima:
         resultado["alertas_clima"] = dados_clima["alertas"]
@@ -242,14 +345,82 @@ def rota_clima():
     return jsonify(ok=True, local=nome, fonte=clima.FONTE, **info)
 
 
+@app.post("/diagnostico/concluir")
+def diagnostico_concluir():
+    dados = request.get_json(silent=True) or {}
+    caso = CASOS.get(str(dados.get("id", "")))
+    if caso is None:
+        return jsonify(erro="Esse diagnóstico expirou (o servidor reiniciou ou já passaram muitas fotos). Mande a foto de novo."), 404
+    respostas = {str(k): str(v)[:300] for k, v in (dados.get("respostas") or {}).items()}
+    nome = limpar_nome(dados.get("nome") or "")
+    try:
+        with TRAVA_DIAG:
+            estado = da.concluir(caso["estado"], respostas, GEMINI_DIAG)
+            pdf = os.path.join(caso["pasta"], "relatorio_diagnostico_aquavita.pdf")
+            da.gerar_relatorio_pdf(estado, pdf, nome)
+    except Exception as erro:
+        app.logger.exception("falha ao concluir o diagnóstico")
+        return jsonify(erro=f"Não consegui fechar o diagnóstico ({type(erro).__name__})."), 500
+    c = estado["conclusao"]
+    return jsonify(
+        doenca=_nome_doenca(c["doenca_provavel"]), confianca=c.get("confianca"),
+        outras=[_nome_doenca(k) for k in c.get("outras_possibilidades", []) if k in da.TODAS],
+        justificativa=_sem_marcas(c.get("justificativa")), causas=[_sem_marcas(x) for x in c.get("causas_provaveis", [])],
+        cuidados=[_sem_marcas(x) for x in c.get("cuidados_iniciais", [])],
+        para_o_especialista=[_sem_marcas(x) for x in c.get("para_o_especialista", [])],
+        quem_concluiu=c.get("_modelo"), gemini_chamado_por=estado.get("gemini_chamado_por"),
+        fontes=list(dict.fromkeys(f"{t.get('titulo')} ({t.get('instituicao')}" + (f", {t.get('ano')})" if t.get('ano') else ")") for t in estado.get("base", {}).get("trechos", [])))[:4],
+        base_doencas=_fichas_para_tela(estado.get("base_doencas")),
+        relatorio=f"/diagnostico/relatorio/{dados['id']}", aviso=da.AVISO)
+
+
+@app.get("/diagnostico/relatorio/<ident>")
+def diagnostico_relatorio(ident):
+    caso = CASOS.get(ident)
+    pdf = caso and os.path.join(caso["pasta"], "relatorio_diagnostico_aquavita.pdf")
+    if not pdf or not os.path.exists(pdf):
+        abort(404)
+    return send_file(pdf, mimetype="application/pdf", as_attachment=True, download_name="relatorio_diagnostico_aquavita.pdf")
+
+
 @app.errorhandler(413)
 def grande_demais(_):
     return jsonify(erro="A foto é grande demais (máximo 25 MB)."), 413
 
 
-def iniciar(modelo=None, porta=8000, abrir_navegador=True, host="0.0.0.0", com_segunda_opiniao=True):
-    global MODELO, AGENTE, MOTIVO_SEM_AGENTE
+def ligar_diagnostico():
+    """Rede de doenças + Gemini do agente de Diagnóstico. Reaproveita a rede v4.3 já carregada (MODELO)."""
+    global DIAG_MOTIVO, GEMINI_DIAG, PASTA_CASOS
+    if da is None:
+        DIAG_MOTIVO = f"sem o arquivo diagnostico_agente.py ({_ERRO_DIAG})"
+    else:
+        try:
+            da._MODELO_V43 = MODELO
+            da.carregar_rede_doencas()
+            try:                                   # mapa de calor + base de doenças em texto (26/11): opcional
+                md = da.mapa_doencas()
+                print(f"✅ Mapa de calor + base de doenças: {md.n_fotos} folhas com rótulo, {len(md.chunks)} resumos de doenças")
+            except Exception as erro:
+                print(f"⚠️  Mapa de calor / base de doenças desligado ({type(erro).__name__}: {erro})")
+            GEMINI_DIAG = da.Gemini(cultivo_agente.ler_chave() or None)
+            PASTA_CASOS = PASTA_CASOS or tempfile.mkdtemp(prefix="aquavita_diagnostico_")
+            DIAG_MOTIVO = None
+        except Exception as erro:
+            DIAG_MOTIVO = f"{type(erro).__name__}: {erro}"
+    if DIAG_MOTIVO is None:
+        print("✅ Agente de Diagnóstico ligado: folha doente -> rede de doenças + clima 7 dias + relatório PDF"
+              + ("" if GEMINI_DIAG.ligado else " (Gemini desligado: decide pela rede, sintomas e clima)."))
+    else:
+        print(f"⚠️  Agente de Diagnóstico desligado: {DIAG_MOTIVO}")
+
+
+def iniciar(modelo=None, porta=8000, abrir_navegador=True, host="0.0.0.0", com_segunda_opiniao=True, com_diagnostico=True):
+    global MODELO, AGENTE, MOTIVO_SEM_AGENTE, DIAG_MOTIVO
     MODELO = analise_folha.carregar_modelo(modelo)
+    if com_diagnostico:
+        ligar_diagnostico()
+    else:
+        DIAG_MOTIVO = "desligado (--sem-diagnostico)"
     if not com_segunda_opiniao:
         segunda_opiniao.MOTIVO_DESLIGADO = "desligada"
         print("ℹ️  Segunda opinião do Gemini desligada: fotos só com a rede v4.3.")
@@ -278,7 +449,8 @@ if __name__ == "__main__":
     p.add_argument("--sem-checar-folha", action="store_true", help="Gemini só nas fotos em dúvida (não confere se é folha)")
     p.add_argument("--sem-mapa", action="store_true", help="não mostrar o mapa de calor (resposta mais leve)")
     p.add_argument("--sem-segunda-opiniao", action="store_true", help="fotos só com a rede v4.3 (sem Gemini)")
+    p.add_argument("--sem-diagnostico", action="store_true", help="folha doente sem o agente de Diagnóstico (sem rede de doenças)")
     a = p.parse_args()
     MOSTRAR_MAPA = not a.sem_mapa
     CHECAR_FOLHA = not a.sem_checar_folha
-    iniciar(a.modelo, a.porta, not a.sem_navegador, com_segunda_opiniao=not a.sem_segunda_opiniao)
+    iniciar(a.modelo, a.porta, not a.sem_navegador, com_segunda_opiniao=not a.sem_segunda_opiniao, com_diagnostico=not a.sem_diagnostico)

@@ -1,10 +1,41 @@
-# 🍓 AquaVita · app (fotos + agente de Cultivo)
+# 🍓 AquaVita · app (fotos + agente de Diagnóstico + agente de Cultivo)
 
 Tela do estilo B (orgânico) ligada à rede neural de verdade. Você manda a foto de uma folha de morango e o app responde **folha saudável**, **folha com sinal de doença** ou **não tenho certeza** (nesse caso ele pede outra foto e dá dicas de como tirar). Você também pode **escrever uma dúvida**: quem responde é o **agente de Cultivo** (Gemini + RAG), com as fontes das publicações ao lado.
 
 A página fica do tamanho da tela e só o chat rola.
 
 Rede: `folha_boa_ruim_v4.1.keras` · recorte e regra **v4.2** (18/11): 2 quadrados com doença ≥ 85% = folha ruim (1 se a foto só tem 1 ou 2 quadrados); só 1 quadrado doente = incerto (pede foto de perto); nenhum quadrado acima de 50% = folha boa; senão, incerto. Novo na v4.2: quadrado **borrado ou escuro demais não vota**; se metade da folha estiver borrada, o app pede outra foto em foco; com até 3 quadrados (folha pequena na foto), a **foto inteira também vota**, para a borda queimada não ficar de fora. A versão anterior está em `versoes_antigas/v4_1/`. Novo na v4.3: **oídio fraco** (muitos pontinhos brancos redondos na folha, 95 ou mais por 10 mil pixels de folha, com a rede já desconfiada) = folha ruim; a versão v4.2 está em `versoes_antigas/v4_2/`. Não precisa de GPU.
+
+## Agente de Diagnóstico: qual doença é (25/11)
+
+Quando a v4.3 marca **folha com sinal de doença**, o mesmo cartão da foto ganha a parte **🩺 Qual doença pode ser**. O app **reaproveita a resposta da v4.3** que acabou de calcular (inclusive os quadrados onde ela viu doença) e não roda a v4.3 de novo. Depois:
+
+1. **Rede de doenças v1** (`modelo/rede_doencas_v1_pesos16.npz`, do caderno `AquaVita_Doencas_Folha_v1`): olha a foto inteira e os quadrados doentes e dá a chance de **oídio, mancha de Mycosphaerella, mancha angular e queima das folhas (Diplocarpon)**. Com 60% ou mais, o palpite é dela.
+2. **Gemini só quando precisa:** se a rede ficar abaixo de 60%, ou se as respostas apontarem uma das 5 doenças que ela não conhece (antracnose, mofo-cinzento, Dendrofoma, Gnomonia, Pestalotiopsis). Sem chave, decide pela rede + sintomas + clima.
+3. **Clima dos 7 dias anteriores** (Open-Meteo) na região informada: chuva, umidade, horas de folha molhada, calor, frio, e quais doenças esse clima favorece. Sem região, o cartão avisa para informar a cidade ou o CEP.
+4. **Perguntas** de sintomas (sim / não / não sei) e, opcional, há quanto tempo, quantas plantas, tipo de cultivo e produtos aplicados.
+5. Botão **"Ver a doença provável e gerar o relatório"**: mostra a doença mais provável, causas, cuidados iniciais e o que o agrônomo deve conferir, com as publicações da base, e o link **📄 Baixar relatório PDF** para mandar ao especialista.
+
+- Rotas: `POST /diagnostico/concluir` e `GET /diagnostico/relatorio/<id>`. Os casos ficam só na memória (os 30 últimos) e a foto numa pasta temporária; fechar o app apaga tudo.
+- Testado nas fotos do Matheus: `oidio.jpg` sai **oídio 91%** pela rede; `morangodoente2` fica abaixo de 60% e vai para o Gemini. O Gemini de verdade ainda não foi testado aqui (sem chave), só com uma resposta de teste.
+- Para desligar: `python app.py --sem-diagnostico` (PC) ou `AGENTE_DIAGNOSTICO = False` (Colab). `/saude` mostra se está ligado.
+- Versão anterior (sem o agente de Diagnóstico): `versoes_antigas/antes_diagnostico/`.
+- ⚠️ **Licenças:** a rede de doenças usa fotos iNaturalist CC BY-NC, então só **uso não comercial**. A API grátis da Open-Meteo também é só **não comercial** (dados CC BY 4.0, citar Open-Meteo.com). ReportLab (PDF) é BSD e Matplotlib (gráfico do clima no PDF) é licença PSF/BSD: acadêmico e comercial permitidos.
+
+## Mapa de calor + base de doenças em texto (26/11)
+
+No cartão **🩺 Qual doença pode ser** entram mais duas pistas, ao lado da rede de doenças (`mapa_doencas.py`):
+
+1. **🔥 Mapa de calor:** o app mede a área quente do mapa de calor da v4.3 (% da folha, borda ou centro, número de manchas, cor da foto ali) e procura as **15 folhas mais parecidas** em `base_mapa_calor/` (2.135 folhas doentes com a doença conhecida: Strawberry Disease, PlantVillage, SmartBerry, iNaturalist). O voto delas aparece em barras e entra na pontuação com peso menor que a rede (100% = +2 pontos; a rede vale +5).
+2. **📚 Base de doenças:** a doença provável (rede confiável, senão mapa com 50% ou mais, senão as 2 mais votadas) busca a ficha dela em `base_doencas/` (21 resumos de sintomas: Embrapa/Uzum, NC State, Embrapa 2006): sinais, **o que conferir**, limites e a fonte. Mostra também **3 problemas parecidos para o agrônomo descartar**, achados pelos vetores gemini-embedding-001 que já vêm salvos (não chama a API, funciona sem chave). Depois das respostas, a ficha é refeita para a doença da conclusão e vai para o Gemini como mais um trecho citável.
+3. O **relatório PDF** ganhou as seções "Mapa de calor" e "Base de doenças: o que conferir".
+
+- Os dois índices **não se misturam** (o mapa fala em pixels, a base de doenças fala em sintomas).
+- O mapa mostra **onde a rede olhou, não o que ela viu**. Nas fotos de teste, rede e mapa muitas vezes discordam: é pista para o agrônomo.
+- Se faltar `base_mapa_calor/` ou `base_doencas/`, o diagnóstico continua funcionando sem essa parte (aparece um aviso).
+- Bases completas e cadernos: `aquavita/base_mapa_calor/`, `aquavita/base_doencas_texto/`, `AquaVita_Base_Mapa_Calor.ipynb`, `AquaVita_Mapa_Calor_Duas_Etapas.ipynb`.
+- Versão anterior (sem isto): `versoes_antigas/antes_mapa_calor/`.
+- ⚠️ **Licenças:** base do mapa = Strawberry Disease e SmartBerry (CC BY 4.0), PlantVillage (CC0), iNaturalist (parte CC BY-NC). Base de doenças = **nenhuma licença aberta** (Uzum e NC State não informam licença; Embrapa 2006 "todos os direitos reservados"): são resumos com redação própria, com a fonte citada. Por isso esta parte é só para **uso acadêmico / não comercial**.
 
 ## Regra das fotos: rede v4.3 + segunda opinião do Gemini (23/11)
 
@@ -39,7 +70,7 @@ Abra `AquaVita_App_Fotos_Colab.ipynb` no Colab e clique em ▶. Ele mostra um **
 
 ## Trocar o modelo (ex.: v5)
 
-- **PC:** coloque o novo `.keras` na pasta `modelo/` (o app usa o arquivo mais novo de lá) e abra o app de novo.
+- **PC:** coloque o novo `.keras` na pasta `modelo/` (não apague o `rede_doencas_v1_pesos16.npz`) (o app usa o arquivo mais novo de lá) e abra o app de novo.
 - **Colab:** marque `TROCAR_MODELO` e envie o arquivo quando ele pedir.
 
 Se a nova rede tiver outros limites ou outra regra, mude as constantes no começo de `decidir()` em `analise_folha.py`.
@@ -48,12 +79,14 @@ Se a nova rede tiver outros limites ou outra regra, mude as constantes no começ
 
 | Arquivo | O que é |
 |---|---|
-| `app.py` | servidor (Flask): `/analisar` (foto), `/perguntar` (texto, agente de Cultivo), `/saude` |
+| `app.py` | servidor (Flask): `/analisar` (foto), `/diagnostico/...` (doença + relatório), `/perguntar` (texto, agente de Cultivo), `/saude` |
+| `diagnostico_agente.py` | agente de Diagnóstico: rede de doenças v1, clima 7 dias, perguntas, conclusão e relatório PDF |
+| `mapa_doencas.py` + `mapa_calor_base.py` | mapa de calor → folhas parecidas (`base_mapa_calor/`) e fichas da base de doenças em texto (`base_doencas/`) |
 | `cultivo_agente.py` | agente de Cultivo: o mesmo motor RAG + ReAct do caderno AquaVita_Cultivo_1.0, ligado ao app |
 | `base_rag/` | base de conhecimento do agente (73 trechos de 5 publicações, vetores gemini-embedding-001) |
 | `analise_folha.py` | recorte da folha, rede, regra v4.3 e mapa de calor (igual ao caderno `AquaVita_Testar_Fotos_Colab_v4_3`) |
 | `web/index.html` | a tela |
-| `modelo/` | o arquivo `.keras` |
+| `modelo/` | a rede v4.1 (`.keras`) e a rede de doenças v1 (`rede_doencas_v1_pesos16.npz`, 5,6 MB) |
 
 ## Agente de Cultivo
 
