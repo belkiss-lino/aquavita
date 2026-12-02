@@ -1,5 +1,8 @@
 [README.md](https://github.com/user-attachments/files/35755408/README.md)
-# 🍓 AquaVita
+# 
+<p align="center">
+<img width="600" height="100" alt="AquaVita_logo_animado_A_pulinho" src="https://github.com/user-attachments/assets/5f130a6e-5991-41a5-a8ed-a5e0d06ddbc0" />
+</p>
 
 **Assistente para quem cultiva morango.** O produtor conversa com o app, tira dúvidas de cultivo e manda foto de uma folha. O app diz se a folha parece **saudável** ou **doente**, mostra onde está o problema e sugere as doenças mais prováveis.
 
