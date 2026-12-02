@@ -23,9 +23,6 @@ Agente 1 (Cultivo) v1.5.1 (26/11/2026, cultivo_v151.py): LangChain + Gemini, too
 contrato JSON 1.0. Folha saudável: mensagem de aprovação + 2 perguntas prontas para o agente 1 + "analisar outra folha".
 Rede v4.1: só uso NÃO comercial (Tipburn CC BY-NC). Open-Meteo grátis: só NÃO comercial.
 
-Monitor (01/12/2026, monitor.py): cada foto vira uma linha anônima em logs/monitor_aquavita.csv (só números da
-análise, sem a foto, nome, local, IP ou horário). AQUAVITA_MONITOR=0 desliga.
-
 Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável GEMINI_API_KEY ou arquivo
 chave_gemini.txt nesta pasta. Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
 
@@ -42,7 +39,6 @@ import analise_folha
 import cultivo_agente
 import clima
 import segunda_opiniao
-import monitor                              # 01/12: MLOps parte 4, log anônimo (sem foto, nome, local ou horário)
 try:
     import relatorio                         # 26/11: PDF para o agrônomo (precisa do reportlab)
 except Exception as _erro_rel:
@@ -218,8 +214,7 @@ def saude():
                    modelo_arquivo=MODELO and MODELO["arquivo"], regra=analise_folha.REGRA, cultivo_ligado=AGENTE is not None,
                    cultivo_motivo=MOTIVO_SEM_AGENTE, segunda_opiniao_ligada=segunda_opiniao.ligado(),
                    segunda_opiniao_motivo=segunda_opiniao.MOTIVO_DESLIGADO,
-                   hipoteses_ligadas=HIPOTESES_MOTIVO is None, hipoteses_motivo=HIPOTESES_MOTIVO,
-                   checar_folha_ligado=bool(CHECAR_FOLHA and segunda_opiniao.ligado()))
+                   hipoteses_ligadas=HIPOTESES_MOTIVO is None, hipoteses_motivo=HIPOTESES_MOTIVO)
 
 
 @app.post("/analisar")
@@ -256,9 +251,6 @@ def analisar():
                 resultado["decidiu"] = "Gemini (rede em dúvida)"
             elif rede_incerta:
                 resultado["decidiu"] = "rede e Gemini em dúvida"
-    # 27/11: a rede sozinha NÃO sabe se é folha de morango (qualquer folha verde passa). Só o Gemini confere,
-    # e só com chave. Quando a conferência não aconteceu, a tela avisa.
-    resultado["folha_conferida"] = bool(CHECAR_FOLHA and resultado.get("segunda_opiniao"))
     resultado = montar_mensagem(resultado)
     try:
         local = json.loads(request.form.get("local") or "null")
@@ -289,7 +281,6 @@ def analisar():
             while len(CASOS) > MAX_CASOS:
                 CASOS.popitem(last=False)
         resultado["relatorio"] = f"/relatorio/{ident}"
-    monitor.registrar(resultado, dados_da_foto)   # MLOps parte 4: uma linha anônima por foto (AQUAVITA_MONITOR=0 desliga)
     return jsonify(resultado)
 
 
