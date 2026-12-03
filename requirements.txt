@@ -7,3 +7,5 @@ scipy>=1.11
 h5py>=3.10
 # agente de Cultivo (Gemini)
 google-genai>=1.30,<3
+# lê o arquivo .env (GEMINI_API_KEY)
+python-dotenv>=1.0,<2

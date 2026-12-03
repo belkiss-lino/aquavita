@@ -76,7 +76,7 @@ python app.py
 
 O app abre em `http://localhost:8000`. No Windows, também dá para dar dois cliques em `iniciar_windows.bat`.
 
-Para ligar o chat e a segunda opinião, crie uma chave do Gemini e coloque na variável de ambiente `GEMINI_API_KEY`. Sem a chave, a análise de fotos funciona do mesmo jeito, só sem o Gemini. **Nunca suba a chave para o repositório.**
+Para ligar o chat e a segunda opinião, crie uma chave do Gemini e coloque na variável de ambiente `GEMINI_API_KEY` (ou copie `.env.example` para `.env` e preencha). Sem a chave, a análise de fotos funciona do mesmo jeito, só sem o Gemini. **Nunca suba a chave para o repositório.**
 
 ## Limitações
 

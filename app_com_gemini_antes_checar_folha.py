@@ -12,8 +12,8 @@ Rotas:
   POST /clima        {"lat","lon"} | {"cep"} | {"cidade"} -> clima da região + alertas (Open-Meteo, CC BY 4.0)
                      A posição é arredondada (~10 km) e não é salva. Vai em POST para não aparecer no log.
 
-Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável GEMINI_API_KEY ou arquivo
-chave_gemini.txt nesta pasta. Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
+Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável de ambiente GEMINI_API_KEY
+(ou arquivo .env nesta pasta; modelo em .env.example). Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
 
 Regra das fotos (v4.3 + Gemini, 23/11/2026): a rede v4.3 decide primeiro. Só quando ela fica em dúvida
 ("incerto") a foto vai para o Gemini (segunda_opiniao.py). Para desligar: python app.py --sem-segunda-opiniao
