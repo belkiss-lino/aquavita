@@ -220,9 +220,13 @@ class Gemini:
         self.cliente = self.tipos = None
         self.motivo = None
         chave = chave or os.environ.get("GEMINI_API_KEY", "").strip()
-        arq = PASTA_APP / "chave_gemini.txt"
-        if not chave and arq.exists():
-            chave = arq.read_text(encoding="utf-8").strip()
+        if not chave:
+            try:
+                from dotenv import load_dotenv
+                load_dotenv(PASTA_APP / ".env")
+            except ImportError:
+                pass
+            chave = os.environ.get("GEMINI_API_KEY", "").strip()
         if not chave:
             self.motivo = "sem chave do Gemini"; return
         try:

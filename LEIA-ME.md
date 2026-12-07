@@ -73,7 +73,7 @@ No cartão **🩺 Qual doença pode ser** entram mais duas pistas, ao lado da re
 A **rede v4.3** (nossa, feita do zero) decide primeiro. **Só quando ela fica em dúvida** ("não tenho certeza"), a foto vai para o **Gemini** (`segunda_opiniao.py`), que responde doente, saudável ou incerto. Se o Gemini decidir, o cartão mostra o selo **🤖 segunda opinião: Gemini** e o motivo. Se ele também ficar em dúvida, ou der erro (sem internet, limite 429, chave recusada), o app continua pedindo outra foto, como antes.
 
 - Teste nas 21 fotos do zip: v4.3 sozinha 15 certas / 6 incertas / 0 erradas; **v4.3 + Gemini 18 / 0 / 3** (os 3 erros são alarmes falsos em folhas saudáveis: morango6, 7 e 9; nenhuma doença passou).
-- Usa a mesma chave do chat (`chave_gemini.txt` ou `GEMINI_API_KEY`). Sem chave, fica desligado e as fotos funcionam como na v4.3.
+- Usa a mesma chave do chat (`GEMINI_API_KEY`). Sem chave, fica desligado e as fotos funcionam como na v4.3.
 - A foto vai reduzida (até 1024 px) e só nos casos de dúvida. **Privacidade:** nesses casos a foto sai do computador e vai para o Google; no plano gratuito o Google pode usar o que é enviado para melhorar os produtos.
 - Para desligar: `python app.py --sem-segunda-opiniao` (PC) ou `SEGUNDA_OPINIAO_GEMINI = False` (Colab). `/saude` mostra se está ligada.
 - Versão anterior (só v4.3): `versoes_antigas/v4_3_sem_gemini/`.
@@ -93,7 +93,7 @@ O cartão da foto mostra **"🔍 Onde a rede viu o problema"** (aberto quando a 
 
 Na primeira vez ele instala tudo sozinho (leva alguns minutos). Depois o navegador abre em **http://localhost:8000**. Para fechar, feche a janela preta.
 
-**Para o chat de texto e a segunda opinião das fotos funcionarem** (Gemini), crie nesta pasta um arquivo chamado **`chave_gemini.txt`** com a sua chave do Gemini dentro (só a chave, nada mais) e abra o app de novo. Outra forma: a variável de ambiente `GEMINI_API_KEY`. Sem chave, as fotos funcionam e o chat avisa que falta a chave. ⚠️ Não mande a pasta para ninguém com o `chave_gemini.txt` dentro.
+**Para o chat de texto e a segunda opinião das fotos funcionarem** (Gemini), defina a variável de ambiente `GEMINI_API_KEY`. O jeito mais simples: copie `.env.example` para **`.env`**, coloque a chave depois de `GEMINI_API_KEY=` e abra o app de novo. O arquivo `chave_gemini.txt` não é mais lido. Sem chave, as fotos funcionam e o chat avisa que falta a chave. ⚠️ Não mande a pasta para ninguém com o `.env` dentro.
 
 ## Rodar no Colab (1 passo)
 

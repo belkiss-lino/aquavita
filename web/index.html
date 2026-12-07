@@ -505,15 +505,18 @@ ${c.mapa_top3 && c.mapa_top3.length ? `<p>🔥 Mapa de calor (top 3): ${esc(c.ma
     $$(`.src[data-n="${n}"]`).forEach(s => { s.classList.add('hl'); s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setTimeout(() => s.classList.remove('hl'), 1800); });
   }
 
+  // Histórico temporário: só na memória desta aba (some ao recarregar ou fechar) e vai junto com cada pergunta
+  const MAX_TROCAS = 5, HISTORICO = [];
   async function perguntar(texto) {
     add(`<div class="me">${esc(texto)}</div>`);
     $('#send').disabled = true;
     const parar = typing(['Lendo sua pergunta…', 'Procurando nas publicações…', 'Conferindo as fontes…', 'Escrevendo a resposta…']);
     let resp;
-    try { const [x] = await Promise.all([fetch(API + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, nome: NOME, local: LOCAL }) }), sleep(300)]); resp = await x.json(); }
+    try { const [x] = await Promise.all([fetch(API + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, nome: NOME, local: LOCAL, historico: HISTORICO }) }), sleep(300)]); resp = await x.json(); }
     catch { resp = { aviso: true, resposta: 'Não consegui falar com o servidor. Ele está ligado?' }; }
     parar(); $('#send').disabled = false;
     if (resp.aviso) { bot(`<div class="bubble"><div class="warn" style="margin:0">⚠️ ${esc(resp.resposta)}</div></div>`); return; }
+    if (resp.pronto) { HISTORICO.push({ pergunta: texto.slice(0, 500), resposta: String(resp.resposta).slice(0, 800) }); if (HISTORICO.length > MAX_TROCAS) HISTORICO.shift(); }
     const fontes = resp.fontes || [];
     const html = fontes.length ? detalheFontes(fontes) : '';
     const el = bot(`<div class="bubble">

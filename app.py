@@ -9,6 +9,7 @@ Rotas:
   GET  /saude        diz se o modelo está carregado e qual versão
   POST /analisar     recebe a foto (campo "foto": jpg, png ou webp) e devolve a análise em JSON
   POST /perguntar    pergunta de texto -> agente de Cultivo (Gemini + RAG, com fontes)
+                     "historico" (opcional): [{"pergunta","resposta"}], últimas 5 trocas; vem da tela e não é guardado
   POST /clima        {"lat","lon"} | {"cep"} | {"cidade"} -> clima da região + alertas (Open-Meteo, CC BY 4.0)
   GET  /relatorio/<id>   relatório PDF da folha doente para o agrônomo (relatorio.py; só na memória, 30 últimos)
                      A posição é arredondada (~10 km) e não é salva. Vai em POST para não aparecer no log.
@@ -23,8 +24,8 @@ Agente 1 (Cultivo) v1.5.1 (26/11/2026, cultivo_v151.py): LangChain + Gemini, too
 contrato JSON 1.0. Folha saudável: mensagem de aprovação + 2 perguntas prontas para o agente 1 + "analisar outra folha".
 Rede v4.1: só uso NÃO comercial (Tipburn CC BY-NC). Open-Meteo grátis: só NÃO comercial.
 
-Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável GEMINI_API_KEY ou arquivo
-chave_gemini.txt nesta pasta. Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
+Chave do Gemini (perguntas de texto + segunda opinião das fotos): variável de ambiente GEMINI_API_KEY
+(ou arquivo .env nesta pasta; modelo em .env.example). Sem chave, as fotos funcionam como na v4.3 e o chat avisa que falta a chave.
 
 Regra das fotos (v4.3 + Gemini, 23/11/2026): a rede v4.3 decide primeiro. Só quando ela fica em dúvida
 ("incerto") a foto vai para o Gemini (segunda_opiniao.py). Para desligar: python app.py --sem-segunda-opiniao
@@ -156,7 +157,7 @@ def limpar_nome(nome):
     return re.sub(r"[^\w\s'-]|\d|_", "", str(nome or ""))[:40].strip()
 
 
-def responder_pergunta(texto, local=None, nome=""):
+def responder_pergunta(texto, local=None, nome="", historico=None):
     if not texto:
         return {"pronto": False, "resposta": "Escreva sua dúvida sobre o cultivo de morangos."}
     if AGENTE is None:
@@ -170,7 +171,8 @@ def responder_pergunta(texto, local=None, nome=""):
             if nome:
                 detalhes = (f"Nome do cliente: {nome} (use o nome ao responder). " + detalhes).strip()
             # 26/11: Agente 1 v1.5.1 (contrato JSON). Ele mesmo consulta o clima pela tool, com 'Cidade, UF'.
-            saida = cultivo_agente.responder_para_app(AGENTE, texto[:1500], detalhes, localizacao=nome_local)
+            saida = cultivo_agente.responder_para_app(AGENTE, texto[:1500], detalhes, localizacao=nome_local,
+                                                      historico=historico)   # só usado nesta resposta, não é guardado
             return saida
     except Exception as erro:
         app.logger.exception("falha no agente de Cultivo")
@@ -312,7 +314,8 @@ def baixar_relatorio(ident):
 @app.post("/perguntar")
 def perguntar():
     dados = request.get_json(silent=True) or {}
-    return jsonify(responder_pergunta((dados.get("texto") or "").strip(), dados.get("local"), dados.get("nome")))
+    return jsonify(responder_pergunta((dados.get("texto") or "").strip(), dados.get("local"), dados.get("nome"),
+                                      dados.get("historico")))
 
 
 @app.post("/clima")

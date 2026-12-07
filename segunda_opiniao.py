@@ -5,7 +5,7 @@ A rede v4.3 decide primeiro. SÓ quando ela fica em dúvida ("incerto"), a foto 
 que responde "doente", "saudavel" ou "incerto". Teste nas 21 fotos do zip:
   v4.3 sozinha 15 certas / 6 incertas / 0 erradas  ->  v4.3 + Gemini 18 / 0 / 3 (3 alarmes falsos, 0 doença passou).
 
-- Usa a mesma chave do agente de Cultivo (GEMINI_API_KEY ou chave_gemini.txt). Sem chave, fica desligado
+- Usa a mesma chave do agente de Cultivo (variável GEMINI_API_KEY). Sem chave, fica desligado
   e o app continua igual à v4.3 (pede outra foto).
 - Checagem "é folha de morango?" (23/11, pedido do Matheus): a mesma pergunta diz se a foto é folha de morango.
   Com a checagem ligada, o Gemini é chamado em TODA foto (uma chamada só); se não for folha de morango, o app pede outra foto.
