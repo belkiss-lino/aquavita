@@ -1,0 +1,12 @@
+{
+  "modelo_embedding": "gemini-embedding-001",
+  "dimensoes": 768,
+  "quantidade_chunks": 73,
+  "assinatura_chunks": "e5d4ffc6ee8e6b510627e5c867564587646263df2a8331d02208bbe31dc92c07",
+  "tarefa_documentos": "RETRIEVAL_DOCUMENT",
+  "tarefa_perguntas": "RETRIEVAL_QUERY",
+  "normalizado_l2": true,
+  "processo": "Extração e embeddings do zero a partir de cinco PDFs",
+  "qtd_fontes": 5,
+  "origem_embeddings": "Gerados nesta execução via gemini-embedding-001; nenhum arquivo de vetores antigo importado"
+}

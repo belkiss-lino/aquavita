@@ -467,7 +467,10 @@ def analisar(m, arquivo, com_imagens=True, com_evidencia=False):
     # 26/11: evidência para o rag_heatmap (só folha_ruim): recorte que decidiu em resolução cheia + Grad-CAM da
     # classe "ruim" nesse recorte + máscara de folha recortada. Não muda a decisão; o app tira isto antes do JSON.
     evidencia = None
-    if com_evidencia and classe == "folha_ruim":
+    # 04/12: também no "incerto" com um quadrado doente, para o caso de a foto seguinte confirmar a mancha
+    # (memória das fotos no app.py). A decisão desta foto não muda.
+    if com_evidencia and (classe == "folha_ruim"
+                          or (classe == "incerto" and i is not None and q[i] >= LIMIAR_RUIM_QUADRADO)):
         caixa = caixas[i] if i is not None else (0, 0, im.width, im.height)
         cam = mapa if mapa is not None else grad_cam(m, arr, RUIM)
         folha = mascaras[0]

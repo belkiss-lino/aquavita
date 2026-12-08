@@ -7,5 +7,16 @@ scipy>=1.11
 h5py>=3.10
 # agente de Cultivo (Gemini)
 google-genai>=1.30,<3
+# hipóteses pelo mapa de calor (rag_heatmap.py; OpenCV é Apache 2.0)
+opencv-python-headless>=4.8
+# relatório PDF para o agrônomo (ReportLab é BSD)
+reportlab>=4
+# agente 1 (Cultivo) v1.5.1: LangChain + Gemini (MIT)
+langchain>=1,<2
+# 03/12: memória da conversa do chat (InMemorySaver). Já vem com o LangChain 1.x; fica explícito aqui.
+langgraph>=1.2,<1.3
+langchain-google-genai>=4,<5
+pydantic>=2,<3
+requests>=2.31,<3
 # lê o arquivo .env (GEMINI_API_KEY)
 python-dotenv>=1.0,<2

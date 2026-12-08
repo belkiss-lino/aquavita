@@ -224,3 +224,6 @@ __marimo__/
 
 # Chaves
 chave_gemini.txt
+
+# Memória do chat (tem as conversas dos usuários; criada pelo cultivo_v151.py)
+memoria_conversas.jsonl

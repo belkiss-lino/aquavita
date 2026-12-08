@@ -1,0 +1,109 @@
+{
+  "iniciais": [
+    {
+      "id": "embrapa2024",
+      "titulo": "Cultivo do morangueiro em substrato com recirculação da solução drenada",
+      "instituicao": "Embrapa Clima Temperado",
+      "ano": 2024,
+      "categorias": [
+        "cultivo",
+        "substrato",
+        "irrigacao",
+        "manejo"
+      ],
+      "sistemas_cultivo": [
+        "semi-hidroponico",
+        "substrato",
+        "estufa"
+      ],
+      "pagina_oficial": "https://www.infoteca.cnptia.embrapa.br/handle/doc/1173277",
+      "url_pdf": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1173277/1/CIRCULAR-253-Cultivo-do-morangueiro-em-substrato-com-recirculacao.pdf",
+      "arquivo": "02_Embrapa_2024_Recirculacao.pdf",
+      "prioritaria": true,
+      "observacoes": "Não generalizar recomendações de recirculação para cultivo em vasos domésticos."
+    },
+    {
+      "id": "incaper2023",
+      "titulo": "Manejo de doenças do morangueiro em sistema semihidropônico",
+      "instituicao": "Incaper / Epagri",
+      "ano": 2023,
+      "categorias": [
+        "fitossanidade",
+        "prevencao",
+        "manejo"
+      ],
+      "sistemas_cultivo": [
+        "semi-hidroponico",
+        "estufa"
+      ],
+      "pagina_oficial": "https://biblioteca.incaper.es.gov.br/digital/handle/item/4390",
+      "url_pdf": "https://biblioteca.incaper.es.gov.br/digital/bitstream/item/4390/1/doenca-morango-semihidroponico.pdf",
+      "arquivo": "03_Incaper_2023_Doencas.pdf",
+      "prioritaria": true,
+      "observacoes": "Capítulo 13 do livro Epagri 2023, não indexar também o mesmo capítulo do livro integral."
+    },
+    {
+      "id": "epagri2026",
+      "titulo": "Condutividade elétrica para maximização da qualidade e produção de frutos de morango em sistema semi-hidropônico",
+      "instituicao": "Epagri",
+      "ano": 2026,
+      "categorias": [
+        "nutricao",
+        "fertirrigacao",
+        "cultivares"
+      ],
+      "sistemas_cultivo": [
+        "semi-hidroponico",
+        "substrato"
+      ],
+      "pagina_oficial": "https://publicacoes.epagri.sc.gov.br/FL/article/view/2417",
+      "url_pdf": "https://publicacoes.epagri.sc.gov.br/FL/article/download/2417/2283/20156",
+      "arquivo": "04_Epagri_2026_Condutividade.pdf",
+      "prioritaria": true,
+      "observacoes": "Parâmetros dependem da cultivar; não generalizar para vasos/solo."
+    }
+  ],
+  "adicionais": {
+    "embrapa2013": {
+      "fonte_id": "embrapa2013",
+      "titulo": "Ação educativa do projeto Embrapa 40+20: morangos orgânicos",
+      "instituicao": "Embrapa Uva e Vinho",
+      "ano": 2013,
+      "nome_pdf": "Embrapa_Morangos_Organicos_2013.pdf",
+      "url_pdf": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/969046/1/cartilhaacaoeducativamorangosorganicosPDF.pdf",
+      "pagina_oficial": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/969046",
+      "paginas": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        15
+      ],
+      "sistemas_cultivo": [
+        "vaso"
+      ],
+      "escopo": "Cartilha educativa sobre cultivo orgânico em pequenos espaços; não é manual profissional de dosagem."
+    },
+    "ematerdf2016": {
+      "fonte_id": "ematerdf2016",
+      "titulo": "Boas práticas agrícolas na produção de morango",
+      "instituicao": "Emater-DF",
+      "ano": 2016,
+      "nome_pdf": "EmaterDF_BPA_Morango_2016.pdf",
+      "url_pdf": "https://biblioteca.emater.df.gov.br/jspui/bitstream/123456789/65/1/Cartilha-BPA-Morango.pdf",
+      "pagina_oficial": "https://biblioteca.emater.df.gov.br/jspui/handle/123456789/65",
+      "paginas": [
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "sistemas_cultivo": [
+        "campo"
+      ],
+      "escopo": "Práticas agrícolas descritas para a produção de morango no DF; calibrar conforme região e análise agronômica."
+    }
+  }
+}

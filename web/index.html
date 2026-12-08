@@ -99,6 +99,15 @@ body.offline .banner{display:block}
 .erro{background:#fbe1dc;border-left-color:var(--berry)}
 .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .acoes:empty{display:none}
+.nota-conf{font-size:12.5px;color:var(--mut);margin:6px 0 2px}
+.verdict .todo{margin-top:10px}
+.verf{display:inline-flex;align-items:center;gap:6px;background:#fff6e0;border:2px dashed var(--sun);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px;border-radius:16px 12px 18px 10px;cursor:pointer}
+.resp-cultivo.fontes-on{box-shadow:0 0 0 3px #f3c95c inset}
+.resp-cultivo.fontes-on .verf{background:var(--sun)}
+.detalhe .qref{font-size:13px;color:var(--mut);margin:0 0 10px;font-style:italic}
+.saudavel{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.saudavel .sugg{cursor:pointer;font-weight:700}
+.saudavel .sugg:hover{border-color:var(--leaf2);transform:translateX(3px)}
 .again{display:inline-flex;gap:8px;align-items:center;background:var(--berry);color:#fff;font-weight:800;border:0;padding:12px 18px;border-radius:16px 20px 14px 22px;transition:.25s}
 .again:hover{transform:scale(1.04) rotate(-1deg)}
 .how{display:none;align-items:center;gap:6px;background:#fff6e0;border:2px dashed var(--sun);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px;border-radius:16px 12px 18px 10px}
@@ -122,6 +131,7 @@ body.offline .banner{display:block}
 .tempo .t{font:700 30px/1 Fraunces,serif;color:var(--leaf)}
 .tempo small{display:block;color:var(--mut);font-size:13px}
 .dias{display:flex;gap:8px;flex:1;min-width:220px}
+.prev7{margin-top:10px;display:block;max-width:100%}.prev7 .dias{flex-wrap:wrap;min-width:0;width:100%}.prev7 .dia{min-width:58px;flex:1 0 58px}.prev7 .dia small{display:block;color:var(--mut);font-size:11px}.prev7 .dia .ic{display:block;font-size:22px;margin:2px 0}
 .dia{flex:1;background:#f7f1e4;border-radius:14px 16px 12px 18px;padding:6px 8px;text-align:center;font-size:12.5px;line-height:1.35}
 .dia b{display:block;font-size:12px;color:var(--leaf2);text-transform:uppercase;letter-spacing:.04em}
 .dia .ic{font-size:20px;display:block}
@@ -286,6 +296,9 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
 
   // ---------- nome e região do cliente (ficam só nesta aba; o servidor não guarda) ----------
   let NOME = '', LOCAL = null;
+  // 03/12: id desta conversa (um por aba). O servidor usa para lembrar as perguntas anteriores; recarregar = conversa nova.
+  const CONVERSA = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2);
   const passo = n => { [1, 2, 3].forEach(i => $('#passo' + i).hidden = i !== n); const f = { 1: '#nome', 2: '#cep' }[n]; if (f && innerWidth >= 760) $(f).focus(); fim(); };
   const comNome = t => NOME ? `${NOME}, ${t.charAt(0).toLowerCase()}${t.slice(1)}` : t;
   function definirNome(v) {
@@ -349,19 +362,24 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
   }
 
   // ---------- foto -> rede neural ----------
-  const pick = () => { file.value = ''; file.click(); };
+  // 04/12: memória das fotos. CASO_FOTO = id que o servidor devolve quando fica em dúvida; o botão
+  // "Enviar outra foto" desse cartão manda a próxima foto junto com ele. Outros botões começam do zero.
+  let CASO_FOTO = null, CONTINUAR_CASO = false;
+  const pick = (continuar) => { CONTINUAR_CASO = continuar === true; file.value = ''; file.click(); };
   $('#photocard').onclick = pick; $('#camb').onclick = pick;
-  file.onchange = () => file.files[0] && enviarFoto(file.files[0]);
+  file.onchange = () => file.files[0] && enviarFoto(file.files[0], CONTINUAR_CASO);
   const pc = $('#photocard');
   ['dragenter', 'dragover'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); pc.classList.add('drag'); }));
   ['dragleave', 'drop'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); pc.classList.remove('drag'); }));
   document.addEventListener('drop', ev => { const f = ev.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) enviarFoto(f); });
 
-  async function enviarFoto(f) {
+  async function enviarFoto(f, continuar = false) {
     const url = URL.createObjectURL(f);
     add(`<div class="me photo"><img src="${url}" alt="sua foto"><small>📷 ${esc(f.name || 'foto')}</small></div>`);
     const parar = typing(['Recebendo a foto…', 'Achando a folha na foto…', 'Olhando a folha com a rede neural…', 'Se estiver doente, vendo qual doença pode ser…']);
-    const dados = new FormData(); dados.append('foto', f, f.name || 'foto.jpg'); if (LOCAL) dados.append('local', JSON.stringify(LOCAL));
+    const dados = new FormData(); dados.append('foto', f, f.name || 'foto.jpg'); if (LOCAL) dados.append('local', JSON.stringify(LOCAL)); if (NOME) dados.append('nome', NOME);
+    if (continuar && CASO_FOTO) dados.append('caso', CASO_FOTO);   // 04/12: junta com a foto anterior
+    CONTINUAR_CASO = false;
     let r;
     try {
       const ctrl = new AbortController(), limite = setTimeout(() => ctrl.abort(), 75000);   // nunca fica parado para sempre
@@ -376,6 +394,7 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
       bot(`<div class="bubble"><div class="warn erro">⚠️ ${esc(msg)}</div><div class="acoes"><button class="again" type="button">📷 Tentar outra foto</button></div></div>`).querySelector('.again').onclick = pick;
       return;
     }
+    CASO_FOTO = r.caso || null;                                  // 04/12: caso aberto só enquanto houver dúvida
     parar(); mostrarResultado(r, url);
   }
 
@@ -393,96 +412,56 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
 
   // Para o cliente: só a resposta e o que fazer (sem mapa de calor, quadrados nem porcentagens)
   function mostrarResultado(r, url) {
-    const incerto = r.classe === 'incerto', ruim = r.classe === 'folha_ruim';
+    const incerto = r.classe === 'incerto', ruim = r.classe === 'folha_ruim', boa = !incerto && !ruim;
+    // 26/11: na folha saudável as dicas ficam ao lado da foto, embaixo da mensagem
+    const dicasHtml = `<div class="todo"><h5>${esc(r.dicas_titulo)}</h5><ul>${r.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>`;
     const badge = incerto ? `<div class="badge duvida">🤔 ${esc(r.titulo)}</div>`
       : ruim ? `<div class="badge ruim">🍂 ${esc(r.titulo)}</div>` : `<div class="badge boa">🌿 ${esc(r.titulo)}</div>`;
     const el = bot(`<div class="bubble">
-      <div class="agentes"><span>📷 análise da folha</span>${r.diagnostico ? '<span>🩺 agente de Diagnóstico</span>' : ''}${(r.decidiu || '').startsWith('Gemini (rede') ? '<span>🤖 segunda opinião: Gemini</span>' : r.nao_e_folha ? '<span>🤖 conferido pelo Gemini</span>' : ''}</div>
+      <div class="agentes"><span>📷 análise da folha</span>${r.fotos_juntas > 1 ? `<span>🧩 juntei ${r.fotos_juntas} fotos</span>` : ''}${r.hipoteses && r.hipoteses.ha_sinal_visual ? '<span>🔥 hipóteses pelo mapa de calor</span>' : ''}${(r.decidiu || '').startsWith('Gemini (rede') ? '<span>🤖 segunda opinião: Gemini</span>' : r.nao_e_folha ? '<span>🤖 conferido pelo Gemini</span>' : ''}</div>
       <div class="res"><div class="leafwrap"><img src="${url}" alt="sua foto"><small>sua foto</small></div>
-        <div class="verdict">${badge}<p class="what">${esc(comNome(r.texto))}</p></div></div>
+        <div class="verdict">${badge}<p class="what">${esc(comNome(r.texto))}</p>${boa ? dicasHtml : ''}</div></div>
+      ${r.achou_folha && r.folha_conferida === false ? '<p class="nota-conf">ℹ️ Não conferi se a foto é de folha de morango. A análise considera que é. Se for outra planta, o resultado não vale.</p>' : ''}
       ${mapaHtml(r)}
-      ${diagHtml(r)}
-      <div class="todo"><h5>${esc(r.dicas_titulo)}</h5><ul>${r.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
-      ${(r.alertas_clima || []).length ? `<div class="todo"><h5>🌦️ Clima na sua região</h5></div>${listaAlertas(r.alertas_clima)}${CREDITO}` : ''}
+      ${hipHtml(r)}
+      ${boa ? '' : dicasHtml}
+      ${!ruim && !incerto ? '' : (r.alertas_clima || []).length ? `<div class="todo"><h5>🌦️ Clima na sua região</h5></div>${listaAlertas(r.alertas_clima)}${CREDITO}` : ''}
       ${incerto ? '' : `<div class="warn">⚠️ ${esc(r.aviso)}</div>`}
-      <div class="acoes">${incerto ? '<button class="again" type="button">📷 Enviar outra foto</button>' : ''}</div>
+      <div class="acoes">${incerto ? `<button class="again" type="button">${r.limite_fotos ? '📷 Analisar outra folha' : '📷 Enviar outra foto'}</button>` : ''}</div>
+      ${saudavelHtml(r)}
     </div>`);
-    const again = el.querySelector('.again'); if (again) again.onclick = pick;
-    if (r.diagnostico) ligarDiag(el, r.diagnostico);
+    const again = el.querySelector('.again'); if (again) again.onclick = () => pick(true);   // 04/12: continua o caso
+    el.querySelectorAll('.perg-saudavel').forEach(b => b.onclick = () => perguntar(b.dataset.q));
+    const outra = el.querySelector('.outra-folha'); if (outra) outra.onclick = pick;
+    const outraHip = el.querySelector('.outra-hip'); if (outraHip) outraHip.onclick = pick;
   }
 
-  // ---------- agente de Diagnóstico (só quando a folha saiu doente) ----------
-  const pct = v => Math.round(v * 100) + '%';
-  function diagHtml(r) {
-    if (r.diagnostico_erro) return `<div class="warn">⚠️ ${esc(r.diagnostico_erro)}</div>`;
-    const d = r.diagnostico; if (!d) return '';
-    const rede = d.rede, g = d.gemini;
-    const sn = d.perguntas.filter(p => p.tipo === 'sim_nao'), txt = d.perguntas.filter(p => p.tipo !== 'sim_nao');
-    return `<div class="diag"><h5>🩺 Qual doença pode ser</h5>
-      ${top3Html(d.mapa)}
-      ${rede ? `<p>Outra pista: rede de doenças (4 doenças que ela conhece)<span class="selo ${rede.confiavel ? 'ok">confiável' : 'duv">em dúvida'}</span></p>
-        <div class="prob">${rede.probabilidades.map(([n, v]) => `<span>${esc(n)}</span><div class="bar"><i style="width:${pct(v)}"></i></div><b>${pct(v)}</b>`).join('')}</div>` : ''}
-      ${g ? `<h6>🤖 Gemini olhou a foto${d.gemini_chamado_por ? ' (' + esc(d.gemini_chamado_por) + ')' : ''}</h6>
-        ${g.sinais ? `<p>${esc(g.sinais)}</p>` : ''}<ul class="alertas">${g.hipoteses.map(([n, c, q]) => `<li><b>${esc(n)}${c != null ? ' · ' + esc(c) + '%' : ''}</b>${esc(q)}</li>`).join('')}</ul>` : ''}
-      ${fichasHtml(d.base_doencas)}
-      <h6>🌦️ Clima dos últimos 7 dias${d.local ? ' em ' + esc(d.local.split(',')[0]) : ''}</h6>
-      <p>${esc(d.clima_texto || 'sem dados de clima')}</p>
-      ${d.causas_clima.length ? `<ul class="alertas">${d.causas_clima.map(([n, nv, m]) => `<li><b>${esc(n)} · clima favorece ${nv === 'alto' ? 'muito' : 'um pouco'}</b>${esc(m)}</li>`).join('')}</ul>${CREDITO}` : ''}
-      ${d.avisos.map(a => `<div class="warn">ℹ️ ${esc(a)}</div>`).join('')}
-      <h6>📝 Responda sobre a planta</h6><p style="color:var(--mut);font-size:13px">Pode pular as que não souber. Quanto mais respostas, melhor o diagnóstico.</p>
-      <ul class="perg">${sn.map(p => `<li data-k="${esc(p.chave)}"><span>${esc(p.texto)}</span><div class="sn">${['sim', 'não', 'não sei'].map(v => `<button type="button" data-v="${v}"${v === 'não sei' ? ' class="on"' : ''}>${v}</button>`).join('')}</div></li>`).join('')}</ul>
-      <details><summary>Mais informações (opcional)</summary><ul class="perg">${txt.map(p => `<li data-k="${esc(p.chave)}"><span>${esc(p.texto)}</span><input maxlength="200"></li>`).join('')}</ul></details>
-      <div class="acoes"><button class="again concluir" type="button">🩺 Ver a doença provável e gerar o relatório</button></div>
-      <div class="saida"></div></div>`;
+  // Folha saudável: perguntas prontas para o agente de Cultivo + analisar outra folha
+  function saudavelHtml(r) {
+    const qs = r.perguntas_saudavel || []; if (r.classe !== 'folha_boa' || !qs.length) return '';
+    const emoji = ['🌦️', '🌱'];
+    return `<div class="saudavel">${qs.map((q, i) => `<button class="sugg perg-saudavel" type="button" data-q="${esc(q)}"><span class="e">${emoji[i] || '💬'}</span>${esc(q)}</button>`).join('')}
+      <button class="sugg outra-folha" type="button"><span class="e">📷</span>Quer analisar outra folha?</button></div>`;
   }
-  // 26/11: o top 3 do mapa de calor é o diagnóstico provável (norte para o agrônomo)
-  function top3Html(m) {
-    if (!m || !m.top3 || !m.top3.length) return '';
-    return `<h6>🔥 Diagnóstico provável pelo mapa de calor (top 3)</h6>
-      <ol class="top3" style="margin:4px 0 6px;padding-left:20px">${m.top3.map(x => `<li style="margin:6px 0">
-        <div class="prob" style="margin:0"><span><b>${esc(x.doenca)}</b></span><div class="bar"><i style="width:${pct(x.voto)}"></i></div><b>${pct(x.voto)}</b></div>
-        ${x.sinais.length ? `<div style="font-size:13px">Sinais: ${esc(x.sinais.join(', '))}</div>` : ''}
-        ${x.conferir ? `<div style="font-size:13px">🔎 ${esc(x.conferir)}</div>` : ''}
-        ${x.fonte ? `<div style="font-size:11.5px;color:var(--mut)">Fonte: ${esc(x.fonte)}</div>` : ''}</li>`).join('')}</ol>
-      <p style="color:var(--mut);font-size:12px">Voto das ${m.vizinhos} folhas mais parecidas numa base de 2.135 folhas doentes. ${esc(m.descricao)} O mapa mostra onde a rede olhou, não o que ela viu: é um norte para o agrônomo confirmar.</p>`;
-  }
-  function fichasHtml(fs) {
-    const par = (fs || []).filter(f => f.papel !== 'provável');
-    return par.length ? `<p style="font-size:13px">📚 Parecidas, para o agrônomo descartar: ${esc(par.map(f => f.titulo).join(', '))}</p>` : '';
-  }
-  function ligarDiag(el, d) {
-    const box = el.querySelector('.diag'); if (!box) return;
-    box.querySelectorAll('.sn').forEach(g => g.onclick = ev => {
-      const b = ev.target.closest('button'); if (!b) return;
-      g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    });
-    const btn = box.querySelector('.concluir'), saida = box.querySelector('.saida');
-    btn.onclick = async () => {
-      const respostas = {};
-      box.querySelectorAll('.perg li').forEach(li => {
-        const on = li.querySelector('.sn button.on'), inp = li.querySelector('input');
-        respostas[li.dataset.k] = on ? on.dataset.v : (inp ? inp.value.trim() : '');
-      });
-      btn.disabled = true; btn.textContent = '⏳ Juntando foto, clima e respostas…';
-      let c;
-      try {
-        const x = await fetch(API + '/diagnostico/concluir', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: d.id, respostas, nome: NOME }) });
-        c = await x.json(); if (!x.ok) throw new Error(c.erro || 'Erro no servidor');
-      } catch (e) {
-        saida.innerHTML = `<div class="warn erro">⚠️ ${esc(e instanceof TypeError ? 'Não consegui falar com o servidor.' : e.message)}</div>`;
-        btn.disabled = false; btn.textContent = '🩺 Tentar de novo'; return;
-      }
-      const lista = (t, xs) => xs && xs.length ? `<h6>${t}</h6><ul class="perg" style="list-style:disc;padding-left:20px">${xs.map(x => `<li style="display:list-item;border:0;padding:2px 0">${esc(x)}</li>`).join('')}</ul>` : '';
-      saida.innerHTML = `<div class="conc"><div>Conclusão (mapa + rede + sintomas + clima)</div><div class="doenca">${esc(c.doenca)}</div>
-        <p>Confiança: <b>${esc(c.confianca || '?')}</b>${c.outras.length ? ' · outras possibilidades: ' + esc(c.outras.join(', ')) : ''}</p>
-        <p>${esc(c.justificativa || '')}</p>
-${c.mapa_top3 && c.mapa_top3.length ? `<p>🔥 Mapa de calor (top 3): ${esc(c.mapa_top3.map((x, i) => (i + 1) + '. ' + x.doenca + ' ' + pct(x.voto)).join(' · '))}</p>` : ''}${fichasHtml(c.base_doencas)}
-        ${lista('Por que pode ter acontecido', c.causas)}${lista('Cuidados iniciais', c.cuidados)}${lista('Para o agrônomo conferir', c.para_o_especialista)}
-        ${c.fontes.length ? `<p style="font-size:12.5px;color:var(--mut)">Fontes da base: ${esc(c.fontes.join('; '))}</p>` : ''}
-        <a class="pdf" href="${API + c.relatorio}" download>📄 Baixar relatório PDF para o agrônomo</a>
-        <div class="warn">⚠️ ${esc(c.aviso)}</div></div>`;
-      btn.textContent = '🔄 Atualizar com novas respostas'; btn.disabled = false; fim();
-    };
+
+  // ---------- 26/11: hipóteses pelo mapa de calor (rag_heatmap.py), só quando a folha saiu doente ----------
+  const botaoRelatorio = r => r.relatorio ? `<div class="acoes"><a class="pdf" href="${API + r.relatorio}" download>📄 Baixar relatório para o agrônomo</a></div>` : '';
+  function hipHtml(r) {
+    if (r.hipoteses_erro) return `<div class="warn">⚠️ ${esc(r.hipoteses_erro)}</div>${botaoRelatorio(r)}`;
+    const h = r.hipoteses; if (!h) return botaoRelatorio(r);
+    if (!h.ha_sinal_visual || !(h.top3 || []).length)
+      return `<div class="diag"><h5>🔥 Hipóteses pelo mapa de calor</h5><p>📸 ${esc(h.mensagem || 'Tire outra foto, mais de perto.')}</p>
+        <div class="acoes"><button class="again outra-hip" type="button">📷 Enviar outra foto</button>${r.relatorio ? `<a class="pdf" href="${API + r.relatorio}" download>📄 Baixar relatório para o agrônomo</a>` : ''}</div></div>`;
+    return `<div class="diag"><h5>🔥 Hipóteses pelo mapa de calor (top 3)</h5>
+      <p style="font-size:13px;color:var(--mut)">O que a rede viu na área quente: ${esc(h.descricao_consulta.replace(/^Folha de morangueiro\.\s*/, ''))}</p>
+      <ol class="top3" style="margin:4px 0 6px;padding-left:20px">${h.top3.map(x => `<li style="margin:8px 0">
+        <div><b>${esc(x.doenca_ou_fator)}</b>${x.agente_ou_fator ? ` <small style="color:var(--mut)">(${esc(x.agente_ou_fator)})</small>` : ''}</div>
+        <div class="prob" style="margin:2px 0;grid-template-columns:80px 1fr 46px"><span style="font-size:12px">semelhança</span><div class="bar"><i style="width:${Math.round(x.pontuacao_relativa * 100)}%"></i></div><b>${Math.round(x.pontuacao_relativa * 100)}%</b></div>
+        ${x.sinais_que_batem.length ? `<div style="font-size:13px">✔️ Sinais que batem: ${esc(x.sinais_que_batem.join(', '))}</div>` : ''}
+        ${x.como_confirmar ? `<div style="font-size:13px">🔎 Como confirmar: ${esc(x.como_confirmar)}</div>` : ''}
+        ${x.fonte ? `<div style="font-size:11.5px"><a href="${esc(x.fonte)}" target="_blank" rel="noopener">Fonte ↗</a></div>` : ''}</li>`).join('')}</ol>
+      <p style="color:var(--mut);font-size:12px">Semelhança com a hipótese que mais combinou (ela fica com 100%). Não é a chance de ser essa doença. Busca: ${esc(h.metodo_busca === 'semantica+lexical' ? 'por significado + palavras' : 'por palavras')}.</p>
+      <div class="warn">⚠️ ${esc(h.aviso)}</div>${botaoRelatorio(r)}</div>`;
   }
 
   // ---------- texto -> agente de Cultivo (Gemini + RAG) ----------
@@ -494,8 +473,8 @@ ${c.mapa_top3 && c.mapa_top3.length ? `<p>🔥 Mapa de calor (top 3): ${esc(c.ma
       return ls.map(s => /^[-*•]\s+/.test(s) ? `<ul><li>${linha(s.replace(/^[-*•]\s+/, ''))}</li></ul>` : `<p>${linha(s)}</p>`).join('');
     }).join('');
   }
-  function detalheFontes(fontes) {
-    return `<h3>Fontes</h3>` + fontes.map(f => `<div class="src" data-n="${f.n}"><span class="n">${f.n}</span><b>${esc(f.titulo)}</b>
+  function detalheFontes(fontes, pergunta) {
+    return `<h3>Fontes</h3>${pergunta ? `<p class="qref">Pergunta: “${esc(pergunta)}”</p>` : ''}` + fontes.map(f => `<div class="src" data-n="${f.n}"><span class="n">${f.n}</span><b>${esc(f.titulo)}</b>
       <small>${esc(f.instituicao)} (${esc(f.ano)}) · página ${esc(f.pagina)} do PDF</small><q>“${esc(f.trecho)}”</q>
       ${f.link ? `<a href="${esc(f.link)}" target="_blank" rel="noopener">abrir a publicação ↗</a>` : ''}</div>`).join('');
   }
@@ -505,28 +484,46 @@ ${c.mapa_top3 && c.mapa_top3.length ? `<p>🔥 Mapa de calor (top 3): ${esc(c.ma
     $$(`.src[data-n="${n}"]`).forEach(s => { s.classList.add('hl'); s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); setTimeout(() => s.classList.remove('hl'), 1800); });
   }
 
-  // Histórico temporário: só na memória desta aba (some ao recarregar ou fechar) e vai junto com cada pergunta
-  const MAX_TROCAS = 5, HISTORICO = [];
+  // 26/11: previsão de 7 dias do agente 1 em cartões (como o cartão de clima do app)
+  function previsaoHtml(p) {
+    if (!p || !(p.dias || []).length) return '';
+    const n = v => typeof v === 'number' ? v : null;
+    const dia = (d, i) => i === 0 ? 'hoje' : new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+    const dm = d => new Date(d + 'T12:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+    const total = n(p.total_mm);
+    return `<div class="tempo prev7"><div class="dias">${p.dias.map((d, i) => `<div class="dia"><b>${dia(d.data, i)}</b><small>${dm(d.data)}</small><span class="ic">${d.icone}</span>
+        ${n(d.min) != null && n(d.max) != null ? `${Math.round(d.min)}° / ${Math.round(d.max)}°` : ''}<br>💧&nbsp;${n(d.chuva_mm) != null ? (d.chuva_mm < 1 && d.chuva_mm > 0 ? '&lt;1' : Math.round(d.chuva_mm)) + '&nbsp;mm' : '–'}
+        ${n(d.chance_chuva) != null ? `<br><small>${Math.round(d.chance_chuva)}%</small>` : ''}</div>`).join('')}</div></div>
+      ${total != null ? `<p class="what" style="margin-top:8px">🌧️ Chuva prevista na semana${p.local ? ' em ' + esc(p.local.split(',')[0]) : ''}: <b>${String(Math.round(total * 10) / 10).replace('.', ',')} mm</b>. É uma previsão e pode mudar.</p>` : ''}
+      ${CREDITO}`;
+  }
+
   async function perguntar(texto) {
     add(`<div class="me">${esc(texto)}</div>`);
     $('#send').disabled = true;
     const parar = typing(['Lendo sua pergunta…', 'Procurando nas publicações…', 'Conferindo as fontes…', 'Escrevendo a resposta…']);
     let resp;
-    try { const [x] = await Promise.all([fetch(API + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, nome: NOME, local: LOCAL, historico: HISTORICO }) }), sleep(300)]); resp = await x.json(); }
+    try { const [x] = await Promise.all([fetch(API + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, nome: NOME, local: LOCAL, conversa: CONVERSA }) }), sleep(300)]); resp = await x.json(); }
     catch { resp = { aviso: true, resposta: 'Não consegui falar com o servidor. Ele está ligado?' }; }
     parar(); $('#send').disabled = false;
     if (resp.aviso) { bot(`<div class="bubble"><div class="warn" style="margin:0">⚠️ ${esc(resp.resposta)}</div></div>`); return; }
-    if (resp.pronto) { HISTORICO.push({ pergunta: texto.slice(0, 500), resposta: String(resp.resposta).slice(0, 800) }); if (HISTORICO.length > MAX_TROCAS) HISTORICO.shift(); }
     const fontes = resp.fontes || [];
-    const html = fontes.length ? detalheFontes(fontes) : '';
-    const el = bot(`<div class="bubble">
+    const html = fontes.length ? detalheFontes(fontes, texto) : '';
+    const el = bot(`<div class="bubble resp-cultivo">
       <div class="agentes"><span>🌱 agente de Cultivo</span>${fontes.length ? '<span>📚 com fontes</span>' : ''}${resp.usou_clima ? '<span>🌦️ com o clima da sua região</span>' : ''}</div>
       <div class="txt">${textoParaHtml(resp.resposta)}</div>
-      <div class="acoes">${fontes.length ? `<button class="how" type="button">📎 Ver ${fontes.length === 1 ? 'a fonte' : 'as ' + fontes.length + ' fontes'}</button>` : ''}</div></div>`);
+      ${previsaoHtml(resp.previsao)}
+      <div class="acoes">${fontes.length ? `<button class="verf" type="button">📎 <span>Ver ${fontes.length === 1 ? 'a fonte' : 'as ' + fontes.length + ' fontes'} desta resposta</span></button>` : ''}</div></div>`);
+    // 26/11: o painel mostra só as fontes da pergunta atual; nas anteriores, o botão troca o painel para as delas
+    const selecionar = () => {
+      $$('.resp-cultivo.fontes-on').forEach(b => b.classList.toggle('fontes-on', false));
+      if (html) el.classList.add('fontes-on');
+      detalhe(html || `<h3>Fontes</h3><p class="qref">Pergunta: “${esc(texto)}”</p><p class="empty">Esta resposta não usou publicações da base.</p>`);
+    };
+    selecionar();
     if (html) {
-      detalhe(html);
-      el.querySelectorAll('.cite').forEach(c => c.onclick = () => mostrarFonte(html, c.dataset.n));
-      el.querySelector('.how').onclick = () => { detalhe(html); abrirJanela(); };
+      el.querySelectorAll('.cite').forEach(c => c.onclick = () => { selecionar(); mostrarFonte(html, c.dataset.n); });
+      el.querySelector('.verf').onclick = () => { selecionar(); if (innerWidth < 760) abrirJanela(); };
     }
   }
   $('#composer').onsubmit = ev => {
