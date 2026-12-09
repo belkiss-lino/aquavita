@@ -12,3 +12,5 @@ relatorio_monitor/
 mlruns/
 mlflow*.db
 SENHA*
+# Memória do chat (log da parte 13 do Colab): tem as conversas, não subir
+memoria_conversas.jsonl

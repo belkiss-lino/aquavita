@@ -99,6 +99,7 @@ body.offline .banner{display:block}
 .erro{background:#fbe1dc;border-left-color:var(--berry)}
 .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .acoes:empty{display:none}
+.nota-conf{font-size:12.5px;color:var(--mut);margin:6px 0 2px}
 .verdict .todo{margin-top:10px}
 .verf{display:inline-flex;align-items:center;gap:6px;background:#fff6e0;border:2px dashed var(--sun);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px;border-radius:16px 12px 18px 10px;cursor:pointer}
 .resp-cultivo.fontes-on{box-shadow:0 0 0 3px #f3c95c inset}
@@ -295,6 +296,9 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
 
   // ---------- nome e região do cliente (ficam só nesta aba; o servidor não guarda) ----------
   let NOME = '', LOCAL = null;
+  // 03/12: id desta conversa (um por aba). O servidor usa para lembrar as perguntas anteriores; recarregar = conversa nova.
+  const CONVERSA = (window.crypto && crypto.randomUUID) ? crypto.randomUUID()
+    : 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2);
   const passo = n => { [1, 2, 3].forEach(i => $('#passo' + i).hidden = i !== n); const f = { 1: '#nome', 2: '#cep' }[n]; if (f && innerWidth >= 760) $(f).focus(); fim(); };
   const comNome = t => NOME ? `${NOME}, ${t.charAt(0).toLowerCase()}${t.slice(1)}` : t;
   function definirNome(v) {
@@ -358,19 +362,24 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
   }
 
   // ---------- foto -> rede neural ----------
-  const pick = () => { file.value = ''; file.click(); };
+  // 04/12: memória das fotos. CASO_FOTO = id que o servidor devolve quando fica em dúvida; o botão
+  // "Enviar outra foto" desse cartão manda a próxima foto junto com ele. Outros botões começam do zero.
+  let CASO_FOTO = null, CONTINUAR_CASO = false;
+  const pick = (continuar) => { CONTINUAR_CASO = continuar === true; file.value = ''; file.click(); };
   $('#photocard').onclick = pick; $('#camb').onclick = pick;
-  file.onchange = () => file.files[0] && enviarFoto(file.files[0]);
+  file.onchange = () => file.files[0] && enviarFoto(file.files[0], CONTINUAR_CASO);
   const pc = $('#photocard');
   ['dragenter', 'dragover'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); pc.classList.add('drag'); }));
   ['dragleave', 'drop'].forEach(e => document.addEventListener(e, ev => { ev.preventDefault(); pc.classList.remove('drag'); }));
   document.addEventListener('drop', ev => { const f = ev.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) enviarFoto(f); });
 
-  async function enviarFoto(f) {
+  async function enviarFoto(f, continuar = false) {
     const url = URL.createObjectURL(f);
     add(`<div class="me photo"><img src="${url}" alt="sua foto"><small>📷 ${esc(f.name || 'foto')}</small></div>`);
     const parar = typing(['Recebendo a foto…', 'Achando a folha na foto…', 'Olhando a folha com a rede neural…', 'Se estiver doente, vendo qual doença pode ser…']);
     const dados = new FormData(); dados.append('foto', f, f.name || 'foto.jpg'); if (LOCAL) dados.append('local', JSON.stringify(LOCAL)); if (NOME) dados.append('nome', NOME);
+    if (continuar && CASO_FOTO) dados.append('caso', CASO_FOTO);   // 04/12: junta com a foto anterior
+    CONTINUAR_CASO = false;
     let r;
     try {
       const ctrl = new AbortController(), limite = setTimeout(() => ctrl.abort(), 75000);   // nunca fica parado para sempre
@@ -385,6 +394,7 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
       bot(`<div class="bubble"><div class="warn erro">⚠️ ${esc(msg)}</div><div class="acoes"><button class="again" type="button">📷 Tentar outra foto</button></div></div>`).querySelector('.again').onclick = pick;
       return;
     }
+    CASO_FOTO = r.caso || null;                                  // 04/12: caso aberto só enquanto houver dúvida
     parar(); mostrarResultado(r, url);
   }
 
@@ -408,18 +418,19 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
     const badge = incerto ? `<div class="badge duvida">🤔 ${esc(r.titulo)}</div>`
       : ruim ? `<div class="badge ruim">🍂 ${esc(r.titulo)}</div>` : `<div class="badge boa">🌿 ${esc(r.titulo)}</div>`;
     const el = bot(`<div class="bubble">
-      <div class="agentes"><span>📷 análise da folha</span>${r.hipoteses && r.hipoteses.ha_sinal_visual ? '<span>🔥 hipóteses pelo mapa de calor</span>' : ''}${(r.decidiu || '').startsWith('Gemini (rede') ? '<span>🤖 segunda opinião: Gemini</span>' : r.nao_e_folha ? '<span>🤖 conferido pelo Gemini</span>' : ''}</div>
+      <div class="agentes"><span>📷 análise da folha</span>${r.fotos_juntas > 1 ? `<span>🧩 juntei ${r.fotos_juntas} fotos</span>` : ''}${r.hipoteses && r.hipoteses.ha_sinal_visual ? '<span>🔥 hipóteses pelo mapa de calor</span>' : ''}${(r.decidiu || '').startsWith('Gemini (rede') ? '<span>🤖 segunda opinião: Gemini</span>' : r.nao_e_folha ? '<span>🤖 conferido pelo Gemini</span>' : ''}</div>
       <div class="res"><div class="leafwrap"><img src="${url}" alt="sua foto"><small>sua foto</small></div>
         <div class="verdict">${badge}<p class="what">${esc(comNome(r.texto))}</p>${boa ? dicasHtml : ''}</div></div>
+      ${r.achou_folha && r.folha_conferida === false ? '<p class="nota-conf">ℹ️ Não conferi se a foto é de folha de morango. A análise considera que é. Se for outra planta, o resultado não vale.</p>' : ''}
       ${mapaHtml(r)}
       ${hipHtml(r)}
       ${boa ? '' : dicasHtml}
       ${!ruim && !incerto ? '' : (r.alertas_clima || []).length ? `<div class="todo"><h5>🌦️ Clima na sua região</h5></div>${listaAlertas(r.alertas_clima)}${CREDITO}` : ''}
       ${incerto ? '' : `<div class="warn">⚠️ ${esc(r.aviso)}</div>`}
-      <div class="acoes">${incerto ? '<button class="again" type="button">📷 Enviar outra foto</button>' : ''}</div>
+      <div class="acoes">${incerto ? `<button class="again" type="button">${r.limite_fotos ? '📷 Analisar outra folha' : '📷 Enviar outra foto'}</button>` : ''}</div>
       ${saudavelHtml(r)}
     </div>`);
-    const again = el.querySelector('.again'); if (again) again.onclick = pick;
+    const again = el.querySelector('.again'); if (again) again.onclick = () => pick(true);   // 04/12: continua o caso
     el.querySelectorAll('.perg-saudavel').forEach(b => b.onclick = () => perguntar(b.dataset.q));
     const outra = el.querySelector('.outra-folha'); if (outra) outra.onclick = pick;
     const outraHip = el.querySelector('.outra-hip'); if (outraHip) outraHip.onclick = pick;
@@ -487,18 +498,15 @@ body.sheet-open .backdrop{opacity:1}body.sheet-open .sheetpanel{transform:none}
       ${CREDITO}`;
   }
 
-  // Histórico temporário: só na memória desta aba (some ao recarregar ou fechar) e vai junto com cada pergunta
-  const MAX_TROCAS = 5, HISTORICO = [];
   async function perguntar(texto) {
     add(`<div class="me">${esc(texto)}</div>`);
     $('#send').disabled = true;
     const parar = typing(['Lendo sua pergunta…', 'Procurando nas publicações…', 'Conferindo as fontes…', 'Escrevendo a resposta…']);
     let resp;
-    try { const [x] = await Promise.all([fetch(API + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, nome: NOME, local: LOCAL, historico: HISTORICO }) }), sleep(300)]); resp = await x.json(); }
+    try { const [x] = await Promise.all([fetch(API + '/perguntar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ texto, nome: NOME, local: LOCAL, conversa: CONVERSA }) }), sleep(300)]); resp = await x.json(); }
     catch { resp = { aviso: true, resposta: 'Não consegui falar com o servidor. Ele está ligado?' }; }
     parar(); $('#send').disabled = false;
     if (resp.aviso) { bot(`<div class="bubble"><div class="warn" style="margin:0">⚠️ ${esc(resp.resposta)}</div></div>`); return; }
-    if (resp.pronto) { HISTORICO.push({ pergunta: texto.slice(0, 500), resposta: String(resp.resposta).slice(0, 800) }); if (HISTORICO.length > MAX_TROCAS) HISTORICO.shift(); }
     const fontes = resp.fontes || [];
     const html = fontes.length ? detalheFontes(fontes, texto) : '';
     const el = bot(`<div class="bubble resp-cultivo">
