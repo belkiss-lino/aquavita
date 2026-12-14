@@ -12,9 +12,9 @@
 
 ## ✨ O que o app faz
 
-- 💬 **Responde dúvidas de cultivo** com base em publicações técnicas e mostra as fontes usadas. **Lembra a conversa** (memória só na RAM do servidor, apagada quando o app reinicia).
+- 💬 **Responde dúvidas de cultivo** com base em publicações técnicas e mostra as fontes usadas.
 - 🌦️ **Considera o clima da região**, com previsão e histórico pelo Open-Meteo, e dá alertas, por exemplo de umidade alta que favorece fungos.
-- 📷 **Analisa a foto da folha**, que pode sair como boa, ruim ou incerta. Quando sai incerta, o app pede outra foto e **junta as fotos da mesma folha** para decidir (até 3 fotos, guarda só um resumo de cada uma, sem a imagem, por 30 minutos).
+- 📷 **Analisa a foto da folha**, que pode sair como boa, ruim ou incerta. Quando sai incerta, o app pede outra foto.
 - 🔥 **Mostra um mapa de calor** com a parte da folha que pesou na decisão.
 - 🩺 **Sugere as 3 doenças mais prováveis** quando a folha está ruim.
 - 📄 **Gera um relatório em PDF** para enviar a um agrônomo, já com até 5 especialistas da região que têm WhatsApp publicado.
@@ -57,19 +57,19 @@ Nenhuma folha doente passou como saudável. A evolução da rede, da v1 à v5, e
 
 | Onde | Conteúdo |
 |---|---|
-| raiz | O app: `app.py` (orquestrador), `analise_folha.py` (rede + regra v4.3), `segunda_opiniao.py` (Gemini), `rag_heatmap.py` (hipóteses), `cultivo_v151.py` e `cultivo_agente.py` (agente de Cultivo), `clima.py`, `relatorio.py`, `especialistas.py`, `monitor.py` |
+| raiz | O app: `app.py` (orquestrador), `analise_folha.py` (rede + regra v4.3), `segunda_opiniao.py` (Gemini), `rag_heatmap.py` (hipóteses), `cultivo_v151.py` e `cultivo_agente.py` (agente de Cultivo), `clima.py`, `relatorio.py`, `agronomos.py` (agrônomos da região), `monitor.py` (log anônimo do MLOps, não usado pelo app do Colab) |
 | `web/` | A tela do app |
 | `modelo/` | Rede usada pelo app (`folha_boa_ruim_v4.1.keras`) |
 | `base_rag/` e `base_doencas/` | Bases de conhecimento do agente de Cultivo e das doenças |
 | `mlops/` e `.github/` | Teste automático, MLflow, monitor e retreino |
-| `notebooks/` | App no Colab (`app/AquaVita_App_Historico_de_fotos.ipynb`, versão anterior: `app/AquaVita_App_3.ipynb`), MLOps, rede de folhas v1 a v5, mapa de calor e testes |
+| `notebooks/` | App no Colab (`app/AquaVita_App_3.ipynb`), MLOps, rede de folhas v1 a v5, mapa de calor e testes |
 | `resultados/` | Métricas e gráficos de cada versão |
 | `docs/` | Documentação oficial v0.1 a v0.6, diagramas e perguntas da banca |
 | `versoes_antigas/` | Versões anteriores do app, em ordem (01 a 14) |
 
 ## ▶️ Como rodar
 
-**No Colab (mais fácil):** abra `notebooks/app/AquaVita_App_Historico_de_fotos.ipynb`, coloque a chave `GEMINI_API_KEY` nos Segredos do Colab (🔑) e rode tudo. No fim aparece um link para abrir o app.
+**No Colab (mais fácil):** abra `notebooks/app/AquaVita_App_Completo_Colab.ipynb`, coloque a chave `GEMINI_API_KEY` nos Segredos do Colab (🔑) e rode tudo. No fim aparece um link para abrir o app.
 
 **No computador** (Python 3.12):
 
@@ -96,7 +96,7 @@ Projeto **acadêmico e sem fins comerciais**.
 - Dataset Tipburn: **somente uso não comercial**. A rede v4.1 foi treinada com ele.
 - Pl@ntNet: CC BY-SA · dataset do Roboflow: CC BY 4.0 · Open-Meteo: uso não comercial gratuito, dados CC BY 4.0.
 - A base do RAG tem trechos de publicações técnicas, citadas no app, e serve apenas para uso acadêmico.
-- A busca de especialistas usa resultados públicos da web (biblioteca ddgs, MIT) e o OpenStreetMap (© colaboradores do OpenStreetMap). O app não verifica nem recomenda esses profissionais.
+- A busca de agrônomos usa o Google Places (opcional, com chave `GOOGLE_MAPS_API_KEY`) ou páginas públicas, respeitando o robots.txt. O app não verifica nem recomenda esses profissionais.
 - Os datasets de treino não estão neste repositório. As fotos de teste do MLOps estão criptografadas.
 - Ficaram de fora, por passarem de 25 MB: `folha_doencas_v1.keras` e `folha_boa_ruim_v5.keras`.
 

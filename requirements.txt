@@ -18,5 +18,3 @@ langgraph>=1.2,<1.3
 langchain-google-genai>=4,<5
 pydantic>=2,<3
 requests>=2.31,<3
-# busca de especialistas no relatório (ddgs, MIT)
-ddgs>=9,<10
