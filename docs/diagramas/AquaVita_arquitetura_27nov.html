@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{--rede:#2e7d32;--redebg:#e8f5e9;--llm:#6a3d9a;--llmbg:#f1e9f7;--api:#1565c0;--apibg:#e3f0fc;--app:#455a64;--appbg:#eceff1;--user:#c0392b;--userbg:#fdecea;--dado:#8a6d1d;--dadobg:#fbf4dd}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Inter,"DejaVu Sans",sans-serif;color:#1d2327}
+#tela{position:relative;width:1600px;padding:36px 40px 30px}
+h1{margin:0 0 4px;font-size:34px;color:#1b5e20}
+.sub{font-size:18px;color:#555;margin-bottom:30px}
+.box{position:relative;z-index:2;border:2.5px solid var(--c);background:var(--bg);border-radius:14px;padding:11px 15px;font-size:17px;line-height:1.3}
+.box b{display:block;font-size:18.5px;margin-bottom:3px;color:var(--c)}
+.box small{display:block;color:#444;font-size:15px;margin-top:2px}
+.rede{--c:var(--rede);--bg:var(--redebg)} .llm{--c:var(--llm);--bg:var(--llmbg)} .api{--c:var(--api);--bg:var(--apibg)}
+.app{--c:var(--app);--bg:var(--appbg)} .user{--c:var(--user);--bg:var(--userbg)} .dado{--c:var(--dado);--bg:var(--dadobg)}
+.camada{position:relative;display:flex;gap:26px;align-items:stretch;margin-bottom:58px}
+.camada>.nome{width:150px;flex:none;font-weight:700;font-size:17px;color:#555;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center}
+.camada>.itens{flex:1;display:flex;gap:26px;align-items:stretch}
+.panel{position:relative;border:3px solid var(--p);border-radius:20px;padding:40px 18px 18px;background:#fff;display:flex;flex-direction:column;gap:14px}
+.panel>.tag{position:absolute;top:-17px;left:20px;background:var(--p);color:#fff;font-weight:700;font-size:18px;padding:5px 14px;border-radius:9px;z-index:3;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+svg#setas{position:absolute;left:0;top:0;z-index:1;overflow:visible}
+.lbl{font-size:15px;font-weight:700;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.legenda{display:flex;gap:22px;justify-content:center;margin-top:10px;font-size:16px;flex-wrap:wrap}
+.legenda span{display:flex;align-items:center;gap:8px}
+.legenda i{width:26px;height:18px;border-radius:5px;border:2.5px solid var(--c);background:var(--bg);display:inline-block}
+</style></head><body>
+<div id="tela">
+<h1>AquaVita · arquitetura da solução</h1>
+<div class="sub">As peças do sistema e quem conversa com quem. Tudo roda num processo Python só (Flask), no PC ou no Colab. Não há banco de dados: a rede e as bases (amarelo) são arquivos lidos na memória quando o app liga.</div>
+
+<div class="camada">
+  <div class="nome">Usuários</div>
+  <div class="itens">
+    <div class="box user" id="prod" style="flex:1.4"><b>Produtor de morango</b>celular ou computador, pelo navegador</div>
+    <div class="box user" id="agro" style="flex:1"><b>Engenheiro agrônomo</b>recebe o relatório PDF do produtor</div>
+  </div>
+</div>
+
+<div class="camada">
+  <div class="nome">Interface</div>
+  <div class="itens">
+    <div class="box app" id="web" style="flex:1"><b>Tela do app (web/index.html)</b>HTML, CSS e JavaScript, uma página só · foto, chat, cartão de clima, botões e mapa de calor<small>no Colab, link público pelo cloudflared</small></div>
+  </div>
+</div>
+
+<div class="camada">
+  <div class="nome">Servidor e orquestração</div>
+  <div class="itens">
+    <div class="box app" id="flask" style="flex:1"><b>app.py (Flask) · orquestrador com regras fixas, sem IA</b>POST /analisar (foto) · POST /perguntar (texto) · POST /clima · GET /relatorio/&lt;id&gt; · GET /saude<small>uma foto e uma pergunta por vez (travas) · casos do relatório só na memória (30 últimos) · erros 400, 413 e 422 com mensagem simples</small></div>
+  </div>
+</div>
+
+<div class="camada" style="margin-bottom:64px">
+  <div class="nome">Agentes</div>
+  <div class="itens">
+    <div class="panel" id="ag1" style="--p:#2e6b3a;flex:1">
+      <div class="tag">Agente 1 · Cultivo v1.5.1</div>
+      <div class="box app"><b>cultivo_agente.py</b>monta o JSON do contrato 1.0 (pydantic) e os cartões de fontes e previsão</div>
+      <div class="box llm"><b>cultivo_v151.py · LangChain create_agent</b>laço ReAct com o Gemini (até 12 passos)</div>
+      <div class="grid2">
+        <div class="box api"><b>consultar_rag</b>índices geral e doencas</div>
+        <div class="box api"><b>consultar_clima</b>Cidade, UF</div>
+      </div>
+      <div class="box app"><b>Conferências no Python</b>citações, números do clima, dias, irrigação</div>
+      <div class="box dado"><b>Dados lidos na carga</b>base_rag/ (índice geral: 5 publicações, 73 trechos) · base_doencas/ (índice doencas: 21 fichas)</div>
+    </div>
+    <div class="panel" id="ag2" style="--p:#a33;flex:1.15">
+      <div class="tag">Agente 2 · Foto da folha</div>
+      <div class="box rede"><b>analise_folha.py · TensorFlow/Keras</b>quadrados de folha + rede v4.1 + regras v4.3 + Grad-CAM</div>
+      <div class="box llm"><b>segunda_opiniao.py</b>é morango? e 2ª opinião no incerto</div>
+      <div class="grid2">
+        <div class="box app"><b>rag_heatmap.py</b>OpenCV: mancha → frase → top 3</div>
+        <div class="box app"><b>relatorio.py</b>ReportLab: PDF para o agrônomo</div>
+      </div>
+      <div class="box dado"><b>Dados lidos na carga</b>modelo/folha_boa_ruim_v4.1.keras (64.802 parâmetros) · base_doencas/ (21 fichas + vetores)</div>
+    </div>
+    <div class="box api" id="clima" style="flex:.55;align-self:center"><b>clima.py + servicos/clima.py</b>usado pelos dois agentes e pelo cartão<small>tempo máximo 3 s + 6 s, 2 tentativas, cache na memória</small></div>
+  </div>
+</div>
+
+<div class="camada" style="margin-bottom:30px">
+  <div class="nome">Serviços externos</div>
+  <div class="itens">
+    <div class="box llm" id="gem" style="flex:1.4"><b>Gemini API (Google)</b>gemini-3.5-flash-lite (Agente 1 e 2ª opinião) · gemini-2.5-flash-lite e gemini-3.5-flash (reserva) · gemini-embedding-001 (768)<small>opcional: sem chave, a foto segue só com a rede</small></div>
+    <div class="box api" id="om" style="flex:1"><b>Open-Meteo</b>previsão de 7 dias, 7 dias anteriores e geocoding</div>
+    <div class="box api" id="vc" style="flex:.7"><b>ViaCEP</b>CEP → cidade</div>
+  </div>
+</div>
+
+<div class="legenda">
+  <span><i style="--c:var(--user);--bg:var(--userbg)"></i>pessoas</span>
+  <span><i style="--c:var(--app);--bg:var(--appbg)"></i>código do app (regra fixa)</span>
+  <span><i style="--c:var(--rede);--bg:var(--redebg)"></i>rede neural</span>
+  <span><i style="--c:var(--llm);--bg:var(--llmbg)"></i>Gemini (LLM)</span>
+  <span><i style="--c:var(--api);--bg:var(--apibg)"></i>ferramenta / API</span>
+  <span><i style="--c:var(--dado);--bg:var(--dadobg)"></i>dados em arquivo</span>
+</div>
+<svg id="setas"></svg>
+</div>
+<script>
+const tela=document.getElementById('tela'),svg=document.getElementById('setas');
+svg.setAttribute('width',tela.offsetWidth);svg.setAttribute('height',tela.offsetHeight);
+svg.innerHTML='<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>';
+const R=id=>{const e=document.getElementById(id).getBoundingClientRect(),t=tela.getBoundingClientRect();return{l:e.left-t.left,r:e.right-t.left,t:e.top-t.top,b:e.bottom-t.top,cx:(e.left+e.right)/2-t.left,cy:(e.top+e.bottom)/2-t.top}};
+function path(d,lab,lx,ly,both,dash){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#333');p.setAttribute('stroke-width','2.6');p.setAttribute('marker-end','url(#m)');if(both)p.setAttribute('marker-start','url(#m)');if(dash)p.setAttribute('stroke-dasharray','8 6');svg.appendChild(p);
+ if(lab){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',lx);t.setAttribute('y',ly);t.setAttribute('class','lbl');t.textContent=lab;svg.appendChild(t);}}
+// vertical entre caixas, no x dado
+function v(a,b,x,lab,both=true,dash=false){const A=R(a),B=R(b);const y1=A.b+2,y2=B.t-2;path(`M${x},${y1}V${y2}`,lab,x+8,(y1+y2)/2+5,both,dash);}
+const P=R('prod'),W=R('web'),F=R('flask'),A1=R('ag1'),A2=R('ag2'),C=R('clima'),G=R('gem'),O=R('om'),V=R('vc'),AG=R('agro');
+v('prod','web',P.cx,'HTTPS (navegador)');
+v('web','flask',W.cx,'HTTP · JSON e foto');
+// agrônomo recebe PDF (do produtor)
+path(`M${AG.cx},${W.t-2}V${AG.b+2}`,'PDF',AG.cx+8,(W.t+AG.b)/2+5,false,true);
+// flask -> agentes
+const ym=(F.b+A1.t)/2;
+path(`M${A1.cx},${F.b+2}V${A1.t-20}`,'texto (/perguntar)',A1.cx+8,ym+2,true);
+path(`M${A2.cx},${F.b+2}V${A2.t-20}`,'foto (/analisar)',A2.cx+8,ym+2,true);
+path(`M${C.cx},${F.b+2}V${C.t-2}`,'/clima',C.cx+8,ym+2,true);
+// agentes -> clima
+path(`M${A2.r},${C.cy}H${C.l-2}`,'',0,0,false);
+// agentes -> gemini
+const yg=(A1.b+G.t)/2;
+path(`M${A1.cx-60},${A1.b+2}V${G.t-2}`,'LLM + embedding',A1.cx-52,yg+5,true);
+path(`M${A2.l+90},${A2.b+2}V${yg}H${G.r-60}V${G.t-2}`,'foto reduzida',A2.l+98,yg-8,true);
+// clima -> open-meteo e viacep
+path(`M${C.cx-30},${C.b+2}V${yg+6}H${O.cx}V${O.t-2}`,'',0,0,true);
+path(`M${C.cx+40},${C.b+2}V${V.t-2}`,'',0,0,true);
+</script></body></html>

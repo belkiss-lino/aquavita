@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Fluxo AquaVita</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#1f2937}
+#c{position:relative;width:1600px;height:1240px;background:#fbfdf9}
+.b{position:absolute;border-radius:14px;padding:12px 14px;font-size:16px;line-height:1.35;text-align:center;border:2px solid;background:#fff;display:flex;flex-direction:column;justify-content:center}
+.b b{font-size:17px}
+.t{display:inline-block;margin:6px 3px 0;padding:2px 9px;border-radius:20px;font-size:12.5px;font-weight:bold}
+.ext{background:#e0f2fe;color:#075985}
+.lane{position:absolute;top:262px;height:830px;border-radius:18px;border:2px dashed}
+.lh{position:absolute;top:276px;font-size:21px;font-weight:bold;text-align:center}
+.lh small{display:block;font-size:13px;font-weight:normal;color:#475569;margin-top:2px}
+.cul{border-color:#16a34a}.ima{border-color:#9333ea}.cli{border-color:#ea580c}
+.top{border-color:#334155;background:#f1f5f9}
+.res{border-color:#be123c;background:#fff1f2}
+.dec{border-color:#16a34a;background:#f0fdf4}
+.chip{position:absolute;transform:translate(-50%,-50%);font-size:12px;line-height:1.25;text-align:center;background:#fff;border:1px solid #94a3b8;border-radius:10px;padding:2px 7px;color:#334155;white-space:nowrap}
+.lbl{position:absolute;font-size:13px;background:#fbfdf9;padding:1px 5px;color:#334155}
+h1{position:absolute;left:0;width:1600px;top:18px;margin:0;text-align:center;font-size:28px;color:#14532d}
+.leg{position:absolute;left:40px;top:1180px;font-size:14px;color:#334155}
+.leg span{margin-right:26px}
+</style></head><body>
+<div id="c">
+<h1>🍓 AquaVita — Fluxo da Solução</h1>
+
+<div class="b top" style="left:640px;top:70px;width:320px;height:64px"><b>👩‍🌾 Produtor de morango</b></div>
+<div class="b top" style="left:500px;top:168px;width:600px;height:70px"><b>Interface AquaVita</b>escolhe o que precisa: pergunta, foto da folha ou local da plantação</div>
+
+<!-- lanes -->
+<div class="lane ima" style="left:30px;width:400px;background:#faf5ff"></div>
+<div class="lane cul" style="left:470px;width:660px;background:#f7fdf9"></div>
+<div class="lane cli" style="left:1170px;width:400px;background:#fff7ed"></div>
+<div class="lh" style="left:30px;width:400px;color:#7e22ce">📷 Agente de Imagens<small>rede neural própria (StrawberryNet)</small></div>
+<div class="lh" style="left:470px;width:660px;color:#15803d">💬 Agente de Cultivo<small>Gemini + RAG + fluxo ReAct</small></div>
+<div class="lh" style="left:1170px;width:400px;color:#c2410c">🌦️ Agente de Clima<small>API climática + regras agronômicas</small></div>
+
+<!-- imagens -->
+<div class="b ima" style="left:80px;top:350px;width:300px;height:80px"><b>Recebe a foto</b>da folha de morango</div>
+<div class="b ima" style="left:80px;top:470px;width:300px;height:100px"><b>Prepara a imagem</b>redimensiona para 224×224 e converte em números (tensor)</div>
+<div class="b ima" style="left:80px;top:610px;width:300px;height:110px"><b>Rede neural classifica</b>2 camadas convolucionais + camada de 12 neurônios + saída</div>
+<div class="b ima" style="left:80px;top:760px;width:300px;height:80px"><b>Resultado</b>folha saudável ou doente (leaf scorch)</div>
+
+<!-- cultivo -->
+<div class="b cul" style="left:560px;top:350px;width:480px;height:84px"><b>Recebe a pergunta</b>texto + detalhes opcionais (região, recipiente, sintomas)</div>
+<div class="b dec" style="left:560px;top:470px;width:480px;height:96px"><b>Classifica a intenção</b>8 categorias (morango, outra cultura, clima, foto, saudação…)<div><span class="t ext">Gemini API</span></div></div>
+<div class="b cul" style="left:560px;top:610px;width:480px;height:96px"><b>Busca na base de conhecimento</b>vetor da pergunta × 73 trechos de 5 publicações → 5 mais parecidos<div><span class="t ext">gemini-embedding-001</span><span class="t ext">Base RAG (ZIP)</span></div></div>
+<div class="b dec" style="left:560px;top:750px;width:480px;height:96px"><b>Gemini avalia as evidências</b>responder · buscar de novo (máx. 2 buscas) · pedir contexto · sem cobertura<div><span class="t ext">Gemini API</span></div></div>
+<div class="b cul" style="left:560px;top:890px;width:480px;height:80px"><b>Confere as citações</b>só libera se as fontes citadas existem nos trechos encontrados</div>
+<div class="b cul" style="left:560px;top:1004px;width:480px;height:72px"><b>Resposta com fontes</b>ou aviso de que a base não tem a informação</div>
+
+<!-- clima -->
+<div class="b cli" style="left:1220px;top:350px;width:300px;height:80px"><b>Recebe a localização</b>da plantação</div>
+<div class="b cli" style="left:1220px;top:470px;width:300px;height:110px"><b>Consulta a previsão</b>temperatura, umidade, chuva e vento<div><span class="t ext">Open-Meteo / OpenWeather</span></div></div>
+<div class="b cli" style="left:1220px;top:620px;width:300px;height:96px"><b>Aplica regras agronômicas</b>condições ideais do morango</div>
+<div class="b cli" style="left:1220px;top:756px;width:300px;height:80px"><b>Classifica os riscos</b>e gera o relatório</div>
+
+<!-- resultado -->
+<div class="b res" style="left:560px;top:1112px;width:480px;height:56px"><b>✅ Produtor recebe a orientação</b></div>
+
+
+<svg width="1600" height="1240" style="position:absolute;left:0;top:0;pointer-events:none">
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#334155"/></marker>
+ <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#64748b"/></marker>
+</defs>
+<g stroke="#334155" stroke-width="2.4" fill="none" marker-end="url(#a)">
+ <path d="M800 134 V166"/>
+ <!-- interface -> lanes -->
+ <path d="M640 238 V250 H230 V260"/><path d="M230 322 V348"/>
+ <path d="M800 238 V260"/><path d="M800 322 V348"/>
+ <path d="M960 238 V250 H1370 V260"/><path d="M1370 322 V348"/>
+ <!-- imagens -->
+ <path d="M230 430 V468"/><path d="M230 570 V608"/><path d="M230 720 V758"/>
+ <!-- cultivo -->
+ <path d="M800 434 V468"/><path d="M800 566 V608"/><path d="M800 706 V748"/><path d="M800 846 V888"/><path d="M800 970 V1002"/>
+ <!-- clima -->
+ <path d="M1370 430 V468"/><path d="M1370 580 V618"/><path d="M1370 716 V754"/>
+ <!-- results to final -->
+ <path d="M230 840 V1140 H558"/>
+ <path d="M1370 836 V1140 H1042"/>
+ <path d="M800 1076 V1110"/>
+</g>
+<g stroke="#64748b" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#ag)">
+ <path d="M560 500 H452 V390 H382"/>
+ <path d="M1040 500 H1150 V390 H1218"/>
+ <path d="M1040 550 C1112 550 1112 1040 1042 1040"/>
+ <path d="M1040 800 C1085 800 1085 660 1042 660"/>
+</g>
+</svg>
+<div class="chip" style="left:452px;top:445px">pedido de foto</div>
+<div class="chip" style="left:1150px;top:445px">previsão do tempo</div>
+<div class="chip" style="left:1080px;top:730px">nova busca</div>
+<div class="chip" style="left:1100px;top:930px">fora do escopo<br>ou saudação</div>
+
+<div class="leg"><span>━ fluxo principal</span><span>┅ desvio / encaminhamento</span><span><span class="t ext" style="margin:0">azul</span> sistema externo</span><span>Hoje o Agente de Cultivo não chama os outros agentes: ele orienta o produtor a usá-los.</span></div>
+</div>
+</body></html>

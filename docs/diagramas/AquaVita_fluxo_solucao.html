@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+:root{--rede:#2e7d32;--redebg:#e8f5e9;--llm:#6a3d9a;--llmbg:#f1e9f7;--api:#1565c0;--apibg:#e3f0fc;--app:#455a64;--appbg:#eceff1;--user:#c0392b;--userbg:#fdecea;--diag:#7b4f8e}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:Inter,"DejaVu Sans",sans-serif;color:#1d2327}
+#tela{position:relative;width:1600px;padding:36px 40px 30px}
+h1{margin:0 0 4px;font-size:34px;color:#1b5e20}
+.sub{font-size:18px;color:#555;margin-bottom:26px}
+.box{position:relative;z-index:2;border:2.5px solid var(--c);background:var(--bg);border-radius:14px;padding:12px 16px;font-size:18px;line-height:1.3}
+.box b{display:block;font-size:19px;margin-bottom:3px;color:var(--c)}
+.box small{display:block;color:#444;font-size:15.5px}
+.rede{--c:var(--rede);--bg:var(--redebg)} .llm{--c:var(--llm);--bg:var(--llmbg)} .api{--c:var(--api);--bg:var(--apibg)}
+.app{--c:var(--app);--bg:var(--appbg)} .user{--c:var(--user);--bg:var(--userbg)}
+.dec{border-style:dashed}
+.row{display:flex;justify-content:center;gap:40px;margin-bottom:44px;align-items:flex-start}
+.cols{display:flex;gap:50px;align-items:flex-start}
+.col{display:flex;flex-direction:column;gap:44px}
+.panel{position:relative;border:3px solid var(--p);border-radius:20px;padding:46px 22px 24px;background:#fff}
+.panel>.tag{position:absolute;top:-17px;left:22px;background:var(--p);color:#fff;font-weight:700;font-size:19px;padding:5px 14px;border-radius:9px;z-index:3}
+.ramos{display:flex;gap:70px;align-items:flex-start}
+.ramos>.col{flex:1}
+svg#setas{position:absolute;left:0;top:0;z-index:1;overflow:visible}
+.lbl{font-size:15.5px;font-weight:700;fill:#333;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.legenda{display:flex;gap:22px;justify-content:center;margin-top:34px;font-size:16px;flex-wrap:wrap}
+.legenda span{display:flex;align-items:center;gap:8px}
+.legenda i{width:26px;height:18px;border-radius:5px;border:2.5px solid var(--c);background:var(--bg);display:inline-block}
+</style></head><body>
+<div id="tela">
+<h1>AquaVita · fluxo da solução</h1>
+<div class="sub">O app (app.py) é o orquestrador: decide o caminho com regras fixas, sem IA. O Gemini só entra onde está em roxo e é opcional (sem chave, o app segue com as redes e as regras).</div>
+
+<div class="row">
+  <div class="box user" id="produtor" style="width:420px;text-align:center"><b>Produtor</b>app no celular ou no computador</div>
+</div>
+<div class="row" style="gap:70px">
+  <div class="box app" id="inicio" style="width:420px"><b>Início</b>nome e local: geolocalização, CEP ou cidade</div>
+  <div class="box api" id="clima" style="width:470px"><b>Clima (clima.py)</b>Open-Meteo (previsão, geocoding) e ViaCEP<small>posição arredondada a ~10 km · cartão de clima e alertas (geada, chuva, oídio, calor)</small></div>
+</div>
+<div class="row" style="margin-bottom:90px">
+  <div class="box app" id="orq" style="width:640px;text-align:center"><b>Orquestrador (app.py, Flask)</b>texto vai para o Cultivo; foto vai para a triagem</div>
+</div>
+
+<div class="cols">
+  <!-- CULTIVO -->
+  <div class="panel" style="--p:#2e6b3a;width:440px">
+    <div class="tag">Agente de Cultivo (RAG + ReAct)</div>
+    <div class="col">
+      <div class="box app" id="c0"><b>Pergunta + detalhes</b>nome e resumo do clima entram como contexto</div>
+      <div class="box llm" id="c1"><b>Triagem de intenção</b>Gemini, 8 categorias<small>fora do tema, outra cultura ou foto: mensagem de escopo</small></div>
+      <div class="box api" id="c2"><b>Busca na base RAG</b>embeddings · 5 publicações, 73 trechos (top 5)</div>
+      <div class="box llm" id="c3"><b>Decisão ReAct</b>responder, buscar de novo (até 2 buscas), pedir contexto ou se abster</div>
+      <div class="box app" id="c4"><b>Validação das citações</b>só sai resposta com [FONTE: id] real</div>
+      <div class="box user" id="c5"><b>Resposta com fontes</b>citações [1], [2] e links das publicações</div>
+    </div>
+  </div>
+
+  <!-- FOTO -->
+  <div class="panel" style="--p:#a33;flex:1">
+    <div class="tag">Foto da folha → Agente de Diagnóstico</div>
+    <div class="col">
+      <div class="box llm dec" id="f0" style="width:560px;margin-left:auto;margin-right:auto"><b>É folha de morango?</b>Gemini, 1 chamada por foto (se ligado)</div>
+      <div class="box rede" id="f1" style="width:560px;margin-left:auto;margin-right:auto"><b>Triagem v4.3 (rede própria, do zero)</b>quadrados de folha + rede v4.1 + regras v4.3 + mapa de calor</div>
+      <div class="ramos">
+        <div class="col" style="flex:0.8">
+          <div class="box user" id="boa"><b>folha_boa</b>resposta + alertas de clima</div>
+        </div>
+        <div class="col" style="flex:1">
+          <div class="box llm dec" id="inc"><b>incerto → 2ª opinião</b>Gemini: doente, saudável ou incerto</div>
+          <div class="box user" id="outra"><b>Pede outra foto</b>com dicas (foco, luz, mais perto)</div>
+        </div>
+        <div class="col" style="flex:1.5">
+          <div class="box rede" id="d1"><b>folha_ruim → rede de doenças v1</b>MobileNetV3 · oídio, Mycosphaerella, mancha angular, leaf scorch</div>
+          <div class="box llm dec" id="d2"><b>Palpite do Gemini</b>só se a rede ficar abaixo de 60% ou os sintomas apontarem uma das 5 doenças que a rede não conhece</div>
+          <div class="box api" id="d3"><b>Clima dos 7 dias anteriores</b>Open-Meteo: chuva, umidade, horas de folha molhada → o que favorece</div>
+          <div class="box user" id="d4"><b>Perguntas de sintomas</b>13 fixas + até 3 do Gemini + 4 de contexto</div>
+          <div class="box api" id="d5"><b>Base RAG do Cultivo</b>trechos sobre a doença provável</div>
+          <div class="box llm" id="d6"><b>Conclusão</b>Gemini junta foto, sintomas, clima e fontes (sem chave: regras)</div>
+          <div class="box user" id="d7"><b>Cartão + relatório PDF</b>“não é laudo” → leve ao engenheiro agrônomo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legenda">
+  <span><i style="--c:var(--rede);--bg:var(--redebg)"></i>rede neural</span>
+  <span><i style="--c:var(--llm);--bg:var(--llmbg)"></i>Gemini (LLM)</span>
+  <span><i style="--c:var(--api);--bg:var(--apibg)"></i>API externa / base de dados</span>
+  <span><i style="--c:var(--app);--bg:var(--appbg)"></i>regra fixa do app</span>
+  <span><i style="--c:var(--user);--bg:var(--userbg)"></i>produtor / resultado</span>
+  <span><i style="--c:#555;--bg:#fff;border-style:dashed"></i>só quando precisa</span>
+</div>
+<svg id="setas"></svg>
+</div>
+<script>
+const tela=document.getElementById('tela'),svg=document.getElementById('setas');
+svg.setAttribute('width',tela.offsetWidth);svg.setAttribute('height',tela.offsetHeight);
+svg.innerHTML='<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#333"/></marker></defs>';
+const R=id=>{const e=document.getElementById(id).getBoundingClientRect(),t=tela.getBoundingClientRect();return{l:e.left-t.left,r:e.right-t.left,t:e.top-t.top,b:e.bottom-t.top,cx:(e.left+e.right)/2-t.left,cy:(e.top+e.bottom)/2-t.top}};
+function path(d,lab,lx,ly,dash){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke','#333');p.setAttribute('stroke-width','2.6');p.setAttribute('marker-end','url(#m)');if(dash)p.setAttribute('stroke-dasharray','8 6');svg.appendChild(p);
+ if(lab){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',lx);t.setAttribute('y',ly);t.setAttribute('class','lbl');t.textContent=lab;svg.appendChild(t);}}
+function down(a,b,lab,ax,bx){const A=R(a),B=R(b);const x1=ax??A.cx,x2=bx??B.cx,y1=A.b,y2=B.t-2,ym=(y1+y2)/2;
+ path(x1===x2?`M${x1},${y1}V${y2}`:`M${x1},${y1}V${ym}H${x2}V${y2}`,lab,(x1===x2?x1:x2)+8,x1===x2?ym+5:ym-8);}
+function side(a,b,lab){const A=R(a),B=R(b);path(`M${A.r},${A.cy}H${B.l-2}`,lab,(A.r+B.l)/2-30,A.cy-10);}
+down('produtor','inicio');
+side('inicio','clima');
+down('inicio','orq');
+const O=R('orq'),C0=R('c0'),F0=R('f0');
+path(`M${O.cx-150},${O.b}V${(O.b+C0.t)/2}H${C0.cx}V${C0.t-2}`,'texto',C0.cx+10,(O.b+C0.t)/2-8);
+path(`M${O.cx+150},${O.b}V${(O.b+F0.t)/2}H${F0.cx}V${F0.t-2}`,'foto',F0.cx+10,(O.b+F0.t)/2-8);
+['c0','c1','c2','c3','c4','c5'].reduce((a,b)=>(down(a,b),b));
+down('f0','f1','sim');
+const F1=R('f1');
+down('f1','boa','',F1.cx-170);down('f1','inc','',F1.cx);down('f1','d1','',F1.cx+170);
+down('inc','outra','ainda incerto');
+// incerto -> doente -> diagnostico
+const I=R('inc'),D1=R('d1');path(`M${I.r},${I.cy+12}H${D1.l-2}`,'doente',I.r+6,I.cy-2);
+['d1','d2','d3','d4','d5','d6','d7'].reduce((a,b)=>(down(a,b),b));
+// f0 nao -> outra foto
+const OU=R('outra'),BO=R('boa');path(`M${F0.l},${F0.cy}H${BO.l-12}V${OU.cy}H${OU.l-2}`,'não é folha',BO.l+4,F0.cy-10,true);
+// RAG do diagnostico usa base do cultivo
+const C2=R('c2'),D5=R('d5');path(`M${C2.r},${C2.cy}H${C2.r+40}V${D5.cy+40}H${D5.l-4}`,'mesma base',C2.r+46,D5.cy+30,true);
+</script></body></html>
