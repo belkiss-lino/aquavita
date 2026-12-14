@@ -1,0 +1,29 @@
+foto,v4.3,certeza v4.3,doenca,certeza,quem_responde
+b4_morango2.jpg,incerto,90%,—,—,v4.3 (não é folha ruim)
+b5_morango1.webp,incerto,70%,—,—,v4.3 (não é folha ruim)
+b6_folhamorango.webp,incerto,88%,—,—,v4.3 (não é folha ruim)
+morango1.jpg,folha_boa,99%,—,—,v4.3 (não é folha ruim)
+morango10.jpg,folha_boa,79%,—,—,v4.3 (não é folha ruim)
+morango11.jpg,incerto,74%,—,—,v4.3 (não é folha ruim)
+morango2.webp,folha_boa,92%,—,—,v4.3 (não é folha ruim)
+morango3.jpg,incerto,88%,—,—,v4.3 (não é folha ruim)
+morango4.webp,folha_boa,86%,—,—,v4.3 (não é folha ruim)
+morango5.jpg,incerto,82%,—,—,v4.3 (não é folha ruim)
+morango6.png,incerto,79%,—,—,v4.3 (não é folha ruim)
+morango7.jpg,incerto,68%,—,—,v4.3 (não é folha ruim)
+morango8.avif,folha_boa,72%,—,—,v4.3 (não é folha ruim)
+morango9.png,incerto,82%,—,—,v4.3 (não é folha ruim)
+morangodoente.jpg,folha_ruim,100%,Mancha angular,80%,rede de doenças
+morangodoente1.webp,folha_ruim,96%,Queima das folhas (leaf scorch),70%,rede de doenças
+morangodoente2.jpg,folha_ruim,70%,Mancha de Mycosphaerella,42%,Gemini (certeza baixa)
+morangodoente3.jpg,folha_ruim,94%,Queima das folhas (leaf scorch),40%,Gemini (certeza baixa)
+morangodoente4.webp,folha_ruim,97%,Mancha de Mycosphaerella,92%,rede de doenças
+morangodoente5.jpg,folha_ruim,100%,Oídio,61%,rede de doenças
+morangodoente6.png,folha_ruim,95%,Oídio,58%,Gemini (certeza baixa)
+morangodoente7.jpg,folha_ruim,100%,Queima das folhas (leaf scorch),86%,rede de doenças
+morangodoente8.webp,folha_ruim,99%,Mancha angular,48%,Gemini (certeza baixa)
+oidio.jpg,folha_ruim,97%,Oídio,91%,rede de doenças
+r1_oidio.jpg,folha_ruim,70%,Mancha de Mycosphaerella,42%,Gemini (certeza baixa)
+r2_images5.jpg,folha_ruim,100%,Mancha angular,80%,rede de doenças
+r3_morangodoente.jpg,folha_ruim,100%,Mancha de Mycosphaerella,75%,rede de doenças
+r7_oidio1.webp,folha_ruim,97%,Oídio,95%,rede de doenças

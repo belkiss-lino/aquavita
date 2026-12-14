@@ -1,0 +1,489 @@
+{
+  "versao": "v4.1",
+  "modo": "normal",
+  "data": "2026-11-17T19:20:22",
+  "tarefa": "classificar folha de morango em folha_boa (saudável) ou folha_ruim (doente)",
+  "arquitetura": "folha_boa_ruim_aquavita (4 Conv2D + GAP + Dense(64) + Dense(2, softmax)), treinada do zero",
+  "parametros": 64802,
+  "classes": [
+    "folha_boa",
+    "folha_ruim"
+  ],
+  "dados": {
+    "fontes": {
+      "lab_boa (PlantVillage healthy)": 456,
+      "lab_ruim (PlantVillage leaf scorch)": 1109,
+      "campo_boa (PlantDoc)": 96,
+      "campo_boa (SmartBerry healthy leaves)": 125,
+      "campo_boa (Tipburn healthy)": 626,
+      "campo_ruim (Strawberry Disease)": 1584,
+      "   dessas, oídio de folha (v4.1)": 684,
+      "campo_ruim (SmartBerry dark spot + powdery mildew)": 321,
+      "campo_ruim (Tipburn queima das bordas)": 805,
+      "grupo_boa": 0,
+      "grupo_ruim": 0,
+      "fundos_reais (Strawberry Disease, fotos de fruto)": 442,
+      "fundos_grupo": 0,
+      "pedaços de folha (treino+val+teste)": 12159,
+      "canteiros artificiais (por classe)": 800,
+      "oídio artificial (por classe)": 600
+    },
+    "compostas_por_classe_e_tipo_de_fundo": 1000,
+    "detalhes_por_classe": 400,
+    "treino": 23063,
+    "validacao": 2823,
+    "teste": 2821
+  },
+  "hiperparametros": {
+    "tamanho": [
+      128,
+      128
+    ],
+    "lote": 32,
+    "taxa_aprendizado": 0.001,
+    "epocas_max": 30,
+    "paciencia": 5,
+    "dropout": 0.3
+  },
+  "epocas_treinadas": 28,
+  "metricas_teste": {
+    "acuracia": 0.9497,
+    "f1_macro": 0.9408
+  },
+  "teste_de_atalhos": [
+    {
+      "teste": "lab · folha_boa",
+      "acerto": "100.0%",
+      "fotos": 68,
+      "passou": "✅"
+    },
+    {
+      "teste": "lab · folha_ruim",
+      "acerto": "100.0%",
+      "fotos": 167,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · folha_boa",
+      "acerto": "94.0%",
+      "fotos": 116,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · folha_ruim",
+      "acerto": "91.6%",
+      "fotos": 622,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · pedaço · folha_boa",
+      "acerto": "94.3%",
+      "fotos": 653,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · pedaço · folha_ruim",
+      "acerto": "96.2%",
+      "fotos": 1195,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (PlantDoc) · folha_boa",
+      "acerto": "85.7%",
+      "fotos": 14,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (SmartBerry) · folha_boa",
+      "acerto": "84.6%",
+      "fotos": 13,
+      "passou": "⚠️"
+    },
+    {
+      "teste": "campo (SmartBerry) · folha_ruim",
+      "acerto": "82.6%",
+      "fotos": 46,
+      "passou": "⚠️"
+    },
+    {
+      "teste": "campo (Strawberry Disease) · folha_ruim",
+      "acerto": "95.9%",
+      "fotos": 458,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (Tipburn) · folha_boa",
+      "acerto": "96.6%",
+      "fotos": 89,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (Tipburn) · folha_ruim",
+      "acerto": "78.8%",
+      "fotos": 118,
+      "passou": "⚠️"
+    },
+    {
+      "teste": "fundo rosa",
+      "acerto": "99.1%",
+      "fotos": 218,
+      "passou": "✅"
+    },
+    {
+      "teste": "fundo branco",
+      "acerto": "99.5%",
+      "fotos": 218,
+      "passou": "✅"
+    }
+  ],
+  "teste_de_confusao": [
+    {
+      "caso": "oídio: pó branco na folha × no chão (v4.1)",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "3%",
+      "acerto folha_ruim": "62%",
+      "incerto folha_ruim": "37%",
+      "área da folha": "37%",
+      "calor na folha": "69%",
+      "passou": "⚠️"
+    },
+    {
+      "caso": "canteiro: folha seca nos vãos (v4)",
+      "acerto folha_boa": "97%",
+      "incerto folha_boa": "8%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "45%",
+      "calor na folha": "70%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: real (terra, mulching… nunca vistos)",
+      "acerto folha_boa": "98%",
+      "incerto folha_boa": "3%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "30%",
+      "calor na folha": "67%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: liso/degradê/terra",
+      "acerto folha_boa": "97%",
+      "incerto folha_boa": "5%",
+      "acerto folha_ruim": "90%",
+      "incerto folha_ruim": "12%",
+      "área da folha": "28%",
+      "calor na folha": "61%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: mulching preto",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "30%",
+      "calor na folha": "62%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: mulching prata",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "30%",
+      "calor na folha": "69%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: palha",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "2%",
+      "acerto folha_ruim": "97%",
+      "incerto folha_ruim": "12%",
+      "área da folha": "30%",
+      "calor na folha": "72%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: cascalho",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "8%",
+      "acerto folha_ruim": "97%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "29%",
+      "calor na folha": "75%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: madeira",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "28%",
+      "calor na folha": "65%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: vaso",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "29%",
+      "calor na folha": "72%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: morango",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "20%",
+      "calor na folha": "56%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: flor",
+      "acerto folha_boa": "97%",
+      "incerto folha_boa": "12%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "20%",
+      "calor na folha": "67%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: mangueira",
+      "acerto folha_boa": "95%",
+      "incerto folha_boa": "8%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "18%",
+      "calor na folha": "59%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: caule seco",
+      "acerto folha_boa": "98%",
+      "incerto folha_boa": "3%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "21%",
+      "calor na folha": "72%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: sombra",
+      "acerto folha_boa": "97%",
+      "incerto folha_boa": "8%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "29%",
+      "calor na folha": "55%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: brilho",
+      "acerto folha_boa": "97%",
+      "incerto folha_boa": "7%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "30%",
+      "calor na folha": "63%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: gotas",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "2%",
+      "acerto folha_ruim": "95%",
+      "incerto folha_ruim": "7%",
+      "área da folha": "28%",
+      "calor na folha": "68%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: desfoque",
+      "acerto folha_boa": "98%",
+      "incerto folha_boa": "7%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "30%",
+      "calor na folha": "60%",
+      "passou": "✅"
+    }
+  ],
+  "pesos_classe_x_origem": [
+    {
+      "origem": "campo",
+      "folha_boa": 1.03,
+      "folha_ruim": 0.97
+    },
+    {
+      "origem": "campo · pedaço",
+      "folha_boa": 1.36,
+      "folha_ruim": 0.79
+    },
+    {
+      "origem": "composta · canteiro",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "composta · fundo real",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "composta · fundo sintético",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "composta · oídio artificial",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "foto real + detalhe",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "lab",
+      "folha_boa": 1.11,
+      "folha_ruim": 0.91
+    }
+  ],
+  "raio_x_treino_antes": [
+    {
+      "origem": "campo",
+      "folha_boa": 542,
+      "folha_ruim": 2875,
+      "% folha_ruim": 84
+    },
+    {
+      "origem": "campo · pedaço",
+      "folha_boa": 3107,
+      "folha_ruim": 5357,
+      "% folha_ruim": 63
+    },
+    {
+      "origem": "lab",
+      "folha_boa": 319,
+      "folha_ruim": 776,
+      "% folha_ruim": 71
+    }
+  ],
+  "raio_x_treino_depois": [
+    {
+      "origem": "campo",
+      "folha_boa": 2710,
+      "folha_ruim": 2875,
+      "% folha_ruim": 51
+    },
+    {
+      "origem": "campo · pedaço",
+      "folha_boa": 3107,
+      "folha_ruim": 5357,
+      "% folha_ruim": 63
+    },
+    {
+      "origem": "composta · canteiro",
+      "folha_boa": 800,
+      "folha_ruim": 800,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "composta · fundo real",
+      "folha_boa": 1000,
+      "folha_ruim": 1000,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "composta · fundo sintético",
+      "folha_boa": 1000,
+      "folha_ruim": 1000,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "composta · oídio artificial",
+      "folha_boa": 600,
+      "folha_ruim": 600,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "foto real + detalhe",
+      "folha_boa": 400,
+      "folha_ruim": 400,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "lab",
+      "folha_boa": 638,
+      "folha_ruim": 776,
+      "% folha_ruim": 55
+    }
+  ],
+  "prova_fotos_grupo": {
+    "fotos": 0
+  },
+  "limiar_confianca": 0.8,
+  "recorte": {
+    "como": "máscara de folha por cor (verde + manchas grudadas), sem morango/flor; quadrados avaliados pela rede",
+    "tamanhos_quadrado": [
+      0.45,
+      0.65,
+      0.85
+    ],
+    "min_folha_no_quadrado": 0.75,
+    "max_quadrados": 12,
+    "limiar_ruim_quadrado": 0.85,
+    "min_quadrados_ruins": 2,
+    "canteiros_por_classe": 800,
+    "oidio_artificial_por_classe": 600,
+    "max_boa": 0.5,
+    "fracao_boa": 0.6,
+    "inteira_boa": 0.6,
+    "pedacos_por_foto_no_treino": 6
+  },
+  "teste_recorte": [
+    {
+      "classe": "folha_boa",
+      "jeito": "só foto inteira",
+      "fotos": 40,
+      "acerto": "90%",
+      "incerto": "10%",
+      "errou": "0%"
+    },
+    {
+      "classe": "folha_boa",
+      "jeito": "com recorte",
+      "fotos": 40,
+      "acerto": "82%",
+      "incerto": "12%",
+      "errou": "5%"
+    },
+    {
+      "classe": "folha_ruim",
+      "jeito": "só foto inteira",
+      "fotos": 40,
+      "acerto": "78%",
+      "incerto": "20%",
+      "errou": "2%"
+    },
+    {
+      "classe": "folha_ruim",
+      "jeito": "com recorte",
+      "fotos": 40,
+      "acerto": "72%",
+      "incerto": "28%",
+      "errou": "0%"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+ "versao": "doencas_v1",
+ "data": "2026-11-24T18:38:58",
+ "tarefa": "para folhas que a v4.3 marcou folha_ruim: dizer a doença (4 classes); certeza < limiar = Gemini",
+ "classes": [
+  "oidio",
+  "mancha_folha",
+  "mancha_angular",
+  "leaf_scorch"
+ ],
+ "nomes": {
+  "oidio": "Oídio",
+  "mancha_folha": "Mancha de Mycosphaerella",
+  "mancha_angular": "Mancha angular",
+  "leaf_scorch": "Queima das folhas (leaf scorch)"
+ },
+ "limiar_doenca": 0.6,
+ "arquitetura": "MobileNetV3Large ImageNet + Dropout(0.3) + Dense(4, softmax); cabeça + ajuste fino das últimas 40 camadas",
+ "entrada": "foto RGB 224x224, pixels 0..255 (a normalização está dentro do modelo)",
+ "dados": [
+  {
+   "fonte": "PlantVillage",
+   "classe": "leaf_scorch",
+   "fotos": 240
+  },
+  {
+   "fonte": "PlantVillage+fundo",
+   "classe": "leaf_scorch",
+   "fotos": 360
+  },
+  {
+   "fonte": "SmartBerry",
+   "classe": "oidio",
+   "fotos": 45
+  },
+  {
+   "fonte": "Strawberry Disease",
+   "classe": "mancha_angular",
+   "fotos": 518
+  },
+  {
+   "fonte": "Strawberry Disease",
+   "classe": "mancha_folha",
+   "fotos": 1443
+  },
+  {
+   "fonte": "Strawberry Disease",
+   "classe": "oidio",
+   "fotos": 1215
+  },
+  {
+   "fonte": "iNaturalist",
+   "classe": "leaf_scorch",
+   "fotos": 117
+  },
+  {
+   "fonte": "iNaturalist",
+   "classe": "mancha_angular",
+   "fotos": 3
+  },
+  {
+   "fonte": "iNaturalist",
+   "classe": "mancha_folha",
+   "fotos": 206
+  },
+  {
+   "fonte": "iNaturalist",
+   "classe": "oidio",
+   "fotos": 42
+  }
+ ],
+ "divisao": {
+  "treino": 2928,
+  "validacao": 638,
+  "teste": 623
+ },
+ "metricas_teste": {
+  "acuracia": 0.9583,
+  "acuracia_so_campo_inat_smartberry": 0.6984,
+  "por_fonte": [
+   {
+    "fonte": "PlantVillage",
+    "fotos": 34,
+    "acerto": "100.0%"
+   },
+   {
+    "fonte": "PlantVillage+fundo",
+    "fotos": 56,
+    "acerto": "100.0%"
+   },
+   {
+    "fonte": "SmartBerry",
+    "fotos": 7,
+    "acerto": "71.4%"
+   },
+   {
+    "fonte": "Strawberry Disease",
+    "fotos": 470,
+    "acerto": "98.5%"
+   },
+   {
+    "fonte": "iNaturalist",
+    "fotos": 56,
+    "acerto": "69.6%"
+   }
+  ],
+  "confusao": [
+   [
+    188,
+    2,
+    1,
+    4
+   ],
+   [
+    1,
+    233,
+    1,
+    9
+   ],
+   [
+    0,
+    1,
+    73,
+    2
+   ],
+   [
+    0,
+    5,
+    0,
+    103
+   ]
+  ]
+ },
+ "licencas": {
+  "MobileNetV3 (pesos)": "Apache 2.0",
+  "Strawberry Disease": "CC BY 4.0",
+  "SmartBerry": "CC BY 4.0",
+  "PlantVillage": "CC0",
+  "iNaturalist": {
+   "CC BY-NC": 295,
+   "CC BY": 62,
+   "CC0": 11
+  }
+ },
+ "uso_permitido": "somente não comercial (fotos CC BY-NC do iNaturalist)"
+}

@@ -1,0 +1,992 @@
+caminho,classe,fonte,oidio,resposta,chance_doenca,resposta_v43
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b8481213-d4a4-4c23-938e-86adeeece189___RS_L.Scorch 1237.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/637.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/29df7e27-e88e-4d06-9dc5-4b2fe2be9937___RS_L.Scorch 0846.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot484.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot5.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/f56f16d2-9ed0-4cbf-9518-2e64091141cb___RS_L.Scorch 1508.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot269.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e33a0518-4ca3-4ac9-b37e-0a2df961334a___RS_L.Scorch 1036.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/134.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9987,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1234.jpg,folha_boa,Tipburn,False,folha_boa,0.0026,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot307.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot105.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9942,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/641.jpg,folha_ruim,Tipburn,False,incerto,0.5927,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/301.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/d952e020-d58a-414b-a9b2-c0203764904d___RS_L.Scorch 0888.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1090.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/730.jpg,folha_boa,Tipburn,False,folha_boa,0.1823,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot76.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/bfbc366b-d28e-48d6-9f82-d57535e17889___RS_L.Scorch 9993.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9988,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/154a1c17-6d00-49cf-bed9-551ee4fa01b8___RS_L.Scorch 1542.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf310.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9965,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1194.jpg,folha_boa,Tipburn,False,folha_boa,0.0008,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/255.jpg,folha_ruim,Tipburn,False,folha_boa,0.0404,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/83f32f06-ec1e-4dac-b3dc-b51f15133fb5___RS_HL 1980.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/3cefe53f-b1ff-4d34-9ecb-825f260e720d___RS_L.Scorch 1436.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/11e01399-e741-49de-b59c-aa2c2f1a0f66___RS_L.Scorch 1603.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf51.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9993,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/d75e13ee-2b6a-4457-9a06-acf9fc07dfd9___RS_HL 4385.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/8892b524-43c6-43eb-8b34-78b1b9efe530___RS_L.Scorch 0804.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1018.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/8390e1a5-7962-4523-a31e-e4928c2e17bc___RS_L.Scorch 0877.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/d6a52691-5da2-47dd-b4f3-bd41a0274e94___RS_L.Scorch 1116.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/61.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/661.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9963,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf116.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot420.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9689,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0098.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.8954,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot199.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/890.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1347.jpg,folha_boa,Tipburn,False,folha_boa,0.0103,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf438.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot118.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/3b3c1f78-4ac2-416e-a725-a5b2ace4fa8c___RS_L.Scorch 1520.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf219.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/53f62244-534b-49c3-ac2d-c26a1d279b97___RS_HL 2151.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot450.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/f740e529-abd0-44e1-898e-92ee5afa16f1___RS_L.Scorch 1421.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1225.jpg,folha_boa,Tipburn,False,folha_boa,0.0007,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/383.jpg,folha_boa,Tipburn,False,folha_boa,0.0173,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1148.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9957,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf54.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9993,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e479463e-ecf2-4b9d-bac1-4dd698b13b81___RS_L.Scorch 1348.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/64939151-e6df-4236-8ba4-51ac9bcd7795___RS_HL 1811.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot682.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1050.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/d4607fbf-6b84-42e4-8188-0c791c22037b___RS_L.Scorch 0141 copy.jpg,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/8b799a37-bc78-416f-9081-1ac2d8caba6b___RS_HL 2190.JPG,folha_boa,PlantVillage,False,folha_boa,0.0014,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/2dd9d66d-56e4-4c31-a782-502526621455___RS_HL 2010.JPG,folha_boa,PlantVillage,False,folha_boa,0.0004,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20250929-WA0052.jpg,folha_ruim,SmartBerry,False,incerto,0.2798,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf113.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/f058c607-09ac-4fe6-ad0f-c957d48bb0ed___RS_HL 4348.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot95.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/0861080e-6bef-4f10-81d9-7d51cda6b243___RS_HL 1938.JPG,folha_boa,PlantVillage,False,folha_boa,0.0003,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/369.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/949.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9175,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf220.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/208522fa-0476-4bbe-9b37-4363a04da561___RS_L.Scorch 1150.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/01f11949-54ba-4c0e-afb7-1e435ecac63a___RS_L.Scorch 0045.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/984.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/941.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9996,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot397.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf407.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9888,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/img_0034.jpg,folha_boa,PlantDoc,False,incerto,0.73,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9631e500-ef1d-4320-95f0-71bea864ed82___RS_L.Scorch 0857.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0064.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9857,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/14.jpg,folha_ruim,Tipburn,False,folha_ruim,0.993,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20251008-WA0029.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1322.jpg,folha_boa,Tipburn,False,folha_boa,0.0002,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/551.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9774,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot385.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot142.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9981,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf211.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot582.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf65.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/354.jpg,folha_boa,Tipburn,False,folha_boa,0.0042,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/f076aa8c-cacf-48b0-8a0f-764e7498407d___RS_HL 4826.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/creeping-cinquefoil-potentilla-reptans-4.jpg,folha_boa,PlantDoc,False,incerto,0.2272,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1017.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/test/Strawberry leaf/strawberry-leaf-22360816.jpg,folha_boa,PlantDoc,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/powdery_mildew_leaf306.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot397.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9756,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf377.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/leaf powdery mildew/0-2.png,folha_ruim,SmartBerry,True,folha_ruim,0.9963,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/60e9ea3a-fc7a-44ba-8875-1917ac056e5c___RS_HL 4381.JPG,folha_boa,PlantVillage,False,folha_boa,0.0004,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (85).jpg,folha_boa,SmartBerry,False,folha_boa,0.0237,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot348.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot52.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1e1544ee-5642-4bef-847e-f961db4580ae___RS_L.Scorch 0038.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot174.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf491.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9871,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot287.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b39b1fbc-038c-4bc8-8154-3c6ea168af62___RS_L.Scorch 9905.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1052.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9696,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot87.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/764.jpg,folha_boa,Tipburn,False,folha_boa,0.0084,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (112).jpg,folha_boa,SmartBerry,False,folha_boa,0.0007,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf214.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9791,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/b127a511-d0ce-4fdc-bbe6-6c2a2e2dcf1f___RS_HL 1816.JPG,folha_boa,PlantVillage,False,folha_boa,0.0005,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1220.jpg,folha_boa,Tipburn,False,folha_boa,0.0002,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/strawberry-005.jpg,folha_boa,PlantDoc,False,incerto,0.286,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/695.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/208.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9995,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1256.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1210.jpg,folha_boa,Tipburn,False,folha_boa,0.0,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot568.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/812.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9996,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1138.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9817,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1399.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e92b2852-5cad-4873-a444-67cd48aac7a7___RS_L.Scorch 0848.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/angular_leafspot314.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/39d0dfab-0fd3-49e0-8bef-702c97490655___RS_HL 2001.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot19.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot486.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9994,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/fb1750de-1250-4bf5-806b-ff01ce24e40f___RS_HL 4354.JPG,folha_boa,PlantVillage,False,folha_boa,0.0012,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot74.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/220.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9595,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/773c7c51-2595-4de4-b4e2-197d1e00f497___RS_HL 4817.JPG,folha_boa,PlantVillage,False,folha_boa,0.1093,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/bcae87ed-fbc3-4e4a-bd23-d689c0cd56e6___RS_L.Scorch 9901.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/453.jpg,folha_boa,Tipburn,False,folha_boa,0.0116,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1d9056b1-898f-443c-afa7-f57b73831f7b___RS_L.Scorch 1406.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1414.jpg,folha_boa,Tipburn,False,folha_boa,0.0004,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf328.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20251008-WA0083.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9991,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/114.jpg,folha_ruim,Tipburn,False,folha_ruim,0.8567,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/b4db91ed-57d5-4498-80de-c664a279c7d1___RS_HL 1970.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1187.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1098.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9994,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/a643f4f0-285e-4994-ba9f-f79decaec150___RS_L.Scorch 1308.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0135.jpg,folha_ruim,SmartBerry,False,incerto,0.2037,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot428.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9964,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1384.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/725.jpg,folha_boa,Tipburn,False,folha_boa,0.0004,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/753.jpg,folha_boa,Tipburn,False,folha_boa,0.0002,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/849.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9622,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/d13a70dd-9812-4b62-a8f4-3764a50abda3___RS_HL 1796.JPG,folha_boa,PlantVillage,False,folha_boa,0.0006,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot581.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot498.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1188.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/58cccdc8-e541-4b94-94e5-0e79c1d1c9c5___RS_L.Scorch 0899.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/359de5a6-ec09-4a2f-a50f-5b765140eb0b___RS_L.Scorch 1614.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/f4ce6c47-acac-40a7-8002-7aeb379cfda9___RS_L.Scorch 1374.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/924.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9977,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot268.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot425.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot335.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot321.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/493.jpg,folha_boa,Tipburn,False,folha_boa,0.052,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf234.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/giant-leaves.jpg,folha_boa,PlantDoc,False,folha_boa,0.0008,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/strawberry-leaves-close-up.jpg,folha_boa,PlantDoc,False,incerto,0.7695,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/ece29d2d-f1ab-47f2-9adf-4fcbdfc4d90f___RS_L.Scorch 1019.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0051.jpg,folha_ruim,SmartBerry,False,incerto,0.7281,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1174.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9963,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/powdery_mildew_leaf58.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/569.jpg,folha_ruim,Tipburn,False,folha_ruim,0.994,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot436.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot276.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/d75b11d5-4be2-4543-a2cf-11d1aed9755b___RS_L.Scorch 0999.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/784.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9998,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot224.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/de6a28bb-b09b-4279-b31b-f716fa637356___RS_HL 1997.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5b19c65d-67a1-439e-b699-bb41ed610fba___RS_L.Scorch 1601.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0039.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9859,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/561.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9989,incerto
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0067.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9938,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/64aea8c6-24df-40c1-9d68-0221f4151383___RS_HL 2103.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/d1f8f26c-904b-4c19-8849-bc0d79b084de___RS_HL 2179.JPG,folha_boa,PlantVillage,False,folha_boa,0.0004,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/55f79b76-619c-4fad-8fbd-1663a4c13f2f___RS_L.Scorch 9935.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9939,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/374.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9d368867-837e-442b-a45f-d0d3d3f4cf13___RS_L.Scorch 0057.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20251008-WA0036.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9956,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot32.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9977,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/205d3119-0818-4119-8f69-494102bdb5f7___RS_L.Scorch 1004.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1163.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9996,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/54.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot443.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9989,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c91262ad-e350-4e63-9073-2c0816b38213___RS_L.Scorch 0134.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/6d856e7c-5adf-4210-9cb5-e1879b7fc319___RS_L.Scorch 1597.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/954f4764-c75e-41e3-a7d7-ae2b3aaba672___RS_L.Scorch 1291.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/765973d5-5323-4f69-82f8-0bae219a58c2___RS_L.Scorch 1054.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf510.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9047,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/aa7594e0-4387-4c28-8f78-8e0dc9dc4e6f___RS_L.Scorch 1194.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/820.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9997,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b84c1035-be0e-493b-9af5-bb81000d5cb0___RS_L.Scorch 0898.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0095.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9618,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot207.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/132.jpg,folha_ruim,Tipburn,False,folha_ruim,0.989,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/675046ac-bf24-4ac4-ae18-0623ed00ec3f___RS_HL 4829.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/d60041fc-99d3-40ad-adaa-ab4e966d583e___RS_L.Scorch 1133.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/175.jpg,folha_ruim,Tipburn,False,incerto,0.3387,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/0c685839-d936-42aa-be57-fb90a416528b___RS_L.Scorch 0808.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot621.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.8974,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1332.jpg,folha_boa,Tipburn,False,folha_boa,0.0901,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/angular_leafspot82.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b0bdc303-ae9c-4f4f-842e-f44affb77993___RS_L.Scorch 0884.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf128.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9904,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/33d4cf68-a314-4898-a875-2b66672a98be___RS_L.Scorch 0815.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/2a986b90-e7a3-4cc3-be5f-a11808071417___RS_L.Scorch 0942.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/7dc86e31-aa31-4de0-89b2-290c26245e76___RS_L.Scorch 0972.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0133.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9637,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf79.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/184.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9862,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/ea5d5ed5-c066-4f78-a633-585349910c47___RS_L.Scorch 1151.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/654.jpg,folha_ruim,Tipburn,False,incerto,0.414,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/377d90b2-9fa5-4c5e-9345-590d7c905750___RS_L.Scorch 1286.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (73).jpg,folha_boa,SmartBerry,False,folha_boa,0.0002,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/231.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9992,incerto
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20251008-WA0168.jpg,folha_ruim,SmartBerry,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/66e1a9d0-bca6-4c01-89c7-00cc0acbe810___RS_L.Scorch 1156.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1059.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9991,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/998.jpg,folha_boa,Tipburn,False,folha_boa,0.0818,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/f72c3e45-ee30-480d-8682-1c216866cdae___RS_L.Scorch 0948.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf308.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot8.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (13).jpg,folha_boa,SmartBerry,False,folha_boa,0.0007,incerto
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0147.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9615,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot272.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/411e3372-e40e-44ed-aa47-972afabd15f7___RS_HL 2225.JPG,folha_boa,PlantVillage,False,folha_boa,0.0006,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/579.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9997,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/550.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9998,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/454.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5286ac37-b3ce-4177-bf6f-24ff545cabdd___RS_L.Scorch 1053.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf453.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.8824,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/94b200a4-720b-414f-8861-8e82389e7657___RS_L.Scorch 1555.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot587.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9981,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/71.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9987,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot185.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1191.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot155.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1266.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot411.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/538.jpg,folha_boa,Tipburn,False,folha_boa,0.0044,incerto
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250915-WA0077.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9873,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/18e5b96e-d883-4b42-85f2-6bd6aa22ccfe___RS_L.Scorch 0982.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot211.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot447.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot308.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (122).jpg,folha_boa,SmartBerry,False,folha_boa,0.0104,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/ee7d25d9-bb62-44ea-b70c-63ae7a05bc9f___RS_L.Scorch 9997.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot677.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1185.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf96.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1365.jpg,folha_boa,Tipburn,False,folha_boa,0.0924,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/6980e462-3536-4e42-8924-8eda8c360fdc___RS_HL 4834.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/449.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf398.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9915,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/123.jpg,folha_ruim,Tipburn,False,folha_ruim,0.8834,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/a14512fa-4a18-42cc-9819-97d7f1d87cc3___RS_HL 4798.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/247.jpg,folha_ruim,Tipburn,False,incerto,0.7445,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot20.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf290.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9956,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/78db8a6a-c93e-4552-a6e8-682f9336c26f___RS_L.Scorch 0922.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/38cf78da-0e3d-47ee-9acd-8055452a4d7e___RS_L.Scorch 0975.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1093.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9997,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot478.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot394.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9946,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0099.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9674,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/923.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9991,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1075.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9989,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot482.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot80.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9814,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/7a0c229c-035e-4c92-b2d4-fb3ed1f1d84a___RS_HL 2242.JPG,folha_boa,PlantVillage,False,folha_boa,0.001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot40.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/f90cc425-5b46-4abd-b58a-11306f471542___RS_HL 4337.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/7673a7d4-c27f-44c5-96a8-c9f133878ba0___RS_HL 2240.JPG,folha_boa,PlantVillage,False,folha_boa,0.0002,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1a01bc1f-7c24-41ba-a5e1-df558a755d25___RS_L.Scorch 1163.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9994,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/5341c472-2e30-4db3-a067-909d7d84bbe4___RS_HL 1818.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot96.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0028.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9281,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot338.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1160.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9939,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/74f93b50-567b-4858-af63-7a54774f018e___RS_L.Scorch 1259.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (76).jpg,folha_boa,SmartBerry,False,folha_boa,0.0003,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot660.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf385.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/ef5cbfe5-8ba7-4291-8246-27219808808a___RS_HL 1842.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot78.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9964,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/3721afdd-4c45-4451-bda5-27b7006ec668___RS_L.Scorch 0156.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/powdery_mildew_leaf75.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9976,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/763.jpg,folha_boa,Tipburn,False,folha_boa,0.1014,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot95.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9996,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0062.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0075.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9656,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/873b6e5a-62b6-4725-bd1d-8d33888f8f2e___RS_HL 4860.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/0be84fb6-08e5-40a0-af47-b576e92c12f8___RS_L.Scorch 1001.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot13.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot399.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e285ffe0-4b24-4651-950e-014f82aa4df3___RS_L.Scorch 9931.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1019.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9996,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/929.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot336.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (89).jpg,folha_boa,SmartBerry,False,folha_boa,0.0259,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/leaf powdery mildew/000023.jpg,folha_ruim,SmartBerry,True,folha_ruim,0.8345,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/2b6c0bc1-c844-440f-b145-89e85250307c___RS_L.Scorch 1180.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9000b097-ea05-452f-bbbd-b8a156c9a779___RS_L.Scorch 0041.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1290.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/78.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot101.jpg,folha_ruim,Strawberry Disease,False,incerto,0.6737,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf19.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9917,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/438.jpg,folha_boa,Tipburn,False,folha_boa,0.0027,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf188.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9975,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/242.jpg,folha_boa,Tipburn,False,folha_boa,0.0016,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/807.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf7.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9628,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot675.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/efbbf9ee-e60d-4522-9711-f92ae6e7adea___RS_HL 4586.JPG,folha_boa,PlantVillage,False,folha_boa,0.139,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/761f5853-82c3-4f08-ba2c-d632350aa9e3___RS_L.Scorch 1158.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/fe40f496-5ce4-4b41-8359-998677cc124f___RS_L.Scorch 1347.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/349.jpg,folha_boa,Tipburn,False,folha_boa,0.0004,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot44.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9791,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0045.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9925,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/575.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9543,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf422.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9994,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1b5b28f8-0f91-4c06-9947-022928bc2cee___RS_L.Scorch 1331.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/e0a7a770-3f85-4cad-a62b-0633dd7a8265___RS_HL 4594.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/645.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9993,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b15e2e55-cc14-4e0c-9755-423ee47c3836___RS_L.Scorch 1051.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot7.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/817.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9034,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/344.jpg,folha_ruim,Tipburn,False,incerto,0.3038,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot256.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot263.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/825.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf521.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9914,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/578.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1325.jpg,folha_boa,Tipburn,False,folha_boa,0.0002,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/270412tglr-wild-strawberry-leaf.jpg,folha_boa,PlantDoc,False,folha_boa,0.0117,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/b7006ce4-c162-4b5c-bd74-78ea0a63a558___RS_HL 1939.JPG,folha_boa,PlantVillage,False,folha_boa,0.0022,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/417.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot387.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot493.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/cc31bcec-0229-4fe2-9a1f-7dbb10d70a1d___RS_HL 1620.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/97e3b941-e828-47fa-87f8-338c626ba6a2___RS_L.Scorch 9916.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1298.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/7e760452-b0a5-48b0-8fb8-8e8a4f84c4e1___RS_HL 4463.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b58e0aef-3894-4ea4-871c-7672547d9e2d___RS_L.Scorch 1144.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0031.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9978,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/28c8910e-96b7-469a-93e9-06e4b527bda1___RS_L.Scorch 0969.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0057.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.8064,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c80f3d44-57ae-46ce-8f0e-f3ef5afe6eeb___RS_L.Scorch 0915.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/520.jpg,folha_boa,Tipburn,False,folha_boa,0.0008,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/fdc2ad6e-3ed2-46be-b862-2475be5cc19a___RS_HL 4570.JPG,folha_boa,PlantVillage,False,folha_boa,0.0056,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot358.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot15.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9057,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot14.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/7f982441-7f2a-48e1-b570-0f97713a0e21___RS_L.Scorch 0957.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1192.jpg,folha_boa,Tipburn,False,folha_boa,0.0093,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1323.jpg,folha_boa,Tipburn,False,folha_boa,0.0021,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf240.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9943,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0032.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9995,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/f04c2b50-150f-4e55-ae60-6cbff469eda1___RS_HL 4772.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot398.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e0211aae-10d0-489b-8bd4-668645ee4b5d___RS_L.Scorch 0996.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/9eca6d2b-a161-4a6c-9daa-6f875bb47de1___RS_HL 2231.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/24077dde-8ba8-4a61-ba95-92958347da79___RS_HL 2233.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/925f7c20-9861-451c-a6fb-b165fc4b4aae___RS_L.Scorch 0802.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/7065201-strawberry-leaf.jpg,folha_boa,PlantDoc,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/f631beb6-d7fd-452b-8581-8a1f51bd0fce___RS_L.Scorch 1186.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/646.jpg,folha_ruim,Tipburn,False,incerto,0.7636,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/a32f24fa-91ce-42dd-b786-5e4ed4f2d037___RS_HL 4501.JPG,folha_boa,PlantVillage,False,folha_boa,0.0003,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot55.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c29a0891-d843-4861-8e09-47e4405d1176___RS_L.Scorch 1417.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5d366aa2-9d88-407b-924a-5ec727a325d2___RS_L.Scorch 0129.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot249.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/298.jpg,folha_boa,Tipburn,False,folha_boa,0.0018,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/7fc6800c-8f7e-424f-91dd-aeb118a57885___RS_L.Scorch 0126.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/02808b3e-ae88-4259-9b2c-f9096db336e4___RS_HL 1827.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/d9f64df2-e244-4580-a643-f2cebc13c034___RS_L.Scorch 0874.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/315.jpg,folha_boa,Tipburn,False,folha_boa,0.0149,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot163.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot355.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/powdery_mildew_leaf33.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot500.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/705.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot274.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1123.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot1.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9713,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf101.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9576,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/89.jpg,folha_ruim,Tipburn,False,folha_ruim,0.999,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/283.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9974,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/675d6618-29f2-41e7-8b0b-d7facdf9cd67___RS_HL 2105.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/115dc5a4-7689-49b6-908a-cfb86136db60___RS_L.Scorch 0780.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9c9af338-d0e6-4fe2-b403-c9706a6aff9b___RS_L.Scorch 0122.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/angular_leafspot230.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/70912b91-8ed2-4ba8-a432-b9c3d3934a63___RS_L.Scorch 1309.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e0aacc2f-f7f4-4870-a706-92251ddde7d2___RS_L.Scorch 1590.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5275bc15-41ca-481d-a3af-c347b861985a___RS_L.Scorch 1148.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1100.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9452,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0102.jpg,folha_ruim,SmartBerry,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf532.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9993,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5d1b08e5-92d8-4d4d-9a1b-ba8b92fc1d9a___RS_L.Scorch 0826.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20251008-WA0096.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9951,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/a386a7c2-9a92-4dd3-bffc-713d3a545b1f___RS_HL 1848.JPG,folha_boa,PlantVillage,False,folha_boa,0.0016,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/bf156be7-0764-4fdf-822a-568a93501825___RS_HL 1886.JPG,folha_boa,PlantVillage,False,folha_boa,0.0021,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/bf4fea74-072d-4420-84b7-59c6a8edd677___RS_HL 4680.JPG,folha_boa,PlantVillage,False,folha_boa,0.0031,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9f0ba943-edb9-4b68-8e4b-7eb97833b131___RS_L.Scorch 1461.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/6c63ab7c-68a8-4ff8-a001-f3e7cf16f722___RS_L.Scorch 9913.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9993,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/test/Strawberry leaf/strawberry-leaves-collection-white-background-36684676.jpg,folha_boa,PlantDoc,False,folha_boa,0.0007,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/bdbe8588-e5e2-427b-8b56-834cb6212fe5___RS_L.Scorch 0085.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/angular_leafspot334.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9954,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/ae9c5e60-3ab8-4ea6-9688-9a07e74bc65e___RS_L.Scorch 1071.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/12836245-bd1b-4032-b758-ac9128f5f31c___RS_L.Scorch 9946.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/107.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/35207f57-999d-4698-94aa-2d8c4efb230f___RS_HL 4726.JPG,folha_boa,PlantVillage,False,folha_boa,0.019,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/97bcae7e-cee8-4537-aad3-2732e6f1ad88___RS_L.Scorch 1302.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/803.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9928,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/848.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/92b561cb-8839-4da0-81af-faedcb91b788___RS_HL 2193.JPG,folha_boa,PlantVillage,False,folha_boa,0.0274,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0165.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9985,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf391.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/435.jpg,folha_boa,Tipburn,False,folha_boa,0.0008,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf452.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.967,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/777.jpg,folha_boa,Tipburn,False,folha_boa,0.0028,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/dark spot/IMG-20250915-WA0079.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9904,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/932.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/4d24a8c7-2a7a-4598-a673-e6c1e856dc23___RS_HL 4469.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1184.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/ef952b0f-08f9-4165-aed3-574182e3f050___RS_L.Scorch 0980.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/a8a746ee-d8c4-48c6-8601-cd72e7bbf235___RS_L.Scorch 9930.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/cc73f050-1676-4844-8fee-8ec57219b3c5___RS_L.Scorch 1216.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/healthy leaves/healthy_leaf (14).jpg,folha_boa,SmartBerry,False,folha_boa,0.005,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e80d59db-8d78-497a-90fc-0b7fbdf48365___RS_L.Scorch 1273.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5e4d4035-89da-4096-a74d-bc45770d80a4___RS_L.Scorch 0997.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e35b53dc-7151-4d66-a2bf-3b092c758b6f___RS_L.Scorch 0026.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c7da2f97-d7de-4518-be0a-7ebcb1f448f3___RS_L.Scorch 1284.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/cf8aeac0-eb5e-4b21-9d20-6dec6e64e87f___RS_L.Scorch 0852.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/25.jpg,folha_ruim,Tipburn,False,folha_ruim,0.918,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot235.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9993,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0063.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.8514,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/571.jpg,folha_ruim,Tipburn,False,incerto,0.6372,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/a97a6633-d0b0-4181-8ac1-c947f55644b2___RS_L.Scorch 1326.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot593.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1016.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot364.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9963,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/3fef560f-5660-4e47-bc07-7a847ceb6a3f___RS_HL 4740.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot359.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e0133358-95d0-4989-93a5-aba0de775bc4___RS_L.Scorch 1332.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (40).jpg,folha_boa,SmartBerry,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/7cc70e2f-3727-428a-a414-02dd59f96ae3___RS_HL 4755.JPG,folha_boa,PlantVillage,False,folha_boa,0.001,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/530.jpg,folha_boa,Tipburn,False,folha_boa,0.0012,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1cddb4a0-b8b6-45f4-8903-a8b6a445b091___RS_L.Scorch 0119.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/788c9f33-f3aa-4cd6-af6b-000be785352c___RS_HL 4405.JPG,folha_boa,PlantVillage,False,folha_boa,0.0012,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/6ce00687-0995-42a8-b93e-3273b800aa15___RS_L.Scorch 0854.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1418.jpg,folha_boa,Tipburn,False,folha_boa,0.0019,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot652.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5f6e61a5-c917-43f7-978c-e1c7febde7c9___RS_L.Scorch 1290.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9996,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/dcefd563-296e-4dce-a4b1-b6e8cc488b0a___RS_L.Scorch 1120.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot104.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9979,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf187.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/3efe8bdd-ea9a-41fd-b23a-cb6d7cb2a366___RS_L.Scorch 1061.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/458.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot51.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250915-WA0074.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.978,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/139.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/525.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot639.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/powdery_mildew_leaf276.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/96ce9244-9788-4dfd-9a2d-4b1107e9537f___RS_L.Scorch 1057.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1153.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9924,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/161.jpg,folha_ruim,Tipburn,False,incerto,0.383,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot363.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9798,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot419.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9991,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0105.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9237,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0104.jpg,folha_ruim,SmartBerry,False,incerto,0.6166,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1396.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/guttation-on-the-leaves-of-a-strawberry-plant-leaf-guttation-BN3DM8.jpg,folha_boa,PlantDoc,False,folha_ruim,0.9946,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/3b9454d1-8c70-4bca-ba30-60689208c217___RS_L.Scorch 1245.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1315.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot661.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0045.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9979,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/771.jpg,folha_boa,Tipburn,False,folha_boa,0.0002,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf259.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9927,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/22ec5a13-b81a-430c-aae5-86c46eb7f091___RS_L.Scorch 0862.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/11d22595-35dc-46be-9436-79bcacb8880a___RS_L.Scorch 9953.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0019.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9689,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf380.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (116).jpg,folha_boa,SmartBerry,False,folha_boa,0.0015,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot360.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf1.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9915,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5ddbd472-b511-408e-b1cc-8ea77ce93c8c___RS_L.Scorch 1077.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/737.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1151.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9963,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/171.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9796,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot243.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (48).jpg,folha_boa,SmartBerry,False,folha_boa,0.0016,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/895.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9991,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9995e689-24e0-42a9-bd5e-0dd723b73b2e___RS_L.Scorch 1509.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot186.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/167092ad-3447-4720-8c84-1f7fd5b25e7e___RS_L.Scorch 1269.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/a4e06076-ecf4-421b-83d5-b5603262612d___RS_L.Scorch 1371.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1014.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/d41bf2be-46ed-4d79-bb75-8f690ba1b332___RS_HL 4545.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf10.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9547,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/427.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0079.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9978,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/4abe583a-841b-4173-98d5-548dcbc16275___RS_HL 2129.JPG,folha_boa,PlantVillage,False,folha_boa,0.0033,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot21.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot439.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/274.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf337.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/535.jpg,folha_boa,Tipburn,False,folha_boa,0.0216,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot100.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot111.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/0957e6d7-9bf3-40c6-9b51-a4b53b868dc8___RS_L.Scorch 1345.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf237.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/71084f02-55a0-4b60-9ae9-2ea16df6bb93___RS_L.Scorch 0147.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9942,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot495.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/0024203d-6e4c-490f-b9a8-e5926df0b76e___RS_L.Scorch 0795.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf186.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot109.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot291.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot223.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/healthy leaves/healthy_leaf (53).jpg,folha_boa,SmartBerry,False,folha_boa,0.0015,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot571.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9981,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot216.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9899,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf21.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot536.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/4f89ed72-202f-4357-b15e-246999c59d03___RS_L.Scorch 0004.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/88.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/516.jpg,folha_boa,Tipburn,False,folha_boa,0.0052,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/8baef81b-feab-4350-a22a-3bdded5963d7___RS_L.Scorch 1090.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot190.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/452.jpg,folha_boa,Tipburn,False,folha_boa,0.0223,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0035.jpg,folha_ruim,SmartBerry,False,incerto,0.5728,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/aaa5e2ef-23d0-444e-9bc6-95f09fe94eab___RS_L.Scorch 1470.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1085.jpg,folha_boa,Tipburn,False,folha_boa,0.0019,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1339.jpg,folha_boa,Tipburn,False,folha_boa,0.0067,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf463.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9912,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf149.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot352.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/690.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9623,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1348.jpg,folha_boa,Tipburn,False,folha_boa,0.0051,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf444.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9929,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1300.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/green-strawberry-leaf-isolated-on-white-picture-id623362994?k=6&m=623362994&s=612x612&w=0&h=l350NQvVUUsLkRD1jOeEDnUledIWPjFXi86jd_Uv0OE=.jpg,folha_boa,PlantDoc,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/573.jpg,folha_ruim,Tipburn,False,incerto,0.4637,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/9df4aa4f-5957-4f57-a174-09d395c76b79___RS_L.Scorch 1006.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/277.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9943,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot115.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/828.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/735.jpg,folha_boa,Tipburn,False,folha_boa,0.0035,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1136.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/6a459155-1892-46e5-bac6-c15bf352fc1c___RS_L.Scorch 1214.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/leaf powdery mildew/000039.jpg,folha_ruim,SmartBerry,True,folha_ruim,0.9999,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1ad2c944-a4cf-4c97-a31f-6265c0a927e1___RS_L.Scorch 9937.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/765.jpg,folha_boa,Tipburn,False,folha_boa,0.0065,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/strawberry-leaves-14363903.jpg,folha_boa,PlantDoc,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/0c8b8b44-486b-423f-9a9e-af915d9f85c2___RS_L.Scorch 1407.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/4c3cc96f-e1d9-4237-b72d-2a1ea0a755f8___RS_HL 2167.JPG,folha_boa,PlantVillage,False,folha_boa,0.0003,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/852.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b6468b83-51e9-4e63-a5f9-568518d5cbb1___RS_L.Scorch 1539.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot370.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot270.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c86bb0ef-3cce-4911-8590-733ca583591e___RS_L.Scorch 1058.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/78debbd4-43b4-437d-8fd8-86910b947d34___RS_HL 4459.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/3760f75a-8ba2-4841-bc39-cfefa4509541___RS_L.Scorch 1063.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9998,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/771dd036-852e-4e99-83c4-900bf47f2204___RS_L.Scorch 1018.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf107.jpg,folha_ruim,Strawberry Disease,True,incerto,0.65,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1380.jpg,folha_boa,Tipburn,False,folha_boa,0.0109,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/f34a22a5-fa67-436d-872e-bdff52296a9b___RS_HL 2148.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/318.jpg,folha_boa,Tipburn,False,folha_boa,0.0008,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1270.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1060.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9961,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/fa200cc1-37f7-4d09-8228-7fd5d29ff75e___RS_L.Scorch 1320.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1277.jpg,folha_boa,Tipburn,False,folha_boa,0.0048,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1392.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1218.jpg,folha_boa,Tipburn,False,folha_boa,0.0009,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1250.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20250929-WA0108.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.8459,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot194.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf221.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9982,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf154.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/218.jpg,folha_ruim,Tipburn,False,incerto,0.2675,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1120.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9951,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot23.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/716.jpg,folha_boa,Tipburn,False,folha_boa,0.0591,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot135.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b10424c6-ae2c-40c4-a884-69b73cb65479___RS_L.Scorch 9897.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/6a29fa42-1de4-4f30-9b59-961793ae719f___RS_L.Scorch 1317.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/img_20110302_170719.jpg,folha_boa,PlantDoc,False,incerto,0.3883,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/c00b240e-63b9-4b16-b7ba-958f0be960e4___RS_HL 1684.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf14.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9995,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/angular_leafspot210.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1337.jpg,folha_boa,Tipburn,False,folha_boa,0.0138,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/13638ede-19c5-4e53-b6a2-ea7198b4e8c9___RS_L.Scorch 0905.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/188.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1038.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot393.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/1233cddc-af2c-49e7-98c5-82036a9d5cc1___RS_L.Scorch 0904.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot78.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/762.jpg,folha_boa,Tipburn,False,folha_boa,0.0196,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot188.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1039.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9998,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/853.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5402226e-5147-4854-ba4c-eaa51a757be8___RS_L.Scorch 1285.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf121.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9992,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/166.jpg,folha_ruim,Tipburn,False,folha_ruim,0.962,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/405.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot541.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/e5c27a76-cadf-4595-927f-c9a097a06587___RS_HL 1950.JPG,folha_boa,PlantVillage,False,folha_boa,0.0004,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/4b03e1ad-335c-41d7-bff8-ee91ee97a164___RS_L.Scorch 1275.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot100.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9699,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e51a5883-8774-419f-b155-c8c42dc4a93c___RS_L.Scorch 0825.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf423.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9986,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5bf08fc4-3629-4ba8-9aef-9af9c4ea9f83___RS_L.Scorch 0840.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf166.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot683.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.8092,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/163.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9999,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/355.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/532.jpg,folha_boa,Tipburn,False,folha_boa,0.1066,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (114).jpg,folha_boa,SmartBerry,False,folha_boa,0.0234,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/366.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/956.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/cc16d1b1-818c-4a83-a045-5027af514a89___RS_HL 4715.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (107).jpg,folha_boa,SmartBerry,False,folha_boa,0.0012,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf332.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9402,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/7011a44e-fd95-478e-a4b2-4a3f5f8f08e2___RS_L.Scorch 0146.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.8852,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e6dad2a5-e5cc-4ef7-bbc8-5cb0d0f0cb0c___RS_L.Scorch 1594.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot320.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/48.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9993,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/a74e3807-ca0e-4b82-b157-5b2fa2e5709e___RS_L.Scorch 1453.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/61c8f6ba-9074-44c7-852b-4f34032a6b5e___RS_HL 1721.JPG,folha_boa,PlantVillage,False,folha_boa,0.0002,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot145.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf156.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9961,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/06d4ec77-12ef-47ed-ab37-b181fb1b03bf___RS_HL 4647.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/886.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot599.jpg,folha_ruim,Strawberry Disease,False,incerto,0.2709,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot60.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/810.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/549.jpg,folha_ruim,Tipburn,False,incerto,0.7079,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/60.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf202.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/15a5c256-859d-4cff-8b3f-597b8baf3329___RS_HL 4843.JPG,folha_boa,PlantVillage,False,folha_boa,0.0015,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/659.jpg,folha_ruim,Tipburn,False,incerto,0.2421,incerto
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (8).jpg,folha_boa,SmartBerry,False,folha_boa,0.0002,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/00532378-bfb2-4d3b-8b19-903ecc085624___RS_HL 2021.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot200.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf147.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot367.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot230.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/14f6be82-3dbe-4194-a217-cb0038cf6f2b___RS_L.Scorch 0961.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1340.jpg,folha_boa,Tipburn,False,incerto,0.222,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c991a0d6-1866-46c2-9746-42497c0c22ad___RS_L.Scorch 1366.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/611.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9998,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5f4ad8ae-eeb3-4130-b671-e81d2c159b56___RS_L.Scorch 1188.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1376.jpg,folha_boa,Tipburn,False,folha_boa,0.0005,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/4beddcd4-6c36-4e8e-9ec6-34bcd7d9d11e___RS_HL 4623.JPG,folha_boa,PlantVillage,False,folha_boa,0.0059,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/928.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9479,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot173.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9949,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot353.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/ca7e294b-5d3c-48ca-b65f-f8de011ba288___RS_L.Scorch 0060.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/1111.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9992,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/ebd8d3f6-aa1e-4cc0-acb0-3e6c1ceb4bae___RS_HL 4379.JPG,folha_boa,PlantVillage,False,folha_boa,0.0005,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf433.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9995,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot422.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot154.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/180382a7-d391-458f-ad59-6005358334eb___RS_L.Scorch 0105.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf256.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9992,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/059f028a-42eb-4daf-82c2-583e032e366b___RS_L.Scorch 1114.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/bcd62227-c477-4cbf-9a55-b6c048f8bd0a___RS_L.Scorch 1221.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/b1b73b37-b125-4538-b3ef-419982e266b3___RS_L.Scorch 1367.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0089.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.8449,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (20).jpg,folha_boa,SmartBerry,False,folha_boa,0.0035,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot247.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/healthy leaves/healthy_leaf (113).jpg,folha_boa,SmartBerry,False,folha_boa,0.0064,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/93cd996b-dca9-47b3-85f4-e63f35857e9f___RS_L.Scorch 1000.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/607.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9981,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/de1b1880-1e42-4f6e-95b4-a48c46ca9eeb___RS_L.Scorch 1519.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/604.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9967,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/799.jpg,folha_ruim,Tipburn,False,folha_ruim,0.993,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/angular_leafspot229.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot360.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/daf99263-f38b-4aa6-ac5e-c82a10065773___RS_HL 1800.JPG,folha_boa,PlantVillage,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot153.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/strawberry-leaves-stock-picture-1860898.jpg,folha_boa,PlantDoc,False,folha_boa,0.003,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/65759427-df44-4ec4-8598-c8bde2d431d7___RS_HL 4424.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/bb640f01-3adc-4b11-aa2a-f17bcbd15e30___RS_L.Scorch 0937.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf400.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9984,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/169.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9998,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/eccc2000-fb04-4c85-8a90-11498d11addd___RS_L.Scorch 9945.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/eec60b8d-2211-4672-996b-8242e816d60f___RS_L.Scorch 1605.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf25.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9981,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/711.jpg,folha_boa,Tipburn,False,folha_boa,0.0009,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/130.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9954,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/71d3e6d6-4810-4fbe-9b58-ff339b0a62ab___RS_HL 1751.JPG,folha_boa,PlantVillage,False,folha_boa,0.0003,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/769.jpg,folha_boa,Tipburn,False,folha_boa,0.0164,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/e05db42d-f8bc-4696-877f-a5c533e95cab___RS_L.Scorch 0136.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/45.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9997,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/leaf_spot588.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9994,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/8149b2e0-6a08-4637-905f-7de41113d5ff___RS_L.Scorch 1187.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9978,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/2e717101-b9db-47c3-9b67-8dc4cf08c88a___RS_L.Scorch 0952.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot392.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot180.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c3a27b60-050c-4e41-a67f-fabae86321b1___RS_L.Scorch 1143.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/600.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9344,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf352.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/test/healthy leaves/healthy_leaf (5).jpg,folha_boa,SmartBerry,False,folha_boa,0.0014,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/914.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf520.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9988,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5448ed57-944c-47d5-b35a-d1f85dc5bb25___RS_L.Scorch 1475.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/170.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9994,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot66.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/975.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9984,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/bd1837c6-5386-4a16-9939-d36b45cedf21___RS_L.Scorch 0881.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf95.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9821,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf382.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9921,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/powdery_mildew_leaf84.jpg,folha_ruim,Strawberry Disease,True,incerto,0.7397,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/714.jpg,folha_boa,Tipburn,False,folha_boa,0.0398,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/c2b86d13-b745-4bdf-9a69-a42c0f73785b___RS_L.Scorch 0988.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/781.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9984,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf228.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/905.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot17.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9957,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf399.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9973,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/727.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf468.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/018eaeaf-82a5-407c-87f2-fc7edfc89ecc___RS_L.Scorch 0951.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot324.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9952,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf461.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9957,incerto
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/873c27c3-fcf9-4ad1-bcfa-9865b2c76922___RS_HL 4422.JPG,folha_boa,PlantVillage,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/5c52d886-ca5e-4e3c-82f9-6d4b7a1d2bc8___RS_L.Scorch 1212.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9999,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/leaf powdery mildew/000018.jpg,folha_ruim,SmartBerry,True,folha_ruim,0.9997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/547.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot437.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9984,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot455.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/97fc0a8d-280a-44e2-811d-71419f9a5526___RS_L.Scorch 1277.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/val/leaf_spot334.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1401.jpg,folha_boa,Tipburn,False,folha_boa,0.0,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/0b621f92-ed95-41ed-ad6d-09db095b026c___RS_L.Scorch 1410.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/1197.jpg,folha_boa,Tipburn,False,folha_boa,0.0004,folha_boa
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/powdery_mildew_leaf225.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0113.jpg,folha_ruim,SmartBerry,False,incerto,0.7702,folha_ruim
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/cb7d8aec-9b86-4778-a62a-9544051b1eae___RS_L.Scorch 1021.JPG,folha_ruim,PlantVillage,False,folha_ruim,0.9996,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/train/leaf_spot303.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/805.jpg,folha_ruim,Tipburn,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/powdery_mildew_leaf459.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9817,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/292.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9994,folha_ruim
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot469.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/222.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9233,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/PlantDoc-Dataset/train/Strawberry leaf/leaves_comparison.jpg,folha_boa,PlantDoc,False,incerto,0.3872,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___healthy/426c35b4-2c26-4532-b10a-a21b0e17f355___RS_HL 2063.JPG,folha_boa,PlantVillage,False,folha_boa,0.0006,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/492.jpg,folha_boa,Tipburn,False,folha_boa,0.0244,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/Calciumdeficiency/827.jpg,folha_ruim,Tipburn,False,folha_ruim,0.9993,incerto
+/root/.cache/kagglehub/datasets/usmanafzaal/strawberry-disease-detection-dataset/versions/1/test/angular_leafspot491.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/tipburn_512/healthy/389.jpg,folha_boa,Tipburn,False,folha_boa,0.0001,folha_boa
+/root/.cache/kagglehub/datasets/abdallahalidev/plantvillage-dataset/versions/3/plantvillage dataset/color/Strawberry___Leaf_scorch/f2753f29-da5f-47aa-bb0b-fdb6b0e597c2___RS_L.Scorch 1134.JPG,folha_ruim,PlantVillage,False,folha_ruim,1.0,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/leaf powdery mildew/000-044.png,folha_ruim,SmartBerry,True,folha_ruim,0.9971,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/IMG-20251008-WA0154.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9967,folha_ruim
+/root/.cache/kagglehub/datasets/isiborihianle/smartberry-strawberry-field-image-dataset/versions/1/SmartBerry Dataset/train/dark spot/000021.jpg,folha_ruim,SmartBerry,False,folha_ruim,0.9962,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1436.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/94.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/128.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1408.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/517.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9936,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/89.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1348.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/567.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9978,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1400.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9986,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/681.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9921,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1145.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1148.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/472.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1568.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1444.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/976.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9968,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1168.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1224.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/406.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/620.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/11.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1376.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9995,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/778.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1295.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9966,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/992.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/365.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/277.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1143.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1356.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.989,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/671.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9939,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/447.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1478.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1388.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/501.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9887,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/546.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/129.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1355.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1142.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/394.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1435.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1569.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9996,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/266.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/522.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/387.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.992,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1426.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/499.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1125.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/512.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1070.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/485.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/712.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/118.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1000.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/670.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1122.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/600.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9977,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/379.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/655.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9291,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/303.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/775.jpg,folha_ruim,Strawberry Disease,False,incerto,0.7468,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/917.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1172.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9964,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/848.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/521.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/442.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/672.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/407.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9962,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/625.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9984,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1331.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/337.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/113.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/313.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/207.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/245.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/632.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1479.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/325.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9922,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1035.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/914.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1318.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/596.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9961,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/349.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/511.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/696.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1431.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/312.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/66.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/879.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1126.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/736.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9947,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/699.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1254.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/105.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1029.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/72.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.8798,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/191.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9487,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1518.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/869.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9802,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/158.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/168.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.988,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/16.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1147.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/455.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1303.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/946.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9913,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/448.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1255.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/979.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/127.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9992,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1392.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/748.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9699,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/437.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/346.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/500.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1402.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1285.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/615.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/137.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,incerto
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1198.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/409.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1382.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9995,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/288.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1576.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9996,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/41.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9954,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1262.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/465.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.8204,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1283.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1031.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/924.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1053.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1575.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1512.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9991,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/795.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/539.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/980.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/57.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9964,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1416.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1566.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9996,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/691.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/858.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9981,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/611.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/231.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_boa
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1263.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1472.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/868.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/342.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.8412,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/339.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1165.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1084.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/533.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/163.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/391.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1383.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1333.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/840.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/237.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/243.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1443.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/371.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/421.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9929,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/549.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1577.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1313.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9251,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1481.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9995,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1024.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/91.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.8423,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/148.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1232.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/133.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9966,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/287.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/369.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1156.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1414.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/423.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1523.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9995,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1116.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1394.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/54.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9997,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/189.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1271.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9984,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1573.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/140.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9896,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/429.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9996,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/484.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/657.jpg,folha_ruim,Strawberry Disease,False,incerto,0.5019,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1407.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9986,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/936.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/798.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1177.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1012.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9989,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/604.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1452.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/84.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1279.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1050.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1317.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/687.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/637.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/50.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/589.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1225.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/812.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1484.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1455.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/845.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/344.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/558.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9989,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1532.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9979,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1006.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1321.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1434.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1494.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1274.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/292.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1181.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1154.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9687,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/916.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9806,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/787.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/963.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9998,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1401.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/469.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9965,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/408.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/483.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9877,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/899.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/649.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/895.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/725.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/454.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/1276.jpg,folha_ruim,Strawberry Disease,True,folha_ruim,0.9994,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/289.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,0.9999,folha_ruim
+/tmp/claude-0/-home-user/54785d55-009c-514a-99f9-8f6d7d0801bc/scratchpad/v5/run/aquavita_local/recortes_doentes/9.jpg,folha_ruim,Strawberry Disease,False,folha_ruim,1.0,folha_ruim

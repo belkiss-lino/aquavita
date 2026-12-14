@@ -1,0 +1,22 @@
+foto,certo,v4.3,Gemini,v4.3 + Gemini,motivo do Gemini,modelo
+morango1.jpg,folha_boa,✅ certa,❌ errada,✅ certa,Presença de pequenas manchas escuras e avermelhadas nas margens das folhas.,gemini-3.5-flash-lite
+morango10.jpg,folha_boa,✅ certa,✅ certa,✅ certa,As folhas visíveis apresentam coloração verde uniforme e sem sinais evidentes de doenças ou pragas.,gemini-3.5-flash-lite
+morango11.jpg,folha_boa,🤔 incerta,✅ certa,✅ certa,"as folhas apresentam cor verde uniforme, boa turgidez e sem presença de manchas ou lesões visíveis",gemini-3.5-flash
+morango2.webp,folha_boa,✅ certa,❌ errada,✅ certa,Há manchas azuladas/esverdeadas anômalas na folha inferior direita.,gemini-3.5-flash-lite
+morango3.jpg,folha_boa,🤔 incerta,✅ certa,✅ certa,"As folhas visíveis apresentam coloração verde uniforme e sem manchas, lesões ou sinais de patógenos.",gemini-3.5-flash-lite
+morango4.webp,folha_boa,✅ certa,✅ certa,✅ certa,"As folhas visíveis apresentam coloração verde uniforme e sem manchas, lesões ou sinais de patógenos.",gemini-3.5-flash-lite
+morango5.jpg,folha_boa,🤔 incerta,✅ certa,✅ certa,"as folhas visíveis apresentam coloração verde uniforme, sem manchas, lesões ou sinais aparentes de patógenos.",gemini-3.5-flash-lite
+morango6.png,folha_boa,🤔 incerta,❌ errada,❌ errada,"Presença de clorose marcante (amarelamento internerval) e bordas esbranquiçadas ou com necrose nas folhas, indicando problemas nutricionais ou fitossanitários.",gemini-3.5-flash-lite
+morango7.jpg,folha_boa,🤔 incerta,❌ errada,❌ errada,"Presença de furos, lesões e manchas amareladas/necróticas nas bordas de algumas folhas.",gemini-3.5-flash
+morango8.avif,folha_boa,✅ certa,✅ certa,✅ certa,"As folhas visíveis apresentam coloração verde uniforme e sem manchas, lesões ou sinais de patógenos.",gemini-3.5-flash-lite
+morango9.png,folha_boa,🤔 incerta,❌ errada,❌ errada,Presença de manchas escuras/arroxeadas anormais na folhagem do morangueiro.,gemini-3.5-flash-lite
+morangodoente.jpg,folha_ruim,✅ certa,✅ certa,✅ certa,presença de manchas marrons e bordas queimadas nas folhas,gemini-3.5-flash-lite
+morangodoente1.webp,folha_ruim,✅ certa,✅ certa,✅ certa,"Presença de manchas marrons e roxas nas folhas, indicando possível infecção fúngica.",gemini-3.5-flash-lite
+morangodoente2.jpg,folha_ruim,✅ certa,✅ certa,✅ certa,Presença de pequenos pontos e manchas esbranquiçadas indicando oídio ou ataque de pragas.,gemini-3.5-flash
+morangodoente3.jpg,folha_ruim,✅ certa,✅ certa,✅ certa,"Presença de folhas com bordas marrons e secas, indicando necrose ou queimadura.",gemini-3.5-flash-lite
+morangodoente4.webp,folha_ruim,✅ certa,✅ certa,✅ certa,as folhas apresentam bordas secas e queimadas (necrose marginal),gemini-3.5-flash
+morangodoente5.jpg,folha_ruim,✅ certa,✅ certa,✅ certa,Presença de pó branco (oídio) e manchas avermelhadas/necróticas nas folhas.,gemini-3.5-flash
+morangodoente6.png,folha_ruim,✅ certa,✅ certa,✅ certa,Presença de manchas e lesões avermelhadas na parte inferior das folhas.,gemini-3.5-flash-lite
+morangodoente7.jpg,folha_ruim,✅ certa,✅ certa,✅ certa,"Folhas apresentando manchas escuras purpúreas, lesões e forte descoloração avermelhada.",gemini-3.5-flash
+morangodoente8.webp,folha_ruim,✅ certa,✅ certa,✅ certa,"Presença de manchas escuras e arroxeadas nas folhas, indicando infecção fúngica.",gemini-3.5-flash-lite
+oidio.jpg,folha_ruim,✅ certa,✅ certa,✅ certa,Presença evidente de pó branco característico de oídio nas folhas.,gemini-3.5-flash

@@ -1,0 +1,626 @@
+======== CELL 1 ========
+Modo: normal {'campo_ruim': 900, 'compostas': 1000, 'detalhes': 400, 'pedacos_por_foto': 6, 'epocas': 30} | versão: v3
+Fotos do grupo em: /tmp/claude-0/-home-user/6eaeb095-626c-55a7-b874-ef0663f3178d/scratchpad/work/aquavita_local/aquavita/fotos_grupo
+TensorFlow: 2.21.0
+GPU: ⚠️ NENHUMA (vai ficar lento)
+======== CELL 3 ========
+Sem fotos do grupo para treinar (mude ENVIAR_FOTOS_TREINO para True para enviar).
+======== CELL 4 ========
+lab_boa (PlantVillage healthy)         456
+lab_ruim (PlantVillage leaf scorch)    1109
+campo_boa (PlantDoc)                   96
+campo_boa (SmartBerry healthy leaves)  125
+campo_boa (Tipburn healthy)            626
+campo_ruim (Strawberry Disease)        900
+campo_ruim (SmartBerry dark spot + powdery mildew) 321
+campo_ruim (Tipburn queima das bordas) 805
+grupo_boa                              0
+grupo_ruim                             0
+======== CELL 6 ========
+Fundos reais: 442 do Strawberry Disease + 0 do grupo → 358 treino | 84 teste
+======== CELL 8 ========
+======== CELL 10 ========
+Treino: 8821 fotos | folha_boa · campo: 593 | folha_boa · campo · pedaço: 3345 | folha_boa · lab: 319 | folha_ruim · campo: 2061 | folha_ruim · campo · pedaço: 1727 | folha_ruim · lab: 776
+Validação: 1868 fotos | folha_boa · campo: 127 | folha_boa · campo · pedaço: 701 | folha_boa · lab: 68 | folha_ruim · campo: 432 | folha_ruim · campo · pedaço: 373 | folha_ruim · lab: 167
+Teste: 1870 fotos | folha_boa · campo: 127 | folha_boa · campo · pedaço: 720 | folha_boa · lab: 69 | folha_ruim · campo: 433 | folha_ruim · campo · pedaço: 355 | folha_ruim · lab: 166
+RAIO-X do treino ANTES do balanceamento (classe × origem):
+classe          folha_boa  folha_ruim  % folha_ruim
+origem                                             
+campo                 593        2061            78
+campo · pedaço       3345        1727            34
+lab                   319         776            71
+======== CELL 12 ========
+Folha boa de laboratório repetida 2x | folha boa de campo repetida 3x
+RAIO-X do treino DEPOIS do balanceamento:
+classe                      folha_boa  folha_ruim  % folha_ruim
+origem                                                         
+campo                            1779        2061            54
+campo · pedaço                   3345        1727            34
+composta · fundo real            1000        1000            50
+composta · fundo sintético       1000        1000            50
+foto real + detalhe               400         400            50
+lab                               638         776            55
+Peso de cada foto no treino (classe × origem):
+classe                      folha_boa  folha_ruim
+origem                                           
+campo                            1.08        0.93
+campo · pedaço                   0.76        1.47
+composta · fundo real            1.00        1.00
+composta · fundo sintético       1.00        1.00
+foto real + detalhe              1.00        1.00
+lab                              1.11        0.91
+======== CELL 14 ========
+======== CELL 16 ========
+Model: "folha_boa_ruim_aquavita"
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+│ input_layer (InputLayer)        │ (None, 128, 128, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ augmentation (Sequential)       │ (None, 128, 128, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ rescaling (Rescaling)           │ (None, 128, 128, 3)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, 128, 128, 16)   │           448 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 64, 64, 16)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 64, 64, 32)     │         4,640 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 32, 32, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 32, 32, 64)     │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 16, 16, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ ultima_conv (Conv2D)            │ (None, 16, 16, 64)     │        36,928 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_3 (MaxPooling2D)  │ (None, 8, 8, 64)       │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ global_average_pooling2d        │ (None, 64)             │             0 │
+│ (GlobalAveragePooling2D)        │                        │               │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 64)             │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 64)             │         4,160 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 2)              │           130 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+ Total params: 64,802 (253.13 KB)
+ Trainable params: 64,802 (253.13 KB)
+ Non-trainable params: 0 (0.00 B)
+======== CELL 18 ========
+Epoch 1/30
+Epoch 2/30
+Epoch 3/30
+Epoch 4/30
+Epoch 5/30
+Epoch 6/30
+Epoch 7/30
+Epoch 8/30
+Epoch 9/30
+Epoch 10/30
+Epoch 11/30
+Epoch 12/30
+Epoch 13/30
+Epoch 14/30
+Epoch 15/30
+Epoch 15: ReduceLROnPlateau reducing learning rate to 0.0005000000237487257.
+
+Epoch 16/30
+Epoch 17/30
+Epoch 18/30
+Epoch 19/30
+Epoch 20/30
+Epoch 20: ReduceLROnPlateau reducing learning rate to 0.0002500000118743628.
+
+Epoch 21/30
+Epoch 22/30
+Epoch 23/30
+Epoch 24/30
+Epoch 24: ReduceLROnPlateau reducing learning rate to 0.0001250000059371814.
+
+Epoch 25/30
+Epoch 26/30
+Epoch 27/30
+Epoch 28/30
+Epoch 28: ReduceLROnPlateau reducing learning rate to 6.25000029685907e-05.
+
+Epoch 29/30
+Epoch 30/30
+Epoch 30: ReduceLROnPlateau reducing learning rate to 3.125000148429535e-05.
+
+======== CELL 20 ========
+======== CELL 22 ========
+Acurácia no teste: 92.41%
+              precision    recall  f1-score   support
+   folha_boa      0.917     0.929     0.923       916
+  folha_ruim      0.931     0.919     0.925       954
+    accuracy                          0.924      1870
+   macro avg      0.924     0.924     0.924      1870
+weighted avg      0.924     0.924     0.924      1870
+======== CELL 24 ========
+======== CELL 26 ========
+                                      teste  acerto  fotos passou
+0                           lab · folha_boa  100.0%     69      ✅
+1                          lab · folha_ruim  100.0%    166      ✅
+2                         campo · folha_boa   96.1%    127      ✅
+3                        campo · folha_ruim   87.8%    433      ✅
+4                campo · pedaço · folha_boa   91.7%    720      ✅
+5               campo · pedaço · folha_ruim   93.2%    355      ✅
+6              campo (PlantDoc) · folha_boa   81.8%     11     ⚠️
+7            campo (SmartBerry) · folha_boa   94.4%     18      ✅
+8           campo (SmartBerry) · folha_ruim   82.7%     52     ⚠️
+9   campo (Strawberry Disease) · folha_ruim   92.2%    258      ✅
+10              campo (Tipburn) · folha_boa   98.0%     98      ✅
+11             campo (Tipburn) · folha_ruim   80.5%    123     ⚠️
+12                               fundo rosa  100.0%    219      ✅
+13                             fundo branco   99.5%    219      ✅
+                                           caso acerto folha_boa incerto folha_boa acerto folha_ruim incerto folha_ruim área da folha calor na folha passou
+0   fundo: real (terra, mulching… nunca vistos)             100%                0%               97%                 3%           28%            43%      ✅
+1                     fundo: liso/degradê/terra              90%                8%               88%                13%           29%            56%      ✅
+2                         fundo: mulching preto             100%                0%              100%                 3%           31%            38%      ✅
+3                         fundo: mulching prata             100%                0%              100%                 0%           29%            47%      ✅
+4                                  fundo: palha             100%                0%              100%                10%           32%            54%      ✅
+5                               fundo: cascalho             100%                0%              100%                 0%           28%            56%      ✅
+6                                fundo: madeira             100%                0%               98%                12%           27%            55%      ✅
+7                                   fundo: vaso             100%                0%               98%                 3%           30%            43%      ✅
+8                         objeto perto: morango              98%                3%               98%                 0%           21%            50%      ✅
+9                            objeto perto: flor             100%                5%               98%                 3%           20%            42%      ✅
+10                      objeto perto: mangueira             100%                0%              100%                 5%           20%            44%      ✅
+11                     objeto perto: caule seco             100%                2%               98%                 2%           21%            45%      ✅
+12                              detalhe: sombra              98%                7%              100%                 2%           28%            42%      ✅
+13                              detalhe: brilho              98%                3%              100%                 2%           31%            41%      ✅
+14                               detalhe: gotas             100%                0%              100%                 0%           29%            41%      ✅
+15                            detalhe: desfoque             100%                0%               93%                10%           28%            37%      ✅
+======== CELL 28 ========
+       classe            jeito  fotos acerto incerto errou
+0   folha_boa  só foto inteira     40    85%     12%    2%
+1   folha_boa      com recorte     40    80%     18%    2%
+2  folha_ruim  só foto inteira     40    70%     25%    5%
+3  folha_ruim      com recorte     40    62%     22%   15%
+======== CELL 29 ========
+Fora do Colab: coloque as fotos direto na pasta /tmp/claude-0/-home-user/6eaeb095-626c-55a7-b874-ef0663f3178d/scratchpad/work/aquavita_local/aquavita/fotos_grupo/provas/folha_boa
+Fora do Colab: coloque as fotos direto na pasta /tmp/claude-0/-home-user/6eaeb095-626c-55a7-b874-ef0663f3178d/scratchpad/work/aquavita_local/aquavita/fotos_grupo/provas/folha_ruim
+Nenhuma foto de prova enviada. Rode esta célula de novo para enviar.
+======== CELL 30 ========
+======== CELL 32 ========
+Salvo em /tmp/claude-0/-home-user/6eaeb095-626c-55a7-b874-ef0663f3178d/scratchpad/work/aquavita_local/aquavita/modelos e baixado como .zip
+{
+  "versao": "v3",
+  "modo": "normal",
+  "data": "2026-11-16T19:41:40",
+  "tarefa": "classificar folha de morango em folha_boa (saudável) ou folha_ruim (doente)",
+  "arquitetura": "folha_boa_ruim_aquavita (4 Conv2D + GAP + Dense(64) + Dense(2, softmax)), treinada do zero",
+  "parametros": 64802,
+  "classes": [
+    "folha_boa",
+    "folha_ruim"
+  ],
+  "dados": {
+    "fontes": {
+      "lab_boa (PlantVillage healthy)": 456,
+      "lab_ruim (PlantVillage leaf scorch)": 1109,
+      "campo_boa (PlantDoc)": 96,
+      "campo_boa (SmartBerry healthy leaves)": 125,
+      "campo_boa (Tipburn healthy)": 626,
+      "campo_ruim (Strawberry Disease)": 900,
+      "campo_ruim (SmartBerry dark spot + powdery mildew)": 321,
+      "campo_ruim (Tipburn queima das bordas)": 805,
+      "grupo_boa": 0,
+      "grupo_ruim": 0,
+      "fundos_reais (Strawberry Disease, fotos de fruto)": 442,
+      "fundos_grupo": 0,
+      "pedaços de folha (treino+val+teste)": 7221
+    },
+    "compostas_por_classe_e_tipo_de_fundo": 1000,
+    "detalhes_por_classe": 400,
+    "treino": 15126,
+    "validacao": 1868,
+    "teste": 1870
+  },
+  "hiperparametros": {
+    "tamanho": [
+      128,
+      128
+    ],
+    "lote": 32,
+    "taxa_aprendizado": 0.001,
+    "epocas_max": 30,
+    "paciencia": 5,
+    "dropout": 0.3
+  },
+  "epocas_treinadas": 30,
+  "metricas_teste": {
+    "acuracia": 0.9241,
+    "f1_macro": 0.924
+  },
+  "teste_de_atalhos": [
+    {
+      "teste": "lab · folha_boa",
+      "acerto": "100.0%",
+      "fotos": 69,
+      "passou": "✅"
+    },
+    {
+      "teste": "lab · folha_ruim",
+      "acerto": "100.0%",
+      "fotos": 166,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · folha_boa",
+      "acerto": "96.1%",
+      "fotos": 127,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · folha_ruim",
+      "acerto": "87.8%",
+      "fotos": 433,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · pedaço · folha_boa",
+      "acerto": "91.7%",
+      "fotos": 720,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo · pedaço · folha_ruim",
+      "acerto": "93.2%",
+      "fotos": 355,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (PlantDoc) · folha_boa",
+      "acerto": "81.8%",
+      "fotos": 11,
+      "passou": "⚠️"
+    },
+    {
+      "teste": "campo (SmartBerry) · folha_boa",
+      "acerto": "94.4%",
+      "fotos": 18,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (SmartBerry) · folha_ruim",
+      "acerto": "82.7%",
+      "fotos": 52,
+      "passou": "⚠️"
+    },
+    {
+      "teste": "campo (Strawberry Disease) · folha_ruim",
+      "acerto": "92.2%",
+      "fotos": 258,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (Tipburn) · folha_boa",
+      "acerto": "98.0%",
+      "fotos": 98,
+      "passou": "✅"
+    },
+    {
+      "teste": "campo (Tipburn) · folha_ruim",
+      "acerto": "80.5%",
+      "fotos": 123,
+      "passou": "⚠️"
+    },
+    {
+      "teste": "fundo rosa",
+      "acerto": "100.0%",
+      "fotos": 219,
+      "passou": "✅"
+    },
+    {
+      "teste": "fundo branco",
+      "acerto": "99.5%",
+      "fotos": 219,
+      "passou": "✅"
+    }
+  ],
+  "teste_de_confusao": [
+    {
+      "caso": "fundo: real (terra, mulching… nunca vistos)",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "97%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "28%",
+      "calor na folha": "43%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: liso/degradê/terra",
+      "acerto folha_boa": "90%",
+      "incerto folha_boa": "8%",
+      "acerto folha_ruim": "88%",
+      "incerto folha_ruim": "13%",
+      "área da folha": "29%",
+      "calor na folha": "56%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: mulching preto",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "31%",
+      "calor na folha": "38%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: mulching prata",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "29%",
+      "calor na folha": "47%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: palha",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "10%",
+      "área da folha": "32%",
+      "calor na folha": "54%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: cascalho",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "28%",
+      "calor na folha": "56%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: madeira",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "12%",
+      "área da folha": "27%",
+      "calor na folha": "55%",
+      "passou": "✅"
+    },
+    {
+      "caso": "fundo: vaso",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "30%",
+      "calor na folha": "43%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: morango",
+      "acerto folha_boa": "98%",
+      "incerto folha_boa": "3%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "21%",
+      "calor na folha": "50%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: flor",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "5%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "3%",
+      "área da folha": "20%",
+      "calor na folha": "42%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: mangueira",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "5%",
+      "área da folha": "20%",
+      "calor na folha": "44%",
+      "passou": "✅"
+    },
+    {
+      "caso": "objeto perto: caule seco",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "2%",
+      "acerto folha_ruim": "98%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "21%",
+      "calor na folha": "45%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: sombra",
+      "acerto folha_boa": "98%",
+      "incerto folha_boa": "7%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "28%",
+      "calor na folha": "42%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: brilho",
+      "acerto folha_boa": "98%",
+      "incerto folha_boa": "3%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "2%",
+      "área da folha": "31%",
+      "calor na folha": "41%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: gotas",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "100%",
+      "incerto folha_ruim": "0%",
+      "área da folha": "29%",
+      "calor na folha": "41%",
+      "passou": "✅"
+    },
+    {
+      "caso": "detalhe: desfoque",
+      "acerto folha_boa": "100%",
+      "incerto folha_boa": "0%",
+      "acerto folha_ruim": "93%",
+      "incerto folha_ruim": "10%",
+      "área da folha": "28%",
+      "calor na folha": "37%",
+      "passou": "✅"
+    }
+  ],
+  "pesos_classe_x_origem": [
+    {
+      "origem": "campo",
+      "folha_boa": 1.08,
+      "folha_ruim": 0.93
+    },
+    {
+      "origem": "campo · pedaço",
+      "folha_boa": 0.76,
+      "folha_ruim": 1.47
+    },
+    {
+      "origem": "composta · fundo real",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "composta · fundo sintético",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "foto real + detalhe",
+      "folha_boa": 1.0,
+      "folha_ruim": 1.0
+    },
+    {
+      "origem": "lab",
+      "folha_boa": 1.11,
+      "folha_ruim": 0.91
+    }
+  ],
+  "raio_x_treino_antes": [
+    {
+      "origem": "campo",
+      "folha_boa": 593,
+      "folha_ruim": 2061,
+      "% folha_ruim": 78
+    },
+    {
+      "origem": "campo · pedaço",
+      "folha_boa": 3345,
+      "folha_ruim": 1727,
+      "% folha_ruim": 34
+    },
+    {
+      "origem": "lab",
+      "folha_boa": 319,
+      "folha_ruim": 776,
+      "% folha_ruim": 71
+    }
+  ],
+  "raio_x_treino_depois": [
+    {
+      "origem": "campo",
+      "folha_boa": 1779,
+      "folha_ruim": 2061,
+      "% folha_ruim": 54
+    },
+    {
+      "origem": "campo · pedaço",
+      "folha_boa": 3345,
+      "folha_ruim": 1727,
+      "% folha_ruim": 34
+    },
+    {
+      "origem": "composta · fundo real",
+      "folha_boa": 1000,
+      "folha_ruim": 1000,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "composta · fundo sintético",
+      "folha_boa": 1000,
+      "folha_ruim": 1000,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "foto real + detalhe",
+      "folha_boa": 400,
+      "folha_ruim": 400,
+      "% folha_ruim": 50
+    },
+    {
+      "origem": "lab",
+      "folha_boa": 638,
+      "folha_ruim": 776,
+      "% folha_ruim": 55
+    }
+  ],
+  "prova_fotos_grupo": {
+    "fotos": 0
+  },
+  "limiar_confianca": 0.8,
+  "recorte": {
+    "como": "máscara de folha por cor (verde + manchas grudadas), sem morango/flor; quadrados avaliados pela rede",
+    "tamanhos_quadrado": [
+      0.45,
+      0.65,
+      0.85
+    ],
+    "min_folha_no_quadrado": 0.55,
+    "max_quadrados": 12,
+    "min_fracao_ruim": 0.25,
+    "min_fracao_boa": 0.6,
+    "pedacos_por_foto_no_treino": 6
+  },
+  "teste_recorte": [
+    {
+      "classe": "folha_boa",
+      "jeito": "só foto inteira",
+      "fotos": 40,
+      "acerto": "85%",
+      "incerto": "12%",
+      "errou": "2%"
+    },
+    {
+      "classe": "folha_boa",
+      "jeito": "com recorte",
+      "fotos": 40,
+      "acerto": "80%",
+      "incerto": "18%",
+      "errou": "2%"
+    },
+    {
+      "classe": "folha_ruim",
+      "jeito": "só foto inteira",
+      "fotos": 40,
+      "acerto": "70%",
+      "incerto": "25%",
+      "errou": "5%"
+    },
+    {
+      "classe": "folha_ruim",
+      "jeito": "com recorte",
+      "fotos": 40,
+      "acerto": "62%",
+      "incerto": "22%",
+      "errou": "15%"
+    }
+  ]
+}
+EXIT 0

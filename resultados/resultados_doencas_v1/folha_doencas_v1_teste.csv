@@ -1,0 +1,624 @@
+arquivo,fonte,classe,resposta,certeza
+pv_82.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_496.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.992
+pv_258.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_199.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.993
+pv_189.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_462.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_224.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.981
+pv_247.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_456.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.993
+pv_465.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.992
+pv_571.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.996
+pv_174.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_249.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.991
+pv_123.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_94.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_62.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_92.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_2.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_323.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_509.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_166.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.995
+pv_93.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_181.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_103.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_314.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_366.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.999
+pv_22.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_233.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.995
+pv_391.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.999
+pv_293.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_406.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_196.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.968
+pv_493.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_291.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_392.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_176.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.97
+pv_473.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.999
+pv_476.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.978
+pv_559.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_261.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_423.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.998
+pv_146.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_95.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_23.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_357.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.993
+pv_592.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_565.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_255.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_489.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.902
+pv_474.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_156.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_242.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.994
+pv_309.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.997
+pv_178.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_147.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_120.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_256.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_467.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_225.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_567.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.962
+pv_229.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.961
+pv_478.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.996
+pv_139.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.997
+pv_138.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.977
+pv_168.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_536.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_466.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.958
+pv_44.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_514.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.999
+pv_396.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_529.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.995
+pv_344.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_61.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.953
+pv_187.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_339.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_202.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_506.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_538.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_576.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.975
+pv_277.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.989
+pv_585.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_597.jpg,PlantVillage,leaf_scorch,leaf_scorch,0.999
+pv_318.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_307.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_33.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.984
+pv_177.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+pv_352.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,1.0
+pv_471.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_485.jpg,PlantVillage,leaf_scorch,leaf_scorch,1.0
+pv_216.jpg,PlantVillage+fundo,leaf_scorch,leaf_scorch,0.999
+sb_bf4c9c2530.jpg,SmartBerry,oidio,oidio,0.597
+sb_fb0b48308b.jpg,SmartBerry,oidio,oidio,0.98
+sb_8c8386b1cc.jpg,SmartBerry,oidio,mancha_angular,0.724
+sb_c7bfde7d8e.jpg,SmartBerry,oidio,oidio,1.0
+sb_0bf7a2cf94.jpg,SmartBerry,oidio,leaf_scorch,0.748
+sb_908be6f0c7.jpg,SmartBerry,oidio,oidio,0.998
+sb_f6e86cc863.jpg,SmartBerry,oidio,oidio,0.999
+sd_test_angular_leafspot419_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot68_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot226_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot248_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_val_angular_leafspot210_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot433_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot49_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.998
+sd_test_angular_leafspot416_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.996
+sd_train_angular_leafspot188_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.996
+sd_test_angular_leafspot354_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.625
+sd_test_angular_leafspot354_2.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.998
+sd_test_angular_leafspot371_0.jpg,Strawberry Disease,mancha_angular,leaf_scorch,0.665
+sd_train_angular_leafspot43_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot250_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.997
+sd_val_angular_leafspot24_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.755
+sd_val_angular_leafspot24_1.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.982
+sd_train_angular_leafspot181_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot181_1.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot181_2.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot7_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot7_2.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.997
+sd_train_angular_leafspot308_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot213_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot405_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.952
+sd_test_angular_leafspot405_1.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.986
+sd_test_angular_leafspot405_2.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.989
+sd_train_angular_leafspot65_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot72_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.996
+sd_train_angular_leafspot61_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot115_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot418_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.998
+sd_test_angular_leafspot398_0.jpg,Strawberry Disease,mancha_angular,leaf_scorch,0.995
+sd_train_angular_leafspot41_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.998
+sd_test_angular_leafspot483_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.995
+sd_train_angular_leafspot44_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.881
+sd_val_angular_leafspot304_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.997
+sd_train_angular_leafspot96_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot96_1.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.989
+sd_train_angular_leafspot64_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot80_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot475_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot498_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.999
+sd_train_angular_leafspot189_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot359_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot376_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.734
+sd_test_angular_leafspot456_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_val_angular_leafspot39_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.965
+sd_test_angular_leafspot399_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.999
+sd_test_angular_leafspot399_1.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot399_2.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.965
+sd_train_angular_leafspot271_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot192_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot247_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.999
+sd_train_angular_leafspot336_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot234_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.998
+sd_test_angular_leafspot495_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot229_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot279_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot461_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_val_angular_leafspot241_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot288_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot451_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot136_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot287_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.855
+sd_test_angular_leafspot484_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot427_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot432_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot395_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.973
+sd_train_angular_leafspot81_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot204_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot162_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.999
+sd_train_angular_leafspot207_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_train_angular_leafspot111_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot402_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,1.0
+sd_test_angular_leafspot370_0.jpg,Strawberry Disease,mancha_angular,mancha_angular,0.966
+sd_train_leaf_spot267_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot267_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot269_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot333_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot333_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot482_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_test_leaf_spot3_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot216_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot216_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot216_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot56_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot56_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot56_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot27_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot27_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot526_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot526_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot526_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot96_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.995
+sd_train_leaf_spot96_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.995
+sd_train_leaf_spot96_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.992
+sd_train_leaf_spot348_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_train_leaf_spot348_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot348_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot133_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot133_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot167_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot167_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot29_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot29_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot29_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot394_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_val_leaf_spot394_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot394_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot681_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot369_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot369_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot369_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot505_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot505_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.978
+sd_train_leaf_spot390_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.926
+sd_train_leaf_spot390_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_train_leaf_spot390_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.989
+sd_train_leaf_spot286_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_train_leaf_spot286_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot286_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_test_leaf_spot650_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_test_leaf_spot650_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_test_leaf_spot650_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot66_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot329_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_train_leaf_spot329_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot329_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot391_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.984
+sd_train_leaf_spot391_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot391_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_val_leaf_spot170_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot170_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot170_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot300_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot300_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot398_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot398_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot398_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot366_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot366_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot637_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot637_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot637_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot48_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot48_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot175_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot175_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot175_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.994
+sd_train_leaf_spot86_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot86_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot86_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot537_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.993
+sd_test_leaf_spot537_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.954
+sd_test_leaf_spot537_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot301_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot301_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot436_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot436_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot436_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot16_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.994
+sd_train_leaf_spot16_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_test_leaf_spot614_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot625_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.994
+sd_test_leaf_spot625_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot660_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.984
+sd_test_leaf_spot660_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.988
+sd_test_leaf_spot660_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.992
+sd_test_leaf_spot283_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot343_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot343_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot343_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot10_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.975
+sd_train_leaf_spot111_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot58_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot58_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_train_leaf_spot58_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot536_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.994
+sd_train_leaf_spot536_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.992
+sd_train_leaf_spot536_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot428_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot428_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_val_leaf_spot393_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_val_leaf_spot393_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_val_leaf_spot393_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot337_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot337_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot337_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot12_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.947
+sd_train_leaf_spot12_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.908
+sd_train_leaf_spot236_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot236_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot236_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.952
+sd_test_leaf_spot4_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.974
+sd_test_leaf_spot4_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_test_leaf_spot4_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.991
+sd_test_leaf_spot627_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.875
+sd_test_leaf_spot627_1.jpg,Strawberry Disease,mancha_folha,leaf_scorch,0.831
+sd_test_leaf_spot627_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.734
+sd_train_leaf_spot143_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot143_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot143_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot20_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot370_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.945
+sd_train_leaf_spot370_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.964
+sd_train_leaf_spot370_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.94
+sd_val_leaf_spot249_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_val_leaf_spot249_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot209_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.935
+sd_train_leaf_spot525_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.907
+sd_test_leaf_spot544_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.976
+sd_test_leaf_spot544_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.929
+sd_test_leaf_spot544_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.881
+sd_train_leaf_spot32_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.989
+sd_train_leaf_spot32_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.991
+sd_train_leaf_spot32_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot60_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot60_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot60_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.986
+sd_train_leaf_spot40_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot40_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot39_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot39_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot275_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot275_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot275_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_val_leaf_spot309_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot309_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_val_leaf_spot309_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot639_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.951
+sd_train_leaf_spot639_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot639_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot324_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot324_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot324_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_test_leaf_spot322_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot322_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot322_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot15_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.992
+sd_train_leaf_spot15_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.996
+sd_train_leaf_spot276_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot276_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot276_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_test_leaf_spot606_0.jpg,Strawberry Disease,mancha_folha,leaf_scorch,0.981
+sd_test_leaf_spot606_1.jpg,Strawberry Disease,mancha_folha,leaf_scorch,0.964
+sd_test_leaf_spot606_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.626
+sd_test_leaf_spot626_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.984
+sd_test_leaf_spot626_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.995
+sd_test_leaf_spot626_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot229_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot229_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.991
+sd_train_leaf_spot229_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot140_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot140_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_test_leaf_spot647_0.jpg,Strawberry Disease,mancha_folha,leaf_scorch,0.844
+sd_test_leaf_spot647_1.jpg,Strawberry Disease,mancha_folha,leaf_scorch,0.972
+sd_test_leaf_spot647_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.932
+sd_train_leaf_spot593_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.501
+sd_train_leaf_spot424_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.993
+sd_train_leaf_spot352_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot352_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot241_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot241_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.989
+sd_train_leaf_spot114_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot273_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot34_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.993
+sd_train_leaf_spot34_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot34_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_test_leaf_spot6_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.98
+sd_test_leaf_spot6_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_test_leaf_spot6_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.984
+sd_test_leaf_spot7_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.99
+sd_test_leaf_spot7_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.988
+sd_train_leaf_spot403_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.997
+sd_train_leaf_spot403_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot403_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot365_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.998
+sd_train_leaf_spot365_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot365_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.993
+sd_val_leaf_spot24_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_val_leaf_spot24_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_test_leaf_spot589_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.926
+sd_test_leaf_spot589_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.985
+sd_test_leaf_spot589_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.945
+sd_train_leaf_spot354_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot354_2.jpg,Strawberry Disease,mancha_folha,mancha_folha,1.0
+sd_train_leaf_spot131_0.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_leaf_spot131_1.jpg,Strawberry Disease,mancha_folha,mancha_folha,0.999
+sd_train_powdery_mildew_leaf221_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf221_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf221_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf417_0.jpg,Strawberry Disease,oidio,oidio,0.996
+sd_train_powdery_mildew_leaf79_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf79_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf79_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf296_0.jpg,Strawberry Disease,oidio,oidio,0.996
+sd_test_powdery_mildew_leaf486_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf486_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf486_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf243_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf243_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf243_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf439_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf20_0.jpg,Strawberry Disease,oidio,oidio,0.998
+sd_val_powdery_mildew_leaf20_1.jpg,Strawberry Disease,oidio,oidio,0.99
+sd_train_powdery_mildew_leaf305_0.jpg,Strawberry Disease,oidio,oidio,0.974
+sd_train_powdery_mildew_leaf305_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf305_2.jpg,Strawberry Disease,oidio,oidio,0.891
+sd_train_powdery_mildew_leaf312_0.jpg,Strawberry Disease,oidio,oidio,0.991
+sd_train_powdery_mildew_leaf312_1.jpg,Strawberry Disease,oidio,oidio,0.957
+sd_train_powdery_mildew_leaf312_2.jpg,Strawberry Disease,oidio,oidio,0.997
+sd_val_powdery_mildew_leaf90_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf90_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf90_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf279_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf279_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf279_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_test_powdery_mildew_leaf452_0.jpg,Strawberry Disease,oidio,oidio,0.995
+sd_test_powdery_mildew_leaf511_0.jpg,Strawberry Disease,oidio,oidio,0.998
+sd_test_powdery_mildew_leaf402_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf402_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf402_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf131_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf51_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf51_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf51_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf268_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf268_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf268_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf215_0.jpg,Strawberry Disease,oidio,oidio,0.975
+sd_train_powdery_mildew_leaf215_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf215_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf254_0.jpg,Strawberry Disease,oidio,oidio,0.989
+sd_train_powdery_mildew_leaf254_1.jpg,Strawberry Disease,oidio,oidio,0.966
+sd_train_powdery_mildew_leaf254_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf302_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf302_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf302_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf44_0.jpg,Strawberry Disease,oidio,oidio,0.98
+sd_train_powdery_mildew_leaf44_1.jpg,Strawberry Disease,oidio,oidio,0.962
+sd_test_powdery_mildew_leaf425_0.jpg,Strawberry Disease,oidio,oidio,0.997
+sd_train_powdery_mildew_leaf233_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf233_1.jpg,Strawberry Disease,oidio,oidio,0.996
+sd_train_powdery_mildew_leaf233_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf480_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf480_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf9_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf9_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf9_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf36_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf271_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf271_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf163_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_test_powdery_mildew_leaf444_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf444_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf444_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf345_0.jpg,Strawberry Disease,oidio,oidio,0.969
+sd_train_powdery_mildew_leaf345_1.jpg,Strawberry Disease,oidio,oidio,0.977
+sd_train_powdery_mildew_leaf345_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf354_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf210_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf210_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf399_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf281_0.jpg,Strawberry Disease,oidio,oidio,0.968
+sd_train_powdery_mildew_leaf281_1.jpg,Strawberry Disease,oidio,oidio,0.91
+sd_train_powdery_mildew_leaf281_2.jpg,Strawberry Disease,oidio,oidio,0.96
+sd_test_powdery_mildew_leaf383_0.jpg,Strawberry Disease,oidio,oidio,0.997
+sd_train_powdery_mildew_leaf4_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf297_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf297_1.jpg,Strawberry Disease,oidio,oidio,0.997
+sd_test_powdery_mildew_leaf499_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf382_0.jpg,Strawberry Disease,oidio,oidio,0.986
+sd_test_powdery_mildew_leaf382_1.jpg,Strawberry Disease,oidio,oidio,0.978
+sd_test_powdery_mildew_leaf382_2.jpg,Strawberry Disease,oidio,oidio,0.685
+sd_train_powdery_mildew_leaf337_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf337_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf337_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf309_0.jpg,Strawberry Disease,oidio,oidio,0.914
+sd_val_powdery_mildew_leaf309_1.jpg,Strawberry Disease,oidio,oidio,0.81
+sd_val_powdery_mildew_leaf309_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_test_powdery_mildew_leaf401_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf401_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf41_0.jpg,Strawberry Disease,oidio,oidio,0.79
+sd_train_powdery_mildew_leaf93_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf93_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf93_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf352_0.jpg,Strawberry Disease,oidio,oidio,0.996
+sd_train_powdery_mildew_leaf352_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_val_powdery_mildew_leaf227_0.jpg,Strawberry Disease,oidio,oidio,0.997
+sd_val_powdery_mildew_leaf227_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_val_powdery_mildew_leaf227_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf43_0.jpg,Strawberry Disease,oidio,oidio,0.902
+sd_train_powdery_mildew_leaf303_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf303_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf303_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf522_0.jpg,Strawberry Disease,oidio,oidio,0.924
+sd_train_powdery_mildew_leaf178_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf178_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf178_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf94_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf94_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf94_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf262_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf262_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf262_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf419_0.jpg,Strawberry Disease,oidio,oidio,0.998
+sd_train_powdery_mildew_leaf350_0.jpg,Strawberry Disease,oidio,oidio,0.962
+sd_train_powdery_mildew_leaf237_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf237_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf237_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf35_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf35_1.jpg,Strawberry Disease,oidio,oidio,0.994
+sd_val_powdery_mildew_leaf35_2.jpg,Strawberry Disease,oidio,oidio,0.993
+sd_train_powdery_mildew_leaf155_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf155_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf155_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf526_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf526_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf145_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf145_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf335_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf335_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf335_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf189_0.jpg,Strawberry Disease,oidio,oidio,0.992
+sd_train_powdery_mildew_leaf189_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf189_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf2_0.jpg,Strawberry Disease,oidio,oidio,0.998
+sd_test_powdery_mildew_leaf492_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf492_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf492_2.jpg,Strawberry Disease,oidio,oidio,0.997
+sd_train_powdery_mildew_leaf68_0.jpg,Strawberry Disease,oidio,oidio,0.993
+sd_test_powdery_mildew_leaf490_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf490_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_test_powdery_mildew_leaf490_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf327_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf327_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf327_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf140_0.jpg,Strawberry Disease,oidio,oidio,0.998
+sd_train_powdery_mildew_leaf140_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf140_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_test_powdery_mildew_leaf375_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf375_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf375_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf173_0.jpg,Strawberry Disease,oidio,oidio,0.986
+sd_train_powdery_mildew_leaf252_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf252_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf441_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf441_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf328_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf328_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf328_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_val_powdery_mildew_leaf362_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_val_powdery_mildew_leaf362_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_val_powdery_mildew_leaf362_2.jpg,Strawberry Disease,oidio,oidio,0.909
+sd_train_powdery_mildew_leaf48_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf48_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf48_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf286_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf286_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf286_2.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf284_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf284_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf284_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_test_powdery_mildew_leaf415_0.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf369_0.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf369_1.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf369_2.jpg,Strawberry Disease,oidio,oidio,1.0
+sd_train_powdery_mildew_leaf63_0.jpg,Strawberry Disease,oidio,oidio,0.996
+sd_train_powdery_mildew_leaf63_1.jpg,Strawberry Disease,oidio,oidio,0.999
+sd_train_powdery_mildew_leaf63_2.jpg,Strawberry Disease,oidio,oidio,0.999
+inat_84928375.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.563
+inat_722680125.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.997
+inat_330994428.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.984
+inat_584309205.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.837
+inat_233335708.jpg,iNaturalist,leaf_scorch,mancha_folha,0.995
+inat_663714192.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.548
+inat_331496304.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.757
+inat_101311895.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.807
+inat_447294727.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.907
+inat_722676228.jpg,iNaturalist,leaf_scorch,mancha_folha,0.854
+inat_214303694.jpg,iNaturalist,leaf_scorch,mancha_folha,0.596
+inat_165793131.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.989
+inat_166243395.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.949
+inat_580096773.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.966
+inat_237914929.jpg,iNaturalist,leaf_scorch,mancha_folha,0.98
+inat_99057701.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.958
+inat_166246491.jpg,iNaturalist,leaf_scorch,leaf_scorch,0.982
+inat_236709744.jpg,iNaturalist,leaf_scorch,mancha_folha,0.792
+inat_566294955.jpg,iNaturalist,mancha_angular,mancha_folha,0.974
+inat_544482946.jpg,iNaturalist,mancha_folha,mancha_folha,0.738
+inat_330044609.jpg,iNaturalist,mancha_folha,mancha_folha,1.0
+inat_448450756.jpg,iNaturalist,mancha_folha,mancha_folha,0.947
+inat_548031202.jpg,iNaturalist,mancha_folha,leaf_scorch,0.952
+inat_390636404.jpg,iNaturalist,mancha_folha,mancha_folha,0.902
+inat_571801582.jpg,iNaturalist,mancha_folha,mancha_angular,0.962
+inat_194395547.jpg,iNaturalist,mancha_folha,mancha_folha,0.553
+inat_331039369.jpg,iNaturalist,mancha_folha,mancha_folha,1.0
+inat_271220274.jpg,iNaturalist,mancha_folha,mancha_folha,0.998
+inat_538583431.jpg,iNaturalist,mancha_folha,mancha_folha,0.871
+inat_251056309.jpg,iNaturalist,mancha_folha,oidio,0.411
+inat_243235890.jpg,iNaturalist,mancha_folha,mancha_folha,1.0
+inat_668086485.jpg,iNaturalist,mancha_folha,mancha_folha,0.981
+inat_391811884.jpg,iNaturalist,mancha_folha,mancha_folha,0.744
+inat_506822733.jpg,iNaturalist,mancha_folha,mancha_folha,0.961
+inat_758438910.jpg,iNaturalist,mancha_folha,mancha_folha,0.811
+inat_370461677.jpg,iNaturalist,mancha_folha,mancha_folha,0.995
+inat_328006518.jpg,iNaturalist,mancha_folha,mancha_folha,0.985
+inat_333150368.jpg,iNaturalist,mancha_folha,mancha_folha,0.775
+inat_543042931.jpg,iNaturalist,mancha_folha,mancha_folha,0.919
+inat_645953319.jpg,iNaturalist,mancha_folha,mancha_folha,0.998
+inat_509783096.jpg,iNaturalist,mancha_folha,mancha_folha,0.928
+inat_508316331.jpg,iNaturalist,mancha_folha,mancha_folha,0.976
+inat_435060293.jpg,iNaturalist,mancha_folha,leaf_scorch,0.61
+inat_701837262.jpg,iNaturalist,mancha_folha,mancha_folha,0.875
+inat_362267499.jpg,iNaturalist,mancha_folha,mancha_folha,0.745
+inat_426903354.jpg,iNaturalist,mancha_folha,mancha_folha,0.955
+inat_260285026.jpg,iNaturalist,mancha_folha,leaf_scorch,0.551
+inat_421685340.jpg,iNaturalist,mancha_folha,mancha_folha,0.843
+inat_144576972.jpg,iNaturalist,mancha_folha,mancha_folha,0.746
+inat_426799055.jpg,iNaturalist,mancha_folha,leaf_scorch,0.457
+inat_507857602.jpg,iNaturalist,oidio,oidio,0.973
+inat_576539292.jpg,iNaturalist,oidio,leaf_scorch,0.489
+inat_320648171.jpg,iNaturalist,oidio,mancha_folha,0.759
+inat_697033358.jpg,iNaturalist,oidio,mancha_folha,0.64
+inat_748516646.jpg,iNaturalist,oidio,leaf_scorch,0.896
+inat_676660691.jpg,iNaturalist,oidio,leaf_scorch,0.993

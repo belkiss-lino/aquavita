@@ -1,0 +1,180 @@
+{
+  "versao": "v5",
+  "modo": "normal",
+  "data": "2026-11-18T17:26:03",
+  "tarefa": "classificar folha de morango em folha_boa (saudável) ou folha_ruim (doente); confiança < limiar = incerto",
+  "base_do_caderno": "Folha_Boa_ou_Ruim_v2.ipynb (sem recorte/quadrados da v3-v4)",
+  "arquitetura": "MobileNetV3Large ImageNet (congelada; ajuste fino nas últimas camadas) + GAP + Dropout + Dense(2, softmax)",
+  "parametros": 2998274,
+  "classes": [
+    "folha_boa",
+    "folha_ruim"
+  ],
+  "limiar_confianca": 0.8,
+  "entrada": "foto RGB 224x224, pixels 0..255 (a normalização está dentro do modelo)",
+  "dados": {
+    "fontes": [
+      {
+        "fonte": "PlantDoc",
+        "folha_boa": 96,
+        "folha_ruim": 0,
+        "com oídio": 0
+      },
+      {
+        "fonte": "PlantVillage",
+        "folha_boa": 456,
+        "folha_ruim": 1109,
+        "com oídio": 0
+      },
+      {
+        "fonte": "SmartBerry",
+        "folha_boa": 125,
+        "folha_ruim": 299,
+        "com oídio": 46
+      },
+      {
+        "fonte": "Strawberry Disease",
+        "folha_boa": 0,
+        "folha_ruim": 1542,
+        "com oídio": 533
+      },
+      {
+        "fonte": "Tipburn",
+        "folha_boa": 625,
+        "folha_ruim": 805,
+        "com oídio": 0
+      }
+    ],
+    "treino": 4618,
+    "validacao": 990,
+    "teste": 991
+  },
+  "licencas": {
+    "MobileNetV3 (pesos)": "Apache 2.0",
+    "PlantVillage": "CC0",
+    "PlantDoc": "CC BY 4.0",
+    "Strawberry Disease": "CC BY 4.0",
+    "SmartBerry": "CC BY 4.0",
+    "Tipburn": "CC BY-NC 3.0 (não comercial)"
+  },
+  "uso_permitido": "somente não comercial (por causa do Tipburn)",
+  "hiperparametros": {
+    "rede_base": "MobileNetV3Large (ImageNet)",
+    "tamanho": [
+      224,
+      224
+    ],
+    "lote": 32,
+    "taxa_cabeca": 0.001,
+    "epocas_cabeca": 12,
+    "ajuste_fino": true,
+    "taxa_ajuste": 1e-05,
+    "epocas_ajuste": 6,
+    "camadas_destravadas": 40,
+    "dropout": 0.3,
+    "paciencia": 3
+  },
+  "epocas_treinadas": 18,
+  "metricas_teste": {
+    "acuracia": 0.9859,
+    "f1_macro": 0.978
+  },
+  "teste_certas_incertas_erradas": [
+    {
+      "grupo": "TUDO",
+      "fotos": 991,
+      "certas": 958,
+      "incertas": 31,
+      "erradas": 2,
+      "% certas": "96.7%"
+    },
+    {
+      "grupo": "folha_boa",
+      "fotos": 195,
+      "certas": 187,
+      "incertas": 7,
+      "erradas": 1,
+      "% certas": "95.9%"
+    },
+    {
+      "grupo": "folha_ruim",
+      "fotos": 796,
+      "certas": 771,
+      "incertas": 24,
+      "erradas": 1,
+      "% certas": "96.9%"
+    },
+    {
+      "grupo": "PlantDoc · folha_boa",
+      "fotos": 15,
+      "certas": 8,
+      "incertas": 6,
+      "erradas": 1,
+      "% certas": "53.3%"
+    },
+    {
+      "grupo": "PlantVillage · folha_boa",
+      "fotos": 69,
+      "certas": 69,
+      "incertas": 0,
+      "erradas": 0,
+      "% certas": "100.0%"
+    },
+    {
+      "grupo": "PlantVillage · folha_ruim",
+      "fotos": 166,
+      "certas": 166,
+      "incertas": 0,
+      "erradas": 0,
+      "% certas": "100.0%"
+    },
+    {
+      "grupo": "SmartBerry · folha_boa",
+      "fotos": 18,
+      "certas": 18,
+      "incertas": 0,
+      "erradas": 0,
+      "% certas": "100.0%"
+    },
+    {
+      "grupo": "SmartBerry · folha_ruim",
+      "fotos": 45,
+      "certas": 39,
+      "incertas": 6,
+      "erradas": 0,
+      "% certas": "86.7%"
+    },
+    {
+      "grupo": "Strawberry Disease · folha_ruim",
+      "fotos": 464,
+      "certas": 458,
+      "incertas": 6,
+      "erradas": 0,
+      "% certas": "98.7%"
+    },
+    {
+      "grupo": "Tipburn · folha_boa",
+      "fotos": 93,
+      "certas": 92,
+      "incertas": 1,
+      "erradas": 0,
+      "% certas": "98.9%"
+    },
+    {
+      "grupo": "Tipburn · folha_ruim",
+      "fotos": 121,
+      "certas": 108,
+      "incertas": 12,
+      "erradas": 1,
+      "% certas": "89.3%"
+    },
+    {
+      "grupo": "🔎 só OÍDIO (tem que ser folha_ruim)",
+      "fotos": 161,
+      "certas": 159,
+      "incertas": 2,
+      "erradas": 0,
+      "% certas": "98.8%"
+    }
+  ]
+}
