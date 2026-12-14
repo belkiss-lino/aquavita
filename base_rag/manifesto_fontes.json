@@ -1,0 +1,33 @@
+[
+  {
+    "id": "embrapa2013",
+    "nome_pdf": "Embrapa_Morangos_Organicos_2013.pdf",
+    "total_paginas_pdf": 16,
+    "paginas_indexadas": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      15
+    ],
+    "chunks": 6,
+    "sha256_pdf": "2ef37e286640b5fdfcdbe0b1076c245d7fe609023088f70f4e6a39daef4cbb58",
+    "url_oficial": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/969046"
+  },
+  {
+    "id": "ematerdf2016",
+    "nome_pdf": "EmaterDF_BPA_Morango_2016.pdf",
+    "total_paginas_pdf": 46,
+    "paginas_indexadas": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "chunks": 6,
+    "sha256_pdf": "e0eb824bcc2ec596a5f8b68224af02af797a3c410b90a5fe357697869ce4c5bf",
+    "url_oficial": "https://biblioteca.emater.df.gov.br/jspui/handle/123456789/65"
+  }
+]

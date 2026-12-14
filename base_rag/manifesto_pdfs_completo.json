@@ -1,0 +1,32 @@
+[
+  {
+    "fonte_id": "embrapa2024",
+    "arquivo": "02_Embrapa_2024_Recirculacao.pdf",
+    "sha256_pdf": "d2248896b7c2bb44a31c0a1b9f651572bcbeb0964697e359657aeaba607d21d9",
+    "origem": "https://www.infoteca.cnptia.embrapa.br/handle/doc/1173277"
+  },
+  {
+    "fonte_id": "incaper2023",
+    "arquivo": "03_Incaper_2023_Doencas.pdf",
+    "sha256_pdf": "ba00ed20fb80fb30eafc1d06d8198fc8b2f5e217efb893d34a84dbe767df881f",
+    "origem": "https://biblioteca.incaper.es.gov.br/digital/handle/item/4390"
+  },
+  {
+    "fonte_id": "epagri2026",
+    "arquivo": "04_Epagri_2026_Condutividade.pdf",
+    "sha256_pdf": "70c2ad2e524dd525de0868627ca2bee2c6f9d4a55bfdaec1aeb6b1b210e1bc2d",
+    "origem": "https://publicacoes.epagri.sc.gov.br/FL/article/view/2417"
+  },
+  {
+    "fonte_id": "embrapa2013",
+    "arquivo": "Embrapa_Morangos_Organicos_2013.pdf",
+    "sha256_pdf": "2ef37e286640b5fdfcdbe0b1076c245d7fe609023088f70f4e6a39daef4cbb58",
+    "origem": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/969046"
+  },
+  {
+    "fonte_id": "ematerdf2016",
+    "arquivo": "EmaterDF_BPA_Morango_2016.pdf",
+    "sha256_pdf": "e0eb824bcc2ec596a5f8b68224af02af797a3c410b90a5fe357697869ce4c5bf",
+    "origem": "https://biblioteca.emater.df.gov.br/jspui/handle/123456789/65"
+  }
+]

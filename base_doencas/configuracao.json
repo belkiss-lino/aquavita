@@ -1,0 +1,24 @@
+{
+  "modelo_embedding": "gemini-embedding-001",
+  "dimensoes": 768,
+  "quantidade_chunks": 21,
+  "assinatura_chunks": "998e32df048db0f83901cf30e04659efcba2643f620c63f76b22c8bc41d38d4a",
+  "tarefa_documentos": "RETRIEVAL_DOCUMENT",
+  "tarefa_perguntas": "RETRIEVAL_QUERY",
+  "normalizado_l2": true,
+  "dtype": "float32",
+  "metrica": "produto interno = cosseno para vetores L2",
+  "campos_embedding": [
+    "texto"
+  ],
+  "title_enviado": false,
+  "idioma": "pt-BR",
+  "tipo_texto": "sintese_factual_curada",
+  "alinhamento": "linha i da matriz corresponde à linha i do JSONL",
+  "qtd_fontes": 21,
+  "criado_utc": "2026-11-25T20:01:25.985034+00:00",
+  "origem_embeddings": "API_REAL_GEMINI",
+  "revisao_agronomica": "pendente",
+  "pagina_web": "pagina=null; usar localizador e pagina_oficial",
+  "versao_modelo": "ID solicitado fixo; endpoint não garante revisão imutável"
+}

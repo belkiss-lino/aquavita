@@ -69,18 +69,31 @@ Nenhuma folha doente passou como saudável. A evolução da rede, da v1 à v5, e
 
 ## ▶️ Como rodar
 
-**No Colab (mais fácil):** abra `notebooks/app/AquaVita_App_Completo_Colab.ipynb`, coloque a chave `GEMINI_API_KEY` nos Segredos do Colab (🔑) e rode tudo. No fim aparece um link para abrir o app.
+### Opção 1: Colab (mais fácil, não precisa instalar nada)
+1. Abra `notebooks/app/AquaVita_App_Completo_Colab.ipynb` no Colab (no GitHub: abra o arquivo e troque `github.com` por `githubtocolab.com` no endereço, ou no Colab use Arquivo > Abrir notebook > GitHub).
+2. Opcional: nos Segredos do Colab (🔑), crie `GEMINI_API_KEY` com a sua chave e ligue o "Acesso do notebook".
+3. Ambiente de execução > Executar tudo. Em 2 a 3 minutos aparece o link do app.
 
-**No computador** (Python 3.12):
+O notebook é independente: já traz a rede treinada, as bases e as fontes dentro dele.
 
+### Opção 2: no computador (Python 3.10 a 3.13)
 ```bash
+git clone https://github.com/belkiss-lino/aquavita.git
+cd aquavita
+python -m venv .venv
+# Windows: .venv\Scripts\activate     Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
-
 O app abre em `http://localhost:8000`. No Windows, também dá para dar dois cliques em `iniciar_windows.bat`.
 
-Para ligar o chat e a segunda opinião, coloque a chave do Gemini na variável de ambiente `GEMINI_API_KEY`. Sem a chave, a análise de fotos funciona do mesmo jeito, só sem o Gemini. **Nunca suba a chave para o repositório.**
+**Chave do Gemini (opcional):** defina a variável de ambiente `GEMINI_API_KEY` antes de rodar
+(Windows: `set GEMINI_API_KEY=sua_chave`; Mac/Linux: `export GEMINI_API_KEY=sua_chave`)
+ou crie um arquivo `chave_gemini.txt` com a chave ao lado do `app.py` (ele está no `.gitignore`).
+Sem chave, a análise de fotos, o mapa de calor, as hipóteses e o PDF funcionam; ficam desligados o chat de cultivo e a conferência "é folha de morango?". **Nunca suba a chave para o repositório.**
+
+### Conferir se o modelo reproduz os números
+O GitHub Actions (`.github/workflows/testar_modelo.yml`) roda `mlops/avaliar_fotos.py` nas 21 fotos de teste (criptografadas) e espera 15 certas, 6 incertas e 0 erradas.
 
 ## ⚠️ Limitações
 

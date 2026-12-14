@@ -1,0 +1,205 @@
+{
+  "data_conferencia": "2026-11-25",
+  "status": "TERMOS_INVENTARIADOS_LIBERACAO_PUBLICA_NAO_CONFIRMADA",
+  "redistribuicao_publica_liberada": false,
+  "licenca_unica_do_pacote": null,
+  "regra": "Preservar os avisos e a origem. Acesso gratuito não equivale a licença aberta. Este inventário não é parecer jurídico.",
+  "novas_fontes": [
+    {
+      "id": "uzum_micosferela",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/micosferela.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_angular",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/mancha_angular.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_dendrofoma",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/dendrophoma.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_gnomonia",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/gnomonia.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_pestalotiopsis",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/pestalotiopsis.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_oidio",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/oidio.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_acaro",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/acaro_rajado.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_ferro",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/defic_fe.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_fosforo",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/defic_p.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_magnesio",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/defic_mg.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_manganes",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/defic_mn.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_nitrogenio",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/defic_n.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_potassio",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/defic_k.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_encharcamento",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/encharcamento.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_seca",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/seca.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_salinidade",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/sal.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_fitotoxicidade",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/agrotoxico.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_verticilio",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/verticillium.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "uzum_vermelhao",
+      "url": "https://www.cnpuv.embrapa.br/uzum/morango/vermelhao.html",
+      "licenca_identificada": null,
+      "status": "não identificada na página específica; acesso público não equivale a licença aberta",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "ncsu_scorch",
+      "url": "https://content.ces.ncsu.edu/leaf-scorch-of-strawberry",
+      "licenca_identificada": null,
+      "status": "não identificada na página consultada",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    },
+    {
+      "id": "embrapa2006_termico",
+      "url": "https://sistemasdeproducao.cnptia.embrapa.br/FontesHTML/Morango/MorangoSemiHidroponico/doencas.htm",
+      "licenca_identificada": "Todos os direitos reservados",
+      "status": "aviso explícito no rodapé; nenhuma licença aberta verificada",
+      "uso": "síntese factual com redação própria; sem imagens, HTML integral ou tabelas"
+    }
+  ],
+  "base_geral": [
+    {
+      "id": "embrapa2024",
+      "url": "https://www.infoteca.cnptia.embrapa.br/handle/doc/1173277",
+      "aviso_pdf": "Direitos reservados à Embrapa",
+      "pagina_pdf": 20,
+      "aviso_repositorio": "Rodapé informa CC BY-NC-ND 4.0; alcance sobre recortes e vetores não confirmado",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "status": "não presumir liberação comercial nem de adaptações"
+    },
+    {
+      "id": "incaper2023",
+      "url": "https://biblioteca.incaper.es.gov.br/digital/handle/item/4390",
+      "aviso_pdf": "Reprodução parcial autorizada com citação da fonte",
+      "pagina_pdf": 4,
+      "aviso_repositorio": "Copyright por padrão salvo indicação contrária",
+      "status": "permissão parcial identificada no PDF; manter atribuição e limites"
+    },
+    {
+      "id": "epagri2026",
+      "url": "https://publicacoes.epagri.sc.gov.br/FL/article/view/2417",
+      "aviso_pdf": "Licença específica não localizada nas duas páginas do PDF",
+      "status": "não presumir licença aberta"
+    },
+    {
+      "id": "embrapa2013",
+      "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/969046",
+      "aviso_pdf": "Direitos reservados e restrição à reprodução não autorizada",
+      "pagina_pdf": 3,
+      "aviso_repositorio": "Rodapé informa CC BY-NC-ND 4.0; alcance sobre recortes e vetores não confirmado",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "status": "não presumir liberação comercial nem de adaptações"
+    },
+    {
+      "id": "ematerdf2016",
+      "url": "https://biblioteca.emater.df.gov.br/jspui/handle/123456789/65",
+      "aviso_pdf": "Distribuição gratuita para capacitação, comercialização vedada e restrição à reprodução não autorizada",
+      "paginas_pdf": [
+        3,
+        4
+      ],
+      "status": "não presumir autorização para redistribuir o corpus extraído"
+    }
+  ],
+  "observacoes": [
+    "Os nove arquivos recebidos são preservados, sem retirar avisos ou reescrever os chunks.",
+    "A nova redação não atribui licença aberta a qualquer documento de terceiro.",
+    "Autorizações específicas não foram fornecidas. A geração técnica do ZIP não declara licenciamento para publicação ou venda."
+  ]
+}

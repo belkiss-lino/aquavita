@@ -1,0 +1,13 @@
+{
+  "sha256": {
+    "chunks.jsonl": "6efe67e62455d692523f84fda38e1479bcfba3f0e84dfdfeeec8023969af1173",
+    "embeddings.npy": "445eca0fb7b944e26f106fad3b3c55c2037114897fbbcae864a4e265524a8f9c",
+    "configuracao.json": "64b01cd399196cbfd1ecd6a69fd2bb7761803d82805cd2ac69f512d206e81274",
+    "fontes_utilizadas.json": "6e9c56cc512a3766258c975e7d471f53f7daa24241652063cf54987c8d0c92df",
+    "decisoes_curadoria.json": "f55e82d0c69e1702bde945e75f7033f3f42682fc460069fb84cc7eeebb6fd838",
+    "manifesto_fontes.json": "e0f80b33739cb02ee67e5180a21a1e8fdb944e0cb2a184ab36027477c394c1d7",
+    "relatorio_extracao.csv": "92a6d7753b9ac8df303f4bdce020c39f140b0dea2b1ef0dc760227da5683da7d",
+    "manifesto_pdfs_completo.json": "d2026fe859bd2adf981e67a02652896e7eef42412d3c32ab448b4fae89f4f770"
+  },
+  "observacao": "Manifesto para verificação de integridade da base."
+}
