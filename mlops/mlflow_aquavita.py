@@ -55,29 +55,67 @@ def conectar(pasta=None, usar_drive=True):
     return pasta
 
 
+def _contar_fotos_rotuladas(pasta):
+    """Quantas das 21 fotos do rotulos_fotos.csv estão dentro da pasta (procura em subpastas também)."""
+    import csv
+    rotulos_csv = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rotulos_fotos.csv")
+    with open(rotulos_csv, encoding="utf-8") as f:
+        nomes = {l["arquivo"] for l in csv.DictReader(f)}
+    achadas = set()
+    for _, _, arquivos in os.walk(pasta):
+        achadas |= nomes & set(arquivos)
+    return len(achadas), len(nomes)
+
+
 def fotos_de_teste(destino="/content/fotos_teste"):
-    """As 21 fotos de teste: usa a cópia do Drive (AquaVita_mlops/fotomorangos.zip) ou pede o upload uma vez.
-    Ficam só no SEU Drive (privado); nunca vão para o MLflow nem para o GitHub abertas."""
-    import zipfile
+    """As 21 fotos de teste. Procura nesta ordem: pasta já aberta nesta sessão, fotomorangos.zip na pasta
+    AquaVita_mlops do Drive, qualquer zip com 'morango' no nome no Drive ou no /content; se não achar, pede o upload
+    (qualquer nome de .zip serve) e guarda a cópia no Drive. Devolve a pasta, ou None com o motivo na tela.
+    As fotos ficam só no SEU Drive (privado); nunca vão para o MLflow nem para o GitHub abertas."""
+    import glob, zipfile
+    if os.path.isdir(destino) and _contar_fotos_rotuladas(destino)[0]:
+        n, total = _contar_fotos_rotuladas(destino)
+        print(f"✅ Fotos de teste já abertas em {destino} ({n} de {total})")
+        return destino
     pasta = _ESTADO.get("pasta") or "."
     zip_drive = os.path.join(pasta, "fotomorangos.zip")
-    if not os.path.exists(zip_drive):
+    candidatos = [zip_drive] + sorted(set(
+        glob.glob("/content/drive/MyDrive/*morango*.zip") + glob.glob("/content/drive/MyDrive/*/*morango*.zip") +
+        glob.glob("/content/*morango*.zip")))
+    origem = next((c for c in candidatos if os.path.exists(c)), None)
+    if origem is None:
         try:
             from google.colab import files
         except Exception:
-            print(f"Coloque o fotomorangos.zip em {zip_drive}")
+            print(f"❌ Não achei as fotos de teste. Coloque o fotomorangos.zip em {zip_drive}")
             return None
-        print("📤 Escolha o fotomorangos.zip (as 21 fotos de teste). Só precisa fazer isso uma vez: fica no seu Drive.")
+        print("📤 Clique em 'Escolher arquivos' e escolha o fotomorangos.zip (as 21 fotos de teste).")
+        print("   Só precisa fazer isso uma vez: a cópia fica no seu Drive, em AquaVita_mlops/.")
         enviados = files.upload()
-        if not enviados:
+        zips = {n: c for n, c in (enviados or {}).items() if n.lower().endswith(".zip")}
+        if not zips:
+            print("❌ Nenhum .zip enviado. Rode esta célula de novo e escolha o fotomorangos.zip.")
             return None
-        nome, conteudo = next(iter(enviados.items()))
         with open(zip_drive, "wb") as f:
-            f.write(conteudo)
+            f.write(next(iter(zips.values())))
+        origem = zip_drive
+    elif origem != zip_drive and os.path.isdir(pasta):
+        import shutil
+        shutil.copy2(origem, zip_drive)                    # da próxima vez já acha no lugar certo
     os.makedirs(destino, exist_ok=True)
-    with zipfile.ZipFile(zip_drive) as z:
-        z.extractall(destino)
-    print(f"✅ Fotos de teste prontas em {destino}")
+    try:
+        with zipfile.ZipFile(origem) as z:
+            z.extractall(destino)
+    except zipfile.BadZipFile:
+        print(f"❌ {os.path.basename(origem)} não é um .zip válido. Apague-o do Drive e envie o fotomorangos.zip de novo.")
+        return None
+    n, total = _contar_fotos_rotuladas(destino)
+    if n == 0:
+        print(f"❌ O zip abriu, mas não tem nenhuma das {total} fotos de teste (morango1.jpg ... oidio.jpg). "
+              f"Confira se é o fotomorangos.zip certo.")
+        return None
+    aviso = "" if n == total else f" ⚠️ faltam {total - n} (o teste vai apontar quais)"
+    print(f"✅ Fotos de teste prontas em {destino}: {n} de {total}{aviso}")
     return destino
 
 
