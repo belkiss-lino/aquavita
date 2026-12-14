@@ -1,0 +1,47 @@
+{
+ "modelo_embedding": "tfidf-svd (scikit-learn, local)",
+ "dimensoes": 256,
+ "arquivo_transformador": "tfidf_svd.joblib",
+ "licenca_modelo": "BSD-3 (scikit-learn)",
+ "quantidade_chunks": 2314,
+ "assinatura_chunks": "23f9f5e2c03d96be81a189cd73964c7b877545fbdc0c4943906d74c1db9db510",
+ "normalizado_l2": true,
+ "campo_embedding": "texto_embedding (descrição do mapa SEM o nome da doença)",
+ "processo": "Grad-CAM da rede v4.1 + regra v4.3 em fotos de folhas doentes com rótulo; área quente = mapa >= 0,6 dentro da máscara de folha",
+ "limiar_quente": 0.6,
+ "data": "2026-11-25T19:31:22",
+ "fontes": [
+  {
+   "fonte": "PlantVillage",
+   "licenca": "CC0",
+   "fotos": 300
+  },
+  {
+   "fonte": "SmartBerry",
+   "licenca": "CC BY 4.0",
+   "fotos": 68
+  },
+  {
+   "fonte": "Strawberry Disease",
+   "licenca": "CC BY 4.0",
+   "fotos": 1574
+  },
+  {
+   "fonte": "iNaturalist",
+   "licenca": "CC BY",
+   "fotos": 62
+  },
+  {
+   "fonte": "iNaturalist",
+   "licenca": "CC BY-NC",
+   "fotos": 295
+  },
+  {
+   "fonte": "iNaturalist",
+   "licenca": "CC0",
+   "fotos": 11
+  }
+ ],
+ "uso_permitido": "somente não comercial (rede v4.1 com Tipburn CC BY-NC; fotos iNaturalist CC BY-NC)",
+ "aviso": "O mapa mostra onde a rede olhou, não o que ela viu."
+}
