@@ -44,7 +44,7 @@ Teste com 21 fotos reais de folhas de morango, que não foram usadas no treino:
 | Rede v4.3 sozinha | 15 | 6 | **0** |
 | Rede v4.3 + Gemini nas incertas | 19 | 2 | **0** |
 
-Nenhuma folha doente passou como saudável. A evolução da rede, da v1 à v5, está em `notebooks/rede_folhas/` e `resultados/`.
+Nenhuma folha doente passou como saudável. A evolução da rede, da v1 à v5, está em `notebooks/app/rede_folhas/` e `resultados/`.
 
 ## 🔁 MLOps
 
@@ -62,7 +62,7 @@ Nenhuma folha doente passou como saudável. A evolução da rede, da v1 à v5, e
 | `modelo/` | Rede usada pelo app (`folha_boa_ruim_v4.1.keras`) |
 | `base_rag/` e `base_doencas/` | Bases de conhecimento do agente de Cultivo e das doenças |
 | `mlops/` e `.github/` | Teste automático, MLflow, monitor e retreino |
-| `notebooks/` | App no Colab (`app/AquaVita_App_3.ipynb`), MLOps, rede de folhas v1 a v5, mapa de calor e testes |
+| `notebooks/app/` | App no Colab (`AquaVita_App_Completo_Colab.ipynb`) e, em subpastas, MLOps (`mlops/`), rede de folhas v1 a v5 (`rede_folhas/`), mapa de calor e doenças (`doencas_mapa_calor/`) e testes (`testes/`) |
 | `resultados/` | Métricas e gráficos de cada versão |
 | `docs/` | Documentação oficial v0.1 a v0.6, diagramas e perguntas da banca |
 | `versoes_antigas/` | Versões anteriores do app, em ordem (01 a 14) |
