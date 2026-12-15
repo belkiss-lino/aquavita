@@ -1,0 +1,31 @@
+{
+  "modelo": "folha_boa_ruim_v4.1.keras",
+  "versao": "v4.1",
+  "regra": "v4.3",
+  "faltando": [],
+  "metricas": {
+    "fotos": 21,
+    "certas": 15,
+    "incertas": 6,
+    "erradas": 0,
+    "doencas_passaram": 0,
+    "alarmes_falsos": 0,
+    "taxa_incerto": 0.2857,
+    "acuracia_decididas": 1.0,
+    "ruins_pegas": 0.9091,
+    "boas_aprovadas": 0.5,
+    "confianca_media": 0.8799,
+    "matriz_confusao": {
+      "folha_boa": {
+        "folha_boa": 5,
+        "folha_ruim": 0,
+        "incerto": 5
+      },
+      "folha_ruim": {
+        "folha_boa": 0,
+        "folha_ruim": 10,
+        "incerto": 1
+      }
+    }
+  }
+}
