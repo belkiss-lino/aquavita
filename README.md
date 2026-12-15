@@ -2,8 +2,6 @@
   <img src="docs/imagens/logo_animado.gif" alt="AquaVita" width="220">
 </p>
 
-<h1 align="center">AquaVita</h1>
-
 **Assistente para quem cultiva morango.** O produtor conversa com o app, tira dúvidas de cultivo e manda foto de uma folha. O app diz se a folha parece **saudável** ou **doente**, mostra onde está o problema e sugere as doenças mais prováveis.
 
 > Projeto acadêmico, desenvolvido como protótipo (MVP) de um sistema multiagente.
@@ -115,8 +113,11 @@ Projeto **acadêmico e sem fins comerciais**.
 
 ## 👥 Equipe
 
-- Nome 1
-- Nome 2
-- Nome 3
+- Belkiss Lino
+- Fabiano Borges
+- Guilherme Oliveira
+- Mariana
+- Matheus Vasconcellos
+- Vitória Pereira
 
-_Challenge 2 · [nome da instituição / turma]_
+_Challenge 2 · Institudo Eldorado
